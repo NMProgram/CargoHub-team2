@@ -16,55 +16,70 @@ from models.clients import Clients
 from models.shipments import Shipments
 from models.shipment_items import ShipmentItems
 
-DEBUG = False
+DEBUG: bool = False
 
-_ROOT = os.path.abspath(
+_ROOT: str = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "..", "data")
 )
 
-ROOT_PATH = _ROOT + os.sep
+ROOT_PATH: str = _ROOT + os.sep
 
-def fetch_warehouse_pool():
+
+def fetch_warehouse_pool() -> Warehouses:
     return Warehouses(ROOT_PATH, DEBUG)
 
-def fetch_location_pool():
+
+def fetch_location_pool() -> Locations:
     return Locations(ROOT_PATH, DEBUG)
 
-def fetch_transfer_pool():
+
+def fetch_transfer_pool() -> Transfers:
     return Transfers(ROOT_PATH, DEBUG)
 
-def fetch_transfer_item_pool():
+
+def fetch_transfer_item_pool() -> TransferItems:
     return TransferItems(ROOT_PATH, DEBUG)
 
-def fetch_item_pool():
+
+def fetch_item_pool() -> Items:
     return Items(ROOT_PATH, DEBUG)
 
-def fetch_item_line_pool():
+
+def fetch_item_line_pool() -> ItemLines:
     return ItemLines(ROOT_PATH, DEBUG)
 
-def fetch_item_group_pool():
+
+def fetch_item_group_pool() -> ItemGroups:
     return ItemGroups(ROOT_PATH, DEBUG)
 
-def fetch_item_type_pool():
+
+def fetch_item_type_pool() -> ItemTypes:
     return ItemTypes(ROOT_PATH, DEBUG)
 
-def fetch_inventory_pool():
+
+def fetch_inventory_pool() -> Inventories:
     return Inventories(ROOT_PATH, DEBUG)
 
-def fetch_supplier_pool():
+
+def fetch_supplier_pool() -> Suppliers:
     return Suppliers(ROOT_PATH, DEBUG)
 
-def fetch_order_pool():
+
+def fetch_order_pool() -> Orders:
     return Orders(ROOT_PATH, DEBUG)
 
-def fetch_order_item_pool():
+
+def fetch_order_item_pool() -> OrderItems:
     return OrderItems(ROOT_PATH, DEBUG)
 
-def fetch_client_pool():
+
+def fetch_client_pool() -> Clients:
     return Clients(ROOT_PATH, DEBUG)
 
-def fetch_shipment_pool():
+
+def fetch_shipment_pool() -> Shipments:
     return Shipments(ROOT_PATH, DEBUG)
 
-def fetch_shipment_item_pool():
+
+def fetch_shipment_item_pool() -> ShipmentItems:
     return ShipmentItems(ROOT_PATH, DEBUG)
