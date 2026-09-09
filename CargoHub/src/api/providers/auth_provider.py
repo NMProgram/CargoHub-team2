@@ -1,24 +1,27 @@
 import json
 import os
 
-_ROOT = os.path.abspath(
+_ROOT: str = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "..", "data")
 )
 
-ROOT_PATH = _ROOT + os.sep
+ROOT_PATH: str = _ROOT + os.sep
 
-def _load_users():
+
+def _load_users() -> list[dict[str, object]]:
     with open(ROOT_PATH + "user.json", "r") as f:
         return json.load(f)
 
-def get_user(api_key):
+
+def get_user(api_key: str) -> dict[str, object] | None:
     users = _load_users()
     for x in users:
         if x["api_key"] == api_key:
             return x
     return None
 
-def has_access(user, paths, method):
+
+def has_access(user: dict[str, object], paths: list[str], method: str) -> bool:
     access = user["endpoint_access"]
     # The resource name is always the first segment (e.g. ["warehouses", "3"]).
     resource = paths[0]
