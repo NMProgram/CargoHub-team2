@@ -1,0 +1,46 @@
+@startuml Use Case
+left to right direction
+actor "Smartglass User" as sgUser
+actor "Order Picker" as ordPick
+actor "Transfer Receiver" as transReceiver
+actor "Shipment Employee" as shipUser
+actor "Warehouse Manager" as mng
+
+
+rectangle "WMS API" {
+    usecase "View/Modify Warehouses" as mWare
+    usecase "View/Modify Locations" as mLoc
+    usecase "View/Modify Items" as mItem
+    usecase "View/Modify Item Lines" as mLine
+    usecase "View/Modify Item Groups" as mGroup
+    usecase "View/Modify Item Types" as mType
+    usecase "View/Modify Suppliers" as mSupply
+    usecase "View/Modify Clients" as mClient
+    usecase "View/Modify Transfers" as mTrans
+    usecase "View/Modify Orders" as mOrder
+    usecase "View/Modify Shipments" as mShip
+}
+
+sgUser -- mTrans
+
+ordPick --|> sgUser
+ordPick -- mOrder
+
+transReceiver -- mItem
+transReceiver --|> sgUser
+transReceiver -- mSupply
+
+shipUser --|> sgUser
+shipUser -- mClient
+shipUser -- mShip
+
+mng --|> transReceiver
+mng -- mWare
+mng -- mLoc
+
+mItem <.. mLine : <<extend>>
+mItem <.. mType : <<extend>>
+mItem <.. mGroup : <<extend>>
+
+
+@enduml
