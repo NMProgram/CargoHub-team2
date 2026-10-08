@@ -1,46 +1,66 @@
 @startuml Use Case
+skinparam Linetype polyline
+
 left to right direction
+actor "Dashboard User" as dUser
 actor "Smartglass User" as sgUser
 actor "Order Picker" as ordPick
-actor "Transfer Receiver" as transReceiver
-actor "Shipment Employee" as shipUser
-actor "Warehouse Manager" as mng
+actor "Station User" as stationUser
+actor "Receiving Station User" as receiveUser
+actor "Shipping Station User" as shipUser
+actor "Facility Manager" as fMng
 
 
 rectangle "WMS API" {
-    usecase "View/Modify Warehouses" as mWare
-    usecase "View/Modify Locations" as mLoc
-    usecase "View/Modify Items" as mItem
-    usecase "View/Modify Item Lines" as mLine
-    usecase "View/Modify Item Groups" as mGroup
-    usecase "View/Modify Item Types" as mType
-    usecase "View/Modify Suppliers" as mSupply
-    usecase "View/Modify Clients" as mClient
-    usecase "View/Modify Transfers" as mTrans
-    usecase "View/Modify Orders" as mOrder
-    usecase "View/Modify Shipments" as mShip
+    usecase "View Information" as view
+
+    usecase "Modify Warehouses" as mWare
+    usecase "Modify Locations" as mLoc
+
+    usecase "Modify Item Categories" as mCat
+    usecase "Modify Suppliers" as mSupply
+    usecase "Create/Update Suppliers" as cuSupply
+    usecase "Modify Clients" as mClient
+    usecase "Create/Update Clients" as cuClient
+    usecase "Modify Transfers" as mTrans
+    usecase "Update Transfers" as uTrans
+    usecase "Modify Orders" as mOrder
+    usecase "Modify Shipments" as mShip
+    usecase "Modify Inventories" as mInv
 }
 
-sgUser -- mTrans
+mShip ..> mOrder : <<include>>
 
-ordPick --|> sgUser
+mTrans <.. mInv : <<extend>>
+
+mTrans ..> uTrans : <<include>>
+
+mSupply ..> cuSupply : <<include>>
+mClient ..> cuClient : <<include>>
+
+dUser -- view
+
+sgUser -|> dUser
+sgUser -- uTrans
+
+ordPick -|> sgUser
 ordPick -- mOrder
 
-transReceiver -- mItem
-transReceiver --|> sgUser
-transReceiver -- mSupply
+stationUser -|> dUser
+stationUser -- mTrans
+stationUser -- mShip
 
-shipUser --|> sgUser
-shipUser -- mClient
-shipUser -- mShip
+receiveUser -|> stationUser
+receiveUser -- cuSupply
 
-mng --|> transReceiver
-mng -- mWare
-mng -- mLoc
+shipUser -|> stationUser
+shipUser -- cuClient
 
-mItem <.. mLine : <<extend>>
-mItem <.. mType : <<extend>>
-mItem <.. mGroup : <<extend>>
-
+fMng -|> dUser
+fMng -- mWare
+fMng -- mLoc
+fMng -- mCat
+fMng -- mSupply
+fMng -- mClient
 
 @enduml
