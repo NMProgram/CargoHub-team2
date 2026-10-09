@@ -25,11 +25,13 @@ rectangle "WMS API" {
     usecase "Modify Transfers" as mTrans
     usecase "Update Transfers" as uTrans
     usecase "Modify Orders" as mOrder
+    usecase "Update Orders" as uOrder
     usecase "Modify Shipments" as mShip
     usecase "Modify Inventories" as mInv
 }
 
-mShip ..> mOrder : <<include>>
+mShip ..> uOrder : <<include>>
+mOrder ..> uOrder : <<include>>
 
 mTrans <.. mInv : <<extend>>
 
@@ -44,14 +46,15 @@ sgUser -|> dUser
 sgUser -- uTrans
 
 ordPick -|> sgUser
-ordPick -- mOrder
+ordPick --> uOrder
 
 stationUser -|> dUser
 stationUser -- mTrans
 stationUser -- mShip
 
 receiveUser -|> stationUser
-receiveUser -- cuSupply
+receiveUser -- mOrder
+receiveUser --> cuSupply
 
 shipUser -|> stationUser
 shipUser -- cuClient
