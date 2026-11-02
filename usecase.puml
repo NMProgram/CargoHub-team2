@@ -22,20 +22,17 @@ rectangle "WMS API" {
     usecase "Create/Update Suppliers" as cuSupply
     usecase "Modify Clients" as mClient
     usecase "Create/Update Clients" as cuClient
-    usecase "Modify Transfers" as mTrans
+    usecase "Create/Update Transfers" as cuTrans
     usecase "Update Transfers" as uTrans
-    usecase "Modify Orders" as mOrder
+    usecase "Create Orders" as cOrder
     usecase "Update Orders" as uOrder
-    usecase "Modify Shipments" as mShip
-    usecase "Modify Inventories" as mInv
+    usecase "Create/Update Shipments" as cuShip
+    usecase "Create Inventories" as cInv
 }
 
-mShip ..> uOrder : <<include>>
-mOrder ..> uOrder : <<include>>
+cuShip ..> uOrder : <<include>>
 
-mTrans <.. mInv : <<extend>>
-
-mTrans ..> uTrans : <<include>>
+cuTrans ..> uTrans : <<include>>
 
 mSupply ..> cuSupply : <<include>>
 mClient ..> cuClient : <<include>>
@@ -49,11 +46,12 @@ ordPick -|> sgUser
 ordPick --> uOrder
 
 stationUser -|> dUser
-stationUser -- mTrans
-stationUser -- mShip
+stationUser -- cuTrans
+stationUser -- cuShip
 
 receiveUser -|> stationUser
-receiveUser -- mOrder
+receiveUser -- cOrder
+receiveUser -- cInv
 receiveUser --> cuSupply
 
 shipUser -|> stationUser
@@ -65,5 +63,76 @@ fMng -- mLoc
 fMng -- mCat
 fMng -- mSupply
 fMng -- mClient
+
+@enduml
+
+@startuml Backend
+left to right direction
+
+database "Database" as db {
+
+}
+
+component "EF Core" as ef {
+    
+}
+
+component "Repository" as repo {
+
+}
+
+component "Service" as service {
+
+}
+
+component "Controller" as controller {
+
+}
+
+component "Authentication" as auth {
+    
+}
+
+component "ASP.NET Core" as asp {
+    
+}
+
+component "Frontend" as ui {
+
+}
+
+
+
+ef -> db
+repo -> ef : DbContext
+service -> repo : IRepository<T>
+controller -> service : IService
+asp -> controller : Controller
+auth --> asp : ServiceProvider
+ui -> asp : API Call
+
+@enduml
+
+@startuml a
+left to right direction
+
+component "Model" as model {
+
+}
+
+component "Authentication Provider" as auth {
+
+}
+
+component "Request Handler" as req {
+
+}
+
+database "Data"
+
+model -> Data
+auth <-- req
+req -> model
+
 
 @enduml

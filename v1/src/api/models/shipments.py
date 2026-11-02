@@ -1,7 +1,7 @@
 import json
 
-from models.base import Base
-from providers import data_provider
+from v1.src.api.models.base import Base
+from v1.src.api.providers import data_provider
 
 SHIPMENTS = []
 

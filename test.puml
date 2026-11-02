@@ -1,0 +1,19 @@
+@startuml Activity
+
+component "Database" as db {
+    
+}
+
+component "Authentication" as authen {
+    
+}
+
+component "Authorization" as author {
+    
+}
+
+component "Notification Processor" as notify {
+    
+}
+
+@enduml
