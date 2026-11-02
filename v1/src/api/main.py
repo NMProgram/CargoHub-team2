@@ -2,10 +2,10 @@ import socketserver
 import http.server
 import json
 
-from v1.src.api.providers import auth_provider
-from v1.src.api.providers import data_provider
+from providers import auth_provider
+from providers import data_provider
 
-from v1.src.api.processors import notification_processor
+from processors import notification_processor
 
 class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
 

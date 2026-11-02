@@ -1,4 +1,4 @@
-from v1.src.api.providers.data_provider import fetch_client_pool
+from providers.data_provider import fetch_client_pool
 from pytest import mark
 
 

@@ -1,19 +1,47 @@
 @startuml Activity
+left to right direction
 
-component "Database" as db {
+database "Database" as db {
     
 }
 
-component "Authentication" as authen {
-    
+component "EF Core" as ef {
+
 }
 
-component "Authorization" as author {
-    
+package API {
+    component "Controller" as controller {
+
+    }
+
+    component "Service" as service {
+
+    }
+
+    component "Model" as model {
+
+    }
+
+    component "Repository" as repo {
+
+    }
+
+    component "Middleware" as middle {
+
+    }
 }
 
-component "Notification Processor" as notify {
-    
+component "ASP.NET" as asp {
+
 }
+
+
+middle <-- asp
+middle -> controller
+controller -> service
+service -> repo
+model --> controller
+repo -> ef
+db <- ef
 
 @enduml

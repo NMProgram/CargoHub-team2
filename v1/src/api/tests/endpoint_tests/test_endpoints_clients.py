@@ -2,7 +2,7 @@ import requests
 from json import loads
 from http import HTTPStatus
 
-from v1.src.api.models.clients import CLIENTS
+from models.clients import CLIENTS
 
 
 def create_url(path: str):

@@ -1,6 +1,6 @@
 import json
 
-from v1.src.api.models.base import Base
+from models.base import Base
 
 INVENTORIES = []
 
