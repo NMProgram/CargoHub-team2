@@ -10,6 +10,20 @@ from processors import notification_processor
 class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
 
     def handle_get_version_1(self, paths, user):
+        """
+            Handle GET requests for API version 1.
+
+            Checks acces, checks which resource client is asking for, returns the data asked for and sends response code.
+
+            Arguments:
+                paths: URL path part after /api/v1/.
+                user: The user making the request.
+
+            Returns:
+                None: Sends the HTTP response directly to client.
+
+        """
+
         if not auth_provider.has_access(user, paths, "get"):
             self.send_response(403)
             self.end_headers()
@@ -17,7 +31,7 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
         if paths[0] == "warehouses":
             parts = len(paths)
             match parts:
-                case 1:
+                case 1: 
                     warehouses = data_provider.fetch_warehouse_pool().get_warehouses()
                     self.send_response(200)
                     self.send_header("Content-type", "application/json")
@@ -388,6 +402,19 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
                 self.end_headers()
 
     def handle_post_version_1(self, paths, user):
+        """
+            Handle POST requests for API version 1.
+
+            Checks access, checks request, creates requested data and saves updated data(?) then sends HTTP response.
+            Arguments:
+                paths: URL path part after /api/v1/.
+                user: The user making the request.
+
+            Returns:
+                None: Sends the HTTP response directly to client.
+
+
+        """
         if not auth_provider.has_access(user, paths, "post"):
             self.send_response(403)
             self.end_headers()
@@ -509,6 +536,18 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
                 self.end_headers()
 
     def handle_put_version_1(self, paths, user):
+        """
+            Handle PUT requests for API version 1.
+
+            Checks access, checks request, updates requested data and saves it(?) then sends HTTP response.
+            Arguments:
+                paths: URL path part after /api/v1/.
+                user: The user making the request.
+
+            Returns:
+                None: Sends the HTTP response directly to client.
+
+        """
         if not auth_provider.has_access(user, paths, "put"):
             self.send_response(403)
             self.end_headers()
@@ -730,6 +769,18 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
                 self.end_headers()
 
     def handle_delete_version_1(self, paths, user):
+        """
+                Handle DELETE requests for API version 1.
+    
+                Checks access, checks request, deletes the data requested and saves changes(?) then sends HTTP response.
+                Arguments:
+                    paths: URL path part after /api/v1/.
+                    user: The user making the request.
+    
+                Returns:
+                    None: Sends the HTTP response directly to client.
+
+            """
         if not auth_provider.has_access(user, paths, "delete"):
             self.send_response(403)
             self.end_headers()
