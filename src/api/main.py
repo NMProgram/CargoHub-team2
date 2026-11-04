@@ -22,11 +22,6 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
             Returns:
                 None: Sends the HTTP response directly to client.
 
-            Responses:
-                200: Request succeeded.
-                401: Authentication failed.
-                403: User does not have permission.
-                404: Requested route was not found.
         """
 
         if not auth_provider.has_access(user, paths, "get"):
@@ -36,7 +31,7 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
         if paths[0] == "warehouses":
             parts = len(paths)
             match parts:
-                case 1:
+                case 1: 
                     warehouses = data_provider.fetch_warehouse_pool().get_warehouses()
                     self.send_response(200)
                     self.send_header("Content-type", "application/json")
@@ -418,11 +413,7 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
             Returns:
                 None: Sends the HTTP response directly to client.
 
-            Responses:
-                200: Request succeeded.
-                401: Authentication failed.
-                403: User does not have permission.
-                404: Requested route was not found.
+
         """
         if not auth_provider.has_access(user, paths, "post"):
             self.send_response(403)
@@ -556,11 +547,6 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
             Returns:
                 None: Sends the HTTP response directly to client.
 
-            Responses:
-                200: Request succeeded.
-                401: Authentication failed.
-                403: User does not have permission.
-                404: Requested route was not found.
         """
         if not auth_provider.has_access(user, paths, "put"):
             self.send_response(403)
@@ -793,12 +779,7 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
     
                 Returns:
                     None: Sends the HTTP response directly to client.
-    
-                Responses:
-                    200: Request succeeded.
-                    401: Authentication failed.
-                    403: User does not have permission.
-                    404: Requested route was not found.
+
             """
         if not auth_provider.has_access(user, paths, "delete"):
             self.send_response(403)
