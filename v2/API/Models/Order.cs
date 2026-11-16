@@ -19,4 +19,5 @@ public class Order
     public Client ShipToClient { get; init; } = null!;
     public Client BillToClient { get; init; } = null!;
     public Warehouse Warehouse { get; init; } = null!;
+    public ICollection<Shipment> Shipments { get; init; } = [];
 }
