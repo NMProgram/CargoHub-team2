@@ -12,4 +12,5 @@ public class Warehouse
 
     public Address Address { get; init; } = null!;
     public ICollection<Contact> Contacts { get; init; } = [];
+    public ICollection<Location> Locations { get; init; } = [];
 }
