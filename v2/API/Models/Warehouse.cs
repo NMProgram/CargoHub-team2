@@ -11,5 +11,5 @@ public class Warehouse
     public DateTime UpdatedAt { get; init; }
 
     public Address Address { get; init; } = null!;
-    public Contact Contact { get; init; } = null!;
+    public ICollection<Contact> Contacts { get; init; } = [];
 }
