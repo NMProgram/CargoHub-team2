@@ -1,4 +1,3 @@
-
 namespace API.Services;
 
 using Models;
@@ -7,31 +6,40 @@ using DTOs;
 
 public class AddressService(IRepository<Address> repo) : IAddressService
 {
-    public async Task<AddressResponse> Add(Address address)
+    public AddressResponse Add(Address address)
     {
         repo.Add(address);
-        await repo.SaveChanges();
+        repo.SaveChanges();
         return ToResponse(address);
     }
 
-    public void Delete(Address address)
+    public bool Delete(Address address)
     {
+        Address? found = repo.FindFirst(a => a.ID == address.ID);
+        if (found is null)
+        {
+            return false;
+        }
+
         repo.Delete(address);
+        return repo.SaveChanges() >= 1;
     }
 
-    public async Task<ICollection<Address>> GetAll()
+    public ICollection<Address> GetAll()
     {
-        return await repo.FindAll();
+        return repo.FindAll();
     }
 
-    public async Task<Address?> GetByID(int id)
+    public Address? GetByID(int id)
     {
-        return await repo.FindFirst(a => a.ID.Equals(id));
+        return repo.FindFirst(a => a.ID == id);
     }
 
-    public void Update(Address address)
+    public AddressResponse Update(Address address)
     {
         repo.Update(address);
+        repo.SaveChanges();
+        return ToResponse(address);
     }
 
     private static AddressResponse ToResponse(Address address) => new AddressResponse

@@ -15,22 +15,22 @@ public class AddressesController : ControllerBase
     public AddressesController(IAddressService service) => _service = service;
 
     [HttpGet]
-    public async Task<ActionResult<Address[]>> GetAddresses()
+    public ActionResult<Address[]> GetAddresses()
     {
         return Ok(_service.GetAll());
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<Address>> GetByID(int id)
+    public ActionResult<Address> GetByID(int id)
     {
-        Address? address = await _service.GetByID(id);
+        Address? address = _service.GetByID(id);
         return address is null ? NotFound() : Ok(address);
     }
 
     [HttpPost]
-    public async Task<IActionResult> Insert(Address address)
+    public IActionResult Insert(Address address)
     {
-        AddressResponse response = await _service.Add(address);
+        AddressResponse response = _service.Add(address);
         return CreatedAtAction(nameof(GetByID), response);
     }
 }

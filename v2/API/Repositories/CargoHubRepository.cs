@@ -23,22 +23,22 @@ where T : class
 
     public void Delete(T entity) => _set.Remove(entity);
 
-    public async Task SaveChanges() => await _ctx.SaveChangesAsync();
+    public int SaveChanges() => _ctx.SaveChanges();
 
-    public async Task<ICollection<T>> FindAll(params Expression<Func<T, object>>[] includes)
+    public ICollection<T> FindAll(params Expression<Func<T, object>>[] includes)
     {
-        return await ApplyIncludes(_set, includes).ToArrayAsync();
+        return ApplyIncludes(_set, includes).ToArray();
     }
 
-    public async Task<T?> FindFirst(Expression<Func<T, bool>> predicate, params Expression<Func<T, object>>[] includes)
+    public T? FindFirst(Expression<Func<T, bool>> predicate, params Expression<Func<T, object>>[] includes)
     {
-        return await ApplyIncludes(_set, includes).FirstOrDefaultAsync(predicate);
+        return ApplyIncludes(_set, includes).FirstOrDefault(predicate);
     }
 
-    public async Task<ICollection<T>> FindMany(Expression<Func<T, bool>> predicate, params Expression<Func<T, object>>[] includes)
+    public ICollection<T> FindMany(Expression<Func<T, bool>> predicate, params Expression<Func<T, object>>[] includes)
     {
         IQueryable<T> query = _set.Where(predicate);
-        return await ApplyIncludes(query, includes).ToArrayAsync();
+        return ApplyIncludes(query, includes).ToArray();
     }
 
     private static IQueryable<T> ApplyIncludes(IQueryable<T> query, Expression<Func<T, object>>[] includes)
