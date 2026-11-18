@@ -1,16 +1,19 @@
 using System.Linq.Expressions;
-using API.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace API.Repositories;
 
+using Data;
+
 public class CargoHubRepository<T> : IRepository<T>
 where T : class
 {
+    private readonly CargoHubDbContext _ctx;
     private readonly DbSet<T> _set;
 
     public CargoHubRepository(CargoHubDbContext context)
     {
+        _ctx = context;
         _set = context.Set<T>();
     }
 
@@ -19,6 +22,8 @@ where T : class
     public void Update(T entity) => _set.Update(entity);
 
     public void Delete(T entity) => _set.Remove(entity);
+
+    public async Task SaveChanges() => await _ctx.SaveChangesAsync();
 
     public async Task<ICollection<T>> FindAll(params Expression<Func<T, object>>[] includes)
     {

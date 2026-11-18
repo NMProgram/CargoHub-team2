@@ -1,13 +1,17 @@
-using API.Models;
-using API.Repositories;
 
 namespace API.Services;
 
+using Models;
+using Repositories;
+using DTOs;
+
 public class AddressService(IRepository<Address> repo) : IAddressService
 {
-    public void Add(Address address)
+    public async Task<AddressResponse> Add(Address address)
     {
         repo.Add(address);
+        await repo.SaveChanges();
+        return ToResponse(address);
     }
 
     public void Delete(Address address)
@@ -29,4 +33,13 @@ public class AddressService(IRepository<Address> repo) : IAddressService
     {
         repo.Update(address);
     }
+
+    private static AddressResponse ToResponse(Address address) => new AddressResponse
+    {
+        StreetAddress = address.StreetAddress,
+        ZipCode = address.ZipCode,
+        Province = address.Province,
+        City = address.City,
+        Country = address.Country
+    };
 }
