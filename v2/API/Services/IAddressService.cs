@@ -7,7 +7,7 @@ public interface IAddressService
 {
     AddressResponse? GetByID(int id);
     ICollection<AddressResponse> GetAll();
-    AddressResponse Add(Address address);
-    AddressResponse? Update(Address address);
-    bool Delete(Address address);
+    AddressResponse Add(CreateAddressRequest address);
+    AddressResponse? Update(int id, UpdateAddressRequest address);
+    bool Delete(int id);
 }

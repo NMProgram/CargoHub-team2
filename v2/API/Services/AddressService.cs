@@ -7,22 +7,33 @@ using System.Linq.Expressions;
 
 public class AddressService(IRepository<Address> repo) : IAddressService
 {
-    public AddressResponse Add(Address address)
+    public AddressResponse Add(CreateAddressRequest request)
     {
+        Address address = new Address
+        {
+            StreetAddress = request.StreetAddress,
+            City = request.City,
+            Country = request.Country,
+            ZipCode = request.ZipCode,
+            Province = request.Province,
+            CreatedAt = DateTimeOffset.UtcNow,
+            UpdatedAt = DateTimeOffset.UtcNow
+        };
+
         repo.Add(address);
         repo.SaveChanges();
         return ToResponse(address);
     }
 
-    public bool Delete(Address address)
+    public bool Delete(int id)
     {
-        Address? found = repo.FindFirst(FindByPK(address.ID));
+        Address? found = repo.FindFirst(FindByPK(id));
         if (found is null)
         {
             return false;
         }
 
-        repo.Delete(address);
+        repo.Delete(found);
         return repo.SaveChanges() >= 1;
     }
 
@@ -37,9 +48,9 @@ public class AddressService(IRepository<Address> repo) : IAddressService
         return address is null ? null : ToResponse(address);
     }
 
-    public AddressResponse? Update(Address address)
+    public AddressResponse? Update(int id, UpdateAddressRequest address)
     {
-        Address? found = repo.FindFirst(FindByPK(address.ID));
+        Address? found = repo.FindFirst(FindByPK(id));
         if (found is null) 
         {
             return null;

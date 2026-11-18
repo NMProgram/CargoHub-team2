@@ -1,7 +1,6 @@
 namespace API.Controllers;
 
 using DTOs;
-using Models;
 using Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -28,9 +27,16 @@ public class AddressesController : ControllerBase
     }
 
     [HttpPost]
-    public IActionResult Insert(Address address)
+    public IActionResult Insert(CreateAddressRequest address)
     {
         AddressResponse response = _service.Add(address);
         return CreatedAtAction(nameof(GetByID), response);
+    }
+
+    [HttpPut("{id}")]
+    public ActionResult<AddressResponse> Update(int id, UpdateAddressRequest address)
+    {
+        AddressResponse? response = _service.Update(id, address);
+        return response is null ? NotFound() : Ok(response);
     }
 }
