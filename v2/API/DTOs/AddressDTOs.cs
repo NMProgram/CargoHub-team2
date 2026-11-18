@@ -2,6 +2,7 @@ namespace API.DTOs;
 
 public record AddressResponse
 {
+    public int ID { get; init; }
     public required string StreetAddress { get; init; }
     public required string City { get; init; }
     public required string ZipCode { get; init; }

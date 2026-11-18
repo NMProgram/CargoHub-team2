@@ -30,7 +30,7 @@ public class AddressesController : ControllerBase
     public IActionResult Insert(CreateAddressRequest address)
     {
         AddressResponse response = _service.Add(address);
-        return CreatedAtAction(nameof(GetByID), response);
+        return CreatedAtAction(nameof(GetByID), new { id = response.ID }, response);
     }
 
     [HttpPut("{id}")]

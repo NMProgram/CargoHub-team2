@@ -69,6 +69,7 @@ public class AddressService(IRepository<Address> repo) : IAddressService
 
     private static AddressResponse ToResponse(Address address) => new AddressResponse
     {
+        ID = address.ID,
         StreetAddress = address.StreetAddress,
         ZipCode = address.ZipCode,
         Province = address.Province,
