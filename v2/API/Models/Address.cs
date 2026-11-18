@@ -3,11 +3,11 @@ namespace API.Models;
 public class Address
 {
     public int ID { get; init; }
-    public required string StreetAddress { get; init; }
-    public required string City { get; init; }
-    public required string ZipCode { get; init; }
-    public required string Province { get; init; }
-    public required string Country { get; init; }
+    public required string StreetAddress { get; set; }
+    public required string City { get; set; }
+    public required string ZipCode { get; set; }
+    public required string Province { get; set; }
+    public required string Country { get; set; }
     public DateTimeOffset CreatedAt { get; init; }
-    public DateTimeOffset UpdatedAt { get; init; }
+    public DateTimeOffset UpdatedAt { get; set; }
 }

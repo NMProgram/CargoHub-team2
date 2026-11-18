@@ -3,6 +3,7 @@ namespace API.Services;
 using Models;
 using Repositories;
 using DTOs;
+using System.Linq.Expressions;
 
 public class AddressService(IRepository<Address> repo) : IAddressService
 {
@@ -15,7 +16,7 @@ public class AddressService(IRepository<Address> repo) : IAddressService
 
     public bool Delete(Address address)
     {
-        Address? found = repo.FindFirst(a => a.ID == address.ID);
+        Address? found = repo.FindFirst(FindByPK(address.ID));
         if (found is null)
         {
             return false;
@@ -32,15 +33,27 @@ public class AddressService(IRepository<Address> repo) : IAddressService
 
     public AddressResponse? GetByID(int id)
     {
-        Address? address = repo.FindFirst(a => a.ID == id);
+        Address? address = repo.FindFirst(FindByPK(id));
         return address is null ? null : ToResponse(address);
     }
 
-    public AddressResponse Update(Address address)
+    public AddressResponse? Update(Address address)
     {
-        repo.Update(address);
+        Address? found = repo.FindFirst(FindByPK(address.ID));
+        if (found is null) 
+        {
+            return null;
+        }
+
+        found.StreetAddress = address.StreetAddress;
+        found.ZipCode = address.ZipCode;
+        found.Province = address.Province;
+        found.City = address.City;
+        found.Country = address.Country;
+        found.UpdatedAt = DateTimeOffset.UtcNow;
+
         repo.SaveChanges();
-        return ToResponse(address);
+        return ToResponse(found);
     }
 
     private static AddressResponse ToResponse(Address address) => new AddressResponse
@@ -51,4 +64,6 @@ public class AddressService(IRepository<Address> repo) : IAddressService
         City = address.City,
         Country = address.Country
     };
+
+    private static Expression<Func<Address, bool>> FindByPK(int id) => a => a.ID == id;
 }
