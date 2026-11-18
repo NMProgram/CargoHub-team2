@@ -29,9 +29,9 @@ public class Program
 
     static void SetupDbContext(WebApplicationBuilder builder)
     {
-        string conString = builder.Configuration.GetConnectionString("Default") ?? 
+        string conString = builder.Configuration.GetConnectionString("Default") ??
             throw new InvalidOperationException("Connection string was not found.");
-        
+
         builder.Services.AddDbContext<CargoHubDbContext>(options => options.UseSqlite(conString));
     }
 
