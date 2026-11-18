@@ -5,8 +5,8 @@ using DTOs;
 
 public interface IAddressService
 {
-    Address? GetByID(int id);
-    ICollection<Address> GetAll();
+    AddressResponse? GetByID(int id);
+    ICollection<AddressResponse> GetAll();
     AddressResponse Add(Address address);
     AddressResponse Update(Address address);
     bool Delete(Address address);

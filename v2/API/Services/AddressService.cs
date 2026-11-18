@@ -25,14 +25,15 @@ public class AddressService(IRepository<Address> repo) : IAddressService
         return repo.SaveChanges() >= 1;
     }
 
-    public ICollection<Address> GetAll()
+    public ICollection<AddressResponse> GetAll()
     {
-        return repo.FindAll();
+        return repo.FindAll().Select(ToResponse).ToArray();
     }
 
-    public Address? GetByID(int id)
+    public AddressResponse? GetByID(int id)
     {
-        return repo.FindFirst(a => a.ID == id);
+        Address? address = repo.FindFirst(a => a.ID == id);
+        return address is null ? null : ToResponse(address);
     }
 
     public AddressResponse Update(Address address)

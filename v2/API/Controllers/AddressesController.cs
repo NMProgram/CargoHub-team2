@@ -1,10 +1,9 @@
-using Microsoft.AspNetCore.Mvc;
-
 namespace API.Controllers;
 
 using DTOs;
 using Models;
 using Services;
+using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -15,16 +14,17 @@ public class AddressesController : ControllerBase
     public AddressesController(IAddressService service) => _service = service;
 
     [HttpGet]
-    public ActionResult<Address[]> GetAddresses()
+    public ActionResult<AddressResponse[]> GetAddresses()
     {
-        return Ok(_service.GetAll());
+        ICollection<AddressResponse> results = _service.GetAll();
+        return results.Count == 0 ? NotFound(results) : Ok(results);
     }
 
     [HttpGet("{id}")]
-    public ActionResult<Address> GetByID(int id)
+    public ActionResult<AddressResponse> GetByID(int id)
     {
-        Address? address = _service.GetByID(id);
-        return address is null ? NotFound() : Ok(address);
+        AddressResponse? response = _service.GetByID(id);
+        return response is null ? NotFound() : Ok(response);
     }
 
     [HttpPost]
