@@ -39,4 +39,11 @@ public class AddressesController : ControllerBase
         AddressResponse? response = _service.Update(id, address);
         return response is null ? NotFound() : Ok(response);
     }
+
+    [HttpDelete("{id}")]
+    public ActionResult<AddressResponse> Remove(int id)
+    {
+        bool deleted = _service.Delete(id);
+        return deleted ? NoContent() : NotFound();
+    }
 }
