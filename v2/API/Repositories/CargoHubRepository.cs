@@ -1,9 +1,8 @@
-using System.Linq.Expressions;
-using Microsoft.EntityFrameworkCore;
-
 namespace API.Repositories;
 
 using Data;
+using System.Linq.Expressions;
+using Microsoft.EntityFrameworkCore;
 
 public class CargoHubRepository<T> : IRepository<T>
 where T : class
