@@ -11,7 +11,6 @@ public class Inventory
     public DateTimeOffset CreatedAt { get; init; }
     public DateTimeOffset UpdatedAt { get; init; }
 
-    public Item Item { get; init; } = null!;
-    public Location Location { get; init; } = null!;
+    public ICollection<Location> Locations { get; init; } = [];
     public ICollection<Item> Items { get; init; } = [];
 }
