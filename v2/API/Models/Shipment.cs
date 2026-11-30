@@ -17,4 +17,6 @@ public class Shipment
     public ShipmentStatus Status { get; init; } = null!;
     public ShippingMethod Method { get; init; } = null!;
     public PaymentType PaymentType { get; init; } = null!;
+
+    public ICollection<Item> Items { get; init; } = [];
 }

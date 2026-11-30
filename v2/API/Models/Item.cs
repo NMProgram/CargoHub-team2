@@ -25,4 +25,5 @@ public class Item
 
     public ICollection<Transfer> Transfers { get; init; } = [];
     public ICollection<Order> Orders { get; init; } = [];
+    public ICollection<Shipment> Shipments { get; init; } = [];
 }
