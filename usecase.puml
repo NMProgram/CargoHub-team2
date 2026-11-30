@@ -1,0 +1,138 @@
+@startuml Use Case
+skinparam Linetype polyline
+
+left to right direction
+actor "Dashboard User" as dUser
+actor "Smartglass User" as sgUser
+actor "Order Picker" as ordPick
+actor "Station User" as stationUser
+actor "Receiving Station User" as receiveUser
+actor "Shipping Station User" as shipUser
+actor "Facility Manager" as fMng
+
+
+rectangle "WMS API" {
+    usecase "View Information" as view
+
+    usecase "Modify Warehouses" as mWare
+    usecase "Modify Locations" as mLoc
+
+    usecase "Modify Item Categories" as mCat
+    usecase "Modify Suppliers" as mSupply
+    usecase "Create/Update Suppliers" as cuSupply
+    usecase "Modify Clients" as mClient
+    usecase "Create/Update Clients" as cuClient
+    usecase "Create/Update Transfers" as cuTrans
+    usecase "Update Transfers" as uTrans
+    usecase "Create Orders" as cOrder
+    usecase "Update Orders" as uOrder
+    usecase "Create/Update Shipments" as cuShip
+    usecase "Create Inventories" as cInv
+}
+
+cuShip ..> uOrder : <<include>>
+
+cuTrans ..> uTrans : <<include>>
+
+mSupply ..> cuSupply : <<include>>
+mClient ..> cuClient : <<include>>
+
+dUser -- view
+
+sgUser -|> dUser
+sgUser -- uTrans
+
+ordPick -|> sgUser
+ordPick --> uOrder
+
+stationUser -|> dUser
+stationUser -- cuTrans
+stationUser -- cuShip
+
+receiveUser -|> stationUser
+receiveUser -- cOrder
+receiveUser -- cInv
+receiveUser --> cuSupply
+
+shipUser -|> stationUser
+shipUser -- cuClient
+
+fMng -|> dUser
+fMng -- mWare
+fMng -- mLoc
+fMng -- mCat
+fMng -- mSupply
+fMng -- mClient
+
+@enduml
+
+@startuml Backend
+left to right direction
+
+database "Database" as db {
+
+}
+
+component "EF Core" as ef {
+    
+}
+
+component "Repository" as repo {
+
+}
+
+component "Service" as service {
+
+}
+
+component "Controller" as controller {
+
+}
+
+component "Authentication" as auth {
+    
+}
+
+component "ASP.NET Core" as asp {
+    
+}
+
+component "Frontend" as ui {
+
+}
+
+
+
+ef -> db
+repo -> ef : DbContext
+service -> repo : IRepository<T>
+controller -> service : IService
+asp -> controller : Controller
+auth --> asp : ServiceProvider
+ui -> asp : API Call
+
+@enduml
+
+@startuml a
+left to right direction
+
+component "Model" as model {
+
+}
+
+component "Authentication Provider" as auth {
+
+}
+
+component "Request Handler" as req {
+
+}
+
+database "Data"
+
+model -> Data
+auth <-- req
+req -> model
+
+
+@enduml
