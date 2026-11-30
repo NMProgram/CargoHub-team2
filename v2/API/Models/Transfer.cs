@@ -11,4 +11,6 @@ public class Transfer
 
     public Location FromLocation { get; init; } = null!;
     public Location ToLocation { get; init; } = null!;
+
+    public ICollection<Item> Items { get; init; } = [];
 }

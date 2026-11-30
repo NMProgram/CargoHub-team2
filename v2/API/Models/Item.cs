@@ -22,4 +22,5 @@ public class Item
     public ItemPreservation Preservation { get; init; } = null!;
     public Supplier Supplier { get; init; } = null!;
     public Inventory Inventory { get; init; } = null!;
+    public ICollection<Transfer> Transfers { get; init; } = [];
 }
