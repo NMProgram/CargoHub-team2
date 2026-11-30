@@ -15,5 +15,7 @@ public class ItemConfiguration : IEntityTypeConfiguration<Item>
         entity.HasOne(item => item.Preservation).WithMany(preserve => preserve.Items);
         entity.HasOne(item => item.Supplier).WithMany(supp => supp.Items);
         entity.HasOne(item => item.Inventory).WithMany(inv => inv.Items);
+
+        entity.HasMany(item => item.Transfers).WithMany(t => t.Items).UsingEntity<TransferItem>();
     }
 }
