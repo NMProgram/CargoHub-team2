@@ -11,6 +11,6 @@ public class Warehouse
     public DateTimeOffset UpdatedAt { get; init; }
 
     public Address Address { get; init; } = null!;
-    public ICollection<Contact> Contacts { get; init; } = [];
+    public Contact Contact { get; init; } = null!;
     public ICollection<Location> Locations { get; init; } = [];
 }

@@ -10,4 +10,8 @@ public class Address
     public required string Country { get; set; }
     public DateTimeOffset CreatedAt { get; init; }
     public DateTimeOffset UpdatedAt { get; set; }
+
+    public Warehouse Warehouse { get; init; } = null!;
+    public Supplier Supplier { get; init; } = null!;
+    public Client Client { get; init; } = null!;
 }
