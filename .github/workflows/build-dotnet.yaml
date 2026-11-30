@@ -14,10 +14,10 @@ jobs:
         uses: actions/checkout@v7
       
       - name: Restore
-        run: dotnet restore v2/GameShelf.slnx
+        run: dotnet restore v2
 
       - name: Build Solution
-        run: dotnet build v2/GameShelf.slnx
+        run: dotnet build v2
 
   lint:
     runs-on: ubuntu-latest
@@ -27,8 +27,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Run linter
-        run: dotnet format v2/GameShelf.slnx -v diag --verify-no-changes
+      - name: Run linting
+        run: dotnet format v2 -v diag --verify-no-changes
 
   unit_test:
     runs-on: ubuntu-latest
