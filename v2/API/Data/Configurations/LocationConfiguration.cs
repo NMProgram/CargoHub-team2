@@ -12,5 +12,7 @@ public class LocationConfiguration : IEntityTypeConfiguration<Location>
 
         entity.HasOne(l => l.Inventory).WithMany(inv => inv.Locations);
         entity.HasOne(l => l.Warehouse).WithMany(w => w.Locations);
+        entity.HasMany(l => l.Transfers).WithOne(t => t.FromLocation);
+        entity.HasMany(l => l.Transfers).WithOne(t => t.ToLocation);
     }
 }
