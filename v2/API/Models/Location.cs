@@ -11,5 +11,4 @@ public class Location
 
     public Warehouse Warehouse { get; init; } = null!;
     public Inventory Inventory { get; init; } = null!;
-    public ICollection<Transfer> Transfers { get; init;} = [];
 }

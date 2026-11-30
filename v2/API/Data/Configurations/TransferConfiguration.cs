@@ -11,7 +11,7 @@ public class TransferConfiguration : IEntityTypeConfiguration<Transfer>
         entity.Property(c => c.ID).UseAutoincrement();
 
         entity.HasMany(t => t.Items).WithMany(item => item.Transfers).UsingEntity<TransferItem>();
-        entity.HasOne(t => t.FromLocation).WithMany(l => l.Transfers);
-        entity.HasOne(t => t.ToLocation).WithMany(l => l.Transfers);
+        entity.HasOne(t => t.FromLocation);
+        entity.HasOne(t => t.ToLocation);
     }
 }

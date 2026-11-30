@@ -10,8 +10,8 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
     {
         entity.Property(o => o.ID).UseAutoincrement();
 
-        entity.HasOne(o => o.ShipToClient).WithMany(c => c.Orders);
-        entity.HasOne(o => o.BillToClient).WithMany(c => c.Orders);
+        entity.HasOne(o => o.ShipToClient);
+        entity.HasOne(o => o.BillToClient);
         entity.HasOne(o => o.Client).WithMany(c => c.Orders);
         entity.HasOne(o => o.Warehouse).WithMany(w => w.Orders);
 
