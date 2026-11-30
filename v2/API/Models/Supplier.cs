@@ -12,4 +12,6 @@ public class Supplier
 
     public Address Address { get; init; } = null!;
     public Contact Contact { get; init; } = null!;
+
+    public ICollection<Item> Items { get; init; } = [];
 }

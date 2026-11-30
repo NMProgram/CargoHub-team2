@@ -21,4 +21,5 @@ public class Item
     public ItemPackaging Packaging { get; init; } = null!;
     public ItemPreservation Preservation { get; init; } = null!;
     public Supplier Supplier { get; init; } = null!;
+    public Inventory Inventory { get; init; } = null!;
 }
