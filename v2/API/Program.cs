@@ -2,7 +2,6 @@ namespace API;
 
 using Data;
 using Repositories;
-using Services;
 using Microsoft.EntityFrameworkCore;
 
 public class Program
@@ -37,6 +36,5 @@ public class Program
 
     static void SetupServices(WebApplicationBuilder builder) => builder.Services
     .AddScoped(typeof(IRepository<>), typeof(CargoHubRepository<>))
-    .AddScoped<IAddressService, AddressService>()
     .AddControllers();
 }
