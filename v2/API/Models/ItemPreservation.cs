@@ -6,4 +6,6 @@ public class ItemPreservation
     public required string Name { get; init; }
     public DateTimeOffset CreatedAt { get; init; }
     public DateTimeOffset UpdatedAt { get; init; }
+
+    public ICollection<Item> Items { get; init; } = [];
 }
