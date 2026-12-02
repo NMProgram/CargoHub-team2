@@ -26,6 +26,6 @@ public class ItemsController : ControllerBase
     public ActionResult<Item> GetByID(int id)
     {
         Item? item = _service.GetByID(id);
-        return item is null ? NotFound() : Ok(item);
+        return item is null ? NotFound($"No item with ID {id} was found.") : Ok(item);
     }
 }
