@@ -23,4 +23,49 @@ public class ItemServiceTests
         // Then
         Assert.Equal(expected, results);
     }
+
+    [Fact]
+    public void GetAll_NoItems_ReturnsEmptyArray()
+    {
+        // Given
+        _mock.Setup(r => r.FindAll()).Returns([]);
+        ItemService service = new ItemService(_mock.Object);
+
+        // When
+        ICollection<Item> results = service.GetAll();
+
+        // Then
+        Assert.Empty(results);
+    }
+
+    [Fact]
+    public void GetByID_Found_ReturnsItemWithID()
+    {
+        // Given
+        int id = 1;
+        _mock.Setup(r => r.FindFirst(item => item.ID == id)).Returns(new Item { ID = id });
+        ItemService service = new ItemService(_mock.Object);
+
+        // When
+        Item? result = service.GetByID(id);
+
+        // Then
+        Assert.NotNull(result);
+        Assert.Equal(id, result.ID);
+    }
+
+    [Fact]
+    public void GetByID_NotFound_ReturnsNull()
+    {
+        // Given
+        int id = 1;
+        _mock.Setup(r => r.FindFirst(item => item.ID == id)).Returns((Item?)null);
+        ItemService service = new ItemService(_mock.Object);
+
+        // When
+        Item? result = service.GetByID(id);
+
+        // Then
+        Assert.Null(result);
+    }
 }

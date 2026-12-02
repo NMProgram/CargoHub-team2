@@ -16,4 +16,9 @@ public class ItemService
     {
         return _repo.FindAll();
     }
+
+    public Item? GetByID(int id)
+    {
+        return _repo.FindFirst(item => item.ID == id);
+    }
 }
