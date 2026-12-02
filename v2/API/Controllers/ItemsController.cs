@@ -22,12 +22,10 @@ public class ItemsController : ControllerBase
         return items.Count == 0 ? NoContent() : Ok(items);
     }
 
-    [HttpGet("{id: int}")]
+    [HttpGet("{id:int}")]
     public ActionResult<Item> GetByID(int id)
     {
         Item? item = _service.GetByID(id);
         return item is null ? NotFound() : Ok(item);
     }
-
-
 }
