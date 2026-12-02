@@ -70,4 +70,35 @@ public class ItemServiceTests
         // Then
         Assert.Null(result);
     }
+
+    [Fact]
+    public void GetByID2_Found_ReturnsItemWithID()
+    {
+        // Given
+        int id = 1;
+        _mock.Setup(r => r.FindFirst(item => item.ID == id)).Returns(new Item { ID = id });
+        ItemService service = new ItemService(_mock.Object);
+
+        // When
+        ItemResponse? result = service.GetByID2(id);
+
+        // Then
+        Assert.NotNull(result);
+        Assert.Equal(id, result.ID);
+    }
+
+    [Fact]
+    public void GetByID2_NotFound_ReturnsNull()
+    {
+        // Given
+        int id = 1;
+        _mock.Setup(r => r.FindFirst(item => item.ID == id)).Returns((Item?)null);
+        ItemService service = new ItemService(_mock.Object);
+
+        // When
+        ItemResponse? result = service.GetByID2(id);
+
+        // Then
+        Assert.Null(result);
+    }
 }

@@ -23,4 +23,10 @@ public class ItemService : IItemService
     {
         return _repo.FindFirst(item => item.ID == id);
     }
+
+    public ItemResponse? GetByID2(int id)
+    {
+        Item? result = _repo.FindFirst(item => item.ID == id);
+        return result is not null ? ItemFactory.ToResponse(result) : null;
+    }
 }
