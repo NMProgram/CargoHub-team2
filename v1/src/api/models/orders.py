@@ -3,30 +3,33 @@ import json
 from models.base import Base
 from providers import data_provider
 
-ORDERS = []
+ORDERS: list[dict[str, object]] = []
+
 
 class Orders(Base):
-    def __init__(self, root_path, is_debug=False):
+    from models.inventories import Inventories
+
+    def __init__(self, root_path: str, is_debug: bool = False):
         self.data_path = root_path + "order.json"
         self.load(is_debug)
 
-    def get_orders(self):
+    def get_orders(self) -> list[dict[str, object]]:
         result = []
         for x in self.data:
             result.append(self._with_items(x))
         return result
 
-    def get_order(self, order_id):
+    def get_order(self, order_id: int):
         for x in self.data:
             if x["id"] == order_id:
                 return self._with_items(x)
         return None
 
-    def get_items_in_order(self, order_id):
+    def get_items_in_order(self, order_id: int) -> list[dict[str, int]]:
         rows = data_provider.fetch_order_item_pool().get_items_for_order(order_id)
         return [{"item_id": r["item_id"], "amount": r["amount"]} for r in rows]
 
-    def get_orders_for_client(self, client_id):
+    def get_orders_for_client(self, client_id: int):
         result = []
         for x in self.data:
             if (x["client_id"] == client_id
@@ -35,14 +38,14 @@ class Orders(Base):
                 result.append(self._with_items(x))
         return result
 
-    def add_order(self, order):
+    def add_order(self, order: dict[str, object]) -> None:
         items = order.pop("items", [])
         order["created_at"] = self.get_timestamp()
         order["updated_at"] = self.get_timestamp()
         self.data.append(order)
         data_provider.fetch_order_item_pool().set_items_for_order(order["id"], items)
 
-    def update_order(self, order_id, order):
+    def update_order(self, order_id: int, order: dict[str, object]) -> None:
         items = order.pop("items", None)
         order["updated_at"] = self.get_timestamp()
         for i in range(len(self.data)):
@@ -52,7 +55,7 @@ class Orders(Base):
         if items is not None:
             self.update_items_in_order(order_id, items)
 
-    def update_items_in_order(self, order_id, items):
+    def update_items_in_order(self, order_id: int, items: list[dict[str, object]]) -> None:
         """Replace the items of an order and keep `quantity_allocated` in sync.
 
         For each item, the change in ordered amount (new - old) is applied to the
@@ -75,7 +78,7 @@ class Orders(Base):
         data_provider.fetch_order_item_pool().set_items_for_order(order_id, items)
 
     @staticmethod
-    def _apply_allocation_delta(inventory_pool, item_id, delta):
+    def _apply_allocation_delta(inventory_pool: Inventories, item_id: int, delta: int) -> None:
         inventories = inventory_pool.get_inventories_for_item(item_id)
         if not inventories:
             return
@@ -83,25 +86,25 @@ class Orders(Base):
         target["quantity_allocated"] = max(0, target["quantity_allocated"] + delta)
         inventory_pool.update_inventory(item_id, target["location_id"], target)
 
-    def remove_order(self, order_id):
+    def remove_order(self, order_id: int) -> None:
         for x in self.data:
             if x["id"] == order_id:
                 self.data.remove(x)
                 break
         data_provider.fetch_order_item_pool().remove_items_for_order(order_id)
 
-    def _with_items(self, order):
+    def _with_items(self, order: dict[str, object]) -> dict[str, object]:
         order = dict(order)
         order["items"] = self.get_items_in_order(order["id"])
         return order
 
-    def load(self, is_debug):
+    def load(self, is_debug: bool) -> None:
         if is_debug:
             self.data = ORDERS
         else:
             with open(self.data_path, "r") as f:
                 self.data = json.load(f)
 
-    def save(self):
+    def save(self) -> None:
         with open(self.data_path, "w") as f:
             json.dump(self.data, f)

@@ -3,30 +3,33 @@ import json
 from models.base import Base
 from providers import data_provider
 
-SHIPMENTS = []
+SHIPMENTS: list[dict[str, object]] = []
+
 
 class Shipments(Base):
-    def __init__(self, root_path, is_debug=False):
+    from models.inventories import Inventories
+
+    def __init__(self, root_path: str, is_debug: bool = False):
         self.data_path = root_path + "shipment.json"
         self.load(is_debug)
 
-    def get_shipments(self):
+    def get_shipments(self) -> list[dict[str, object]]:
         result = []
         for x in self.data:
             result.append(self._with_items(x))
         return result
 
-    def get_shipment(self, shipment_id):
+    def get_shipment(self, shipment_id: int) -> dict[str, object] | None:
         for x in self.data:
             if x["id"] == shipment_id:
                 return self._with_items(x)
         return None
 
-    def get_items_in_shipment(self, shipment_id):
+    def get_items_in_shipment(self, shipment_id: int) -> list[dict[str, object]]:
         rows = data_provider.fetch_shipment_item_pool().get_items_for_shipment(shipment_id)
         return [{"item_id": r["item_id"], "amount": r["amount"]} for r in rows]
 
-    def get_order_ids_in_shipment(self, shipment_id):
+    def get_order_ids_in_shipment(self, shipment_id: int) -> list[int]:
         """In the new schema shipment.order_id -> order.id (1:1), so a shipment
         carries exactly one order id (or none)."""
         for x in self.data:
@@ -35,14 +38,14 @@ class Shipments(Base):
                 return [order_id] if order_id is not None else []
         return []
 
-    def add_shipment(self, shipment):
+    def add_shipment(self, shipment: dict[str, object]) -> None:
         items = shipment.pop("items", [])
         shipment["created_at"] = self.get_timestamp()
         shipment["updated_at"] = self.get_timestamp()
         self.data.append(shipment)
         data_provider.fetch_shipment_item_pool().set_items_for_shipment(shipment["id"], items)
 
-    def update_shipment(self, shipment_id, shipment):
+    def update_shipment(self, shipment_id: int, shipment: dict[str, object]) -> None:
         items = shipment.pop("items", None)
         shipment["updated_at"] = self.get_timestamp()
         for i in range(len(self.data)):
@@ -52,7 +55,7 @@ class Shipments(Base):
         if items is not None:
             self.update_items_in_shipment(shipment_id, items)
 
-    def update_items_in_shipment(self, shipment_id, items):
+    def update_items_in_shipment(self, shipment_id: int, items: list[dict[str, object]]) -> None:
         """Replace the items of a shipment and keep `quantity_ordered` in sync."""
         current = self.get_items_in_shipment(shipment_id)
         current_by_item = {x["item_id"]: x["amount"] for x in current}
@@ -71,7 +74,7 @@ class Shipments(Base):
         data_provider.fetch_shipment_item_pool().set_items_for_shipment(shipment_id, items)
 
     @staticmethod
-    def _apply_ordered_delta(inventory_pool, item_id, delta):
+    def _apply_ordered_delta(inventory_pool: Inventories, item_id: int, delta: int) -> None:
         inventories = inventory_pool.get_inventories_for_item(item_id)
         if not inventories:
             return
@@ -79,7 +82,7 @@ class Shipments(Base):
         target["quantity_ordered"] = max(0, target["quantity_ordered"] + delta)
         inventory_pool.update_inventory(item_id, target["location_id"], target)
 
-    def update_orders_in_shipment(self, shipment_id, order_ids):
+    def update_orders_in_shipment(self, shipment_id: int, order_ids: int) -> None:
         """In the new schema a shipment references a single order (shipment.order_id).
         We accept a list for backwards compatibility with the v1 endpoint and keep
         the first id, clearing the link when the list is empty."""
@@ -89,25 +92,25 @@ class Shipments(Base):
                 self.data[i]["updated_at"] = self.get_timestamp()
                 break
 
-    def remove_shipment(self, shipment_id):
+    def remove_shipment(self, shipment_id: int) -> None:
         for x in self.data:
             if x["id"] == shipment_id:
                 self.data.remove(x)
                 break
         data_provider.fetch_shipment_item_pool().remove_items_for_shipment(shipment_id)
 
-    def _with_items(self, shipment):
+    def _with_items(self, shipment: dict[str, object]) -> dict[str, object]:
         shipment = dict(shipment)
         shipment["items"] = self.get_items_in_shipment(shipment["id"])
         return shipment
 
-    def load(self, is_debug):
+    def load(self, is_debug) -> None:
         if is_debug:
             self.data = SHIPMENTS
         else:
             with open(self.data_path, "r") as f:
                 self.data = json.load(f)
 
-    def save(self):
+    def save(self) -> None:
         with open(self.data_path, "w") as f:
             json.dump(self.data, f)

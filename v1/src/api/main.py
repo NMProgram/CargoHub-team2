@@ -7,9 +7,10 @@ from providers import data_provider
 
 from processors import notification_processor
 
+
 class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
 
-    def handle_get_version_1(self, paths, user):
+    def handle_get_version_1(self, paths: list[str], user: dict[str, object]) -> None:
         if not auth_provider.has_access(user, paths, "get"):
             self.send_response(403)
             self.end_headers()
@@ -372,7 +373,7 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
             self.send_response(404)
             self.end_headers()
 
-    def do_GET(self):
+    def do_GET(self) -> None:
         api_key = self.headers.get("API_KEY")
         user = auth_provider.get_user(api_key)
         if user == None:
@@ -387,7 +388,7 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
                 self.send_response(500)
                 self.end_headers()
 
-    def handle_post_version_1(self, paths, user):
+    def handle_post_version_1(self, paths: list[str], user: dict[str, object]) -> None:
         if not auth_provider.has_access(user, paths, "post"):
             self.send_response(403)
             self.end_headers()
@@ -493,7 +494,7 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
             self.send_response(404)
             self.end_headers()
 
-    def do_POST(self):
+    def do_POST(self) -> None:
         api_key = self.headers.get("API_KEY")
         user = auth_provider.get_user(api_key)
         if user == None:
@@ -508,7 +509,7 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
                 self.send_response(500)
                 self.end_headers()
 
-    def handle_put_version_1(self, paths, user):
+    def handle_put_version_1(self, paths: list[str], user: dict[str, object]) -> None:
         if not auth_provider.has_access(user, paths, "put"):
             self.send_response(403)
             self.end_headers()
@@ -714,7 +715,7 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
             self.send_response(404)
             self.end_headers()
 
-    def do_PUT(self):
+    def do_PUT(self) -> None:
         api_key = self.headers.get("API_KEY")
         user = auth_provider.get_user(api_key)
         if user == None:
@@ -729,7 +730,7 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
                 self.send_response(500)
                 self.end_headers()
 
-    def handle_delete_version_1(self, paths, user):
+    def handle_delete_version_1(self, paths: list[str], user: dict[str, object]) -> None:
         if not auth_provider.has_access(user, paths, "delete"):
             self.send_response(403)
             self.end_headers()
@@ -807,7 +808,7 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
             self.send_response(404)
             self.end_headers()
 
-    def do_DELETE(self):
+    def do_DELETE(self) -> None:
         api_key = self.headers.get("API_KEY")
         user = auth_provider.get_user(api_key)
         if user == None:
@@ -821,6 +822,7 @@ class ApiRequestHandler(http.server.BaseHTTPRequestHandler):
             except Exception:
                 self.send_response(500)
                 self.end_headers()
+
 
 if __name__ == "__main__":
     PORT = 3000
