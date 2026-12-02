@@ -1,5 +1,6 @@
 using API.Controllers;
 using API.DTOs;
+using API.Factories;
 using API.Models;
 using API.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -16,8 +17,8 @@ public class ItemControllerTests
     {
         // Given
         ICollection<ItemResponse> exp = [
-            new ItemResponse { ID = 1, Description = "Es dolor" },
-            new ItemResponse { ID = 2, Description = "Lorem ipsum" }
+            ItemFactory.ToResponse(ItemFactory.SummerSprinkles),
+            ItemFactory.ToResponse(ItemFactory.KhaKaiSoep)
         ];
         _mock.Setup(i => i.GetAll()).Returns(exp);
         ItemsController ctr = new ItemsController(_mock.Object);
@@ -49,7 +50,7 @@ public class ItemControllerTests
     {
         // Given
         int id = It.IsAny<int>();
-        ItemResponse exp = new ItemResponse { ID = id, Description = "Lorem ipsum" };
+        ItemResponse exp = ItemFactory.ToResponse(ItemFactory.KhaKaiSoep);
         _mock.Setup(i => i.GetByID(id)).Returns(exp);
         ItemsController ctr = new ItemsController(_mock.Object);
 

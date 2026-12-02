@@ -15,7 +15,7 @@ public class ItemServiceTests
     public void GetAll_Items_ReturnsAllItems()
     {
         // Given
-        Item[] expected = [new Item { ID = 1 }, new Item { ID = 2 }];
+        Item[] expected = [ItemFactory.SummerSprinkles, ItemFactory.KhaKaiSoep];
         _mock.Setup(r => r.FindAll()).Returns(expected);
         ItemService service = new ItemService(_mock.Object);
 
