@@ -7,13 +7,13 @@ public class Item
     public int PreservationID { get; init; }
     public int AssortmentID { get; init; }
     public int SupplierID { get; init; }
-    public required string Description { get; init; }
-    public required string Barcode { get; init; }
-    public required string ModelNumber { get; init; }
+    public string Description { get; init; } = string.Empty;
+    public string Barcode { get; init; } = string.Empty;
+    public string ModelNumber { get; init; } = string.Empty;
     public int CommodityCode { get; init; }
     public double UnitWeight { get; init; }
     public int CaseSize { get; init; }
-    public required string SupplierSKU { get; init; }
+    public string SupplierSKU { get; init; } = string.Empty;
     public DateTimeOffset CreatedAt { get; init; }
     public DateTimeOffset UpdatedAt { get; init; }
 
