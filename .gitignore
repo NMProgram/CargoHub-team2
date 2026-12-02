@@ -8,3 +8,6 @@ obj/
 # Pytest
 __*__
 .coverage
+
+# REST files (for endpoint testing)
+*.rest
