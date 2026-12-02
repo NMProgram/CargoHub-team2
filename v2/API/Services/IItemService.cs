@@ -1,9 +1,10 @@
 namespace API.Services;
 
+using API.DTOs;
 using Models;
 
 public interface IItemService
 {
-    ICollection<Item> GetAll();
+    ICollection<ItemResponse> GetAll();
     Item? GetByID(int id);
 }

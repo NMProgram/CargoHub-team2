@@ -1,3 +1,4 @@
+using API.DTOs;
 using API.Models;
 using API.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -16,9 +17,9 @@ public class ItemsController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<Item> GetAll()
+    public ActionResult<ItemResponse> GetAll()
     {
-        ICollection<Item> items = _service.GetAll();
+        ICollection<ItemResponse> items = _service.GetAll();
         return items.Count == 0 ? NoContent() : Ok(items);
     }
 

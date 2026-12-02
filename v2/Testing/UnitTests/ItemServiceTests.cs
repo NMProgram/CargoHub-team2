@@ -2,6 +2,8 @@
 using API.Repositories;
 using Moq;
 using API.Services;
+using API.DTOs;
+using API.Factories;
 
 namespace UnitTests;
 
@@ -10,7 +12,7 @@ public class ItemServiceTests
     private readonly Mock<IRepository<Item>> _mock = new Mock<IRepository<Item>>();
 
     [Fact]
-    public void GetAll_Items_ReturnsAllItems()
+    public void GetAll2_Items_ReturnsAllItems()
     {
         // Given
         Item[] expected = [new Item { ID = 1 }, new Item { ID = 2 }];
@@ -18,10 +20,10 @@ public class ItemServiceTests
         ItemService service = new ItemService(_mock.Object);
 
         // When
-        ICollection<Item> results = service.GetAll();
+        ItemResponse[] results = service.GetAll().ToArray();
 
         // Then
-        Assert.Equal(expected, results);
+        Assert.Equal(expected.Select(ItemFactory.ToResponse), results);
     }
 
     [Fact]
@@ -32,7 +34,7 @@ public class ItemServiceTests
         ItemService service = new ItemService(_mock.Object);
 
         // When
-        ICollection<Item> results = service.GetAll();
+        ICollection<ItemResponse> results = service.GetAll();
 
         // Then
         Assert.Empty(results);

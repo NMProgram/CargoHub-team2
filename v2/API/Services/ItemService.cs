@@ -1,3 +1,5 @@
+using API.DTOs;
+using API.Factories;
 using API.Models;
 using API.Repositories;
 
@@ -12,9 +14,9 @@ public class ItemService : IItemService
         _repo = repo;
     }
 
-    public ICollection<Item> GetAll()
+    public ICollection<ItemResponse> GetAll()
     {
-        return _repo.FindAll();
+        return _repo.FindAll().Select(ItemFactory.ToResponse).ToArray();
     }
 
     public Item? GetByID(int id)

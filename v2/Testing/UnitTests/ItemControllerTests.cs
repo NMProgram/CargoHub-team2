@@ -1,4 +1,5 @@
 using API.Controllers;
+using API.DTOs;
 using API.Models;
 using API.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -14,16 +15,19 @@ public class ItemControllerTests
     public void GetAll_Items_ReturnsOKWithItems()
     {
         // Given
-        ICollection<Item> items = [new Item { ID = 1 }, new Item { ID = 2 }];
-        _mock.Setup(i => i.GetAll()).Returns(items);
+        ICollection<ItemResponse> exp = [
+            new ItemResponse { ID = 1, Description = "Es dolor" },
+            new ItemResponse { ID = 2, Description = "Lorem ipsum" }
+        ];
+        _mock.Setup(i => i.GetAll()).Returns(exp);
         ItemsController ctr = new ItemsController(_mock.Object);
 
         // When
-        ActionResult<Item> response = ctr.GetAll();
+        ActionResult<ItemResponse> response = ctr.GetAll();
 
         // Then
         OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
-        Assert.Equal(items, httpResponse.Value);
+        Assert.Equal(exp, httpResponse.Value);
     }
 
     [Fact]
@@ -34,7 +38,7 @@ public class ItemControllerTests
         ItemsController ctr = new ItemsController(_mock.Object);
 
         // When
-        ActionResult<Item> response = ctr.GetAll();
+        ActionResult<ItemResponse> response = ctr.GetAll();
 
         // Then
         Assert.IsType<NoContentResult>(response.Result);
@@ -68,6 +72,6 @@ public class ItemControllerTests
         ActionResult<Item> response = ctr.GetByID(It.IsAny<int>());
 
         // Then
-        Assert.IsType<NotFoundResult>(response.Result);
+        Assert.IsType<NotFoundObjectResult>(response.Result);
     }
 }
