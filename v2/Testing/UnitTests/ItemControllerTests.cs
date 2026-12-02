@@ -74,4 +74,36 @@ public class ItemControllerTests
         // Then
         Assert.IsType<NotFoundObjectResult>(response.Result);
     }
+
+    [Fact]
+    public void GetByID2_Found_ReturnsOKWithItem()
+    {
+        // Given
+        int id = It.IsAny<int>();
+        ItemResponse exp = new ItemResponse { ID = id, Description = "Lorem ipsum" };
+        _mock.Setup(i => i.GetByID2(id)).Returns(exp);
+        ItemsController ctr = new ItemsController(_mock.Object);
+
+        // When
+        ActionResult<ItemResponse> response = ctr.GetByID2(id);
+
+        // Then
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
+        ItemResponse result = Assert.IsType<ItemResponse>(httpResponse.Value);
+        Assert.Equal(exp, result);
+    }
+
+    [Fact]
+    public void GetByID2_NotFound_ReturnsNotFound()
+    {
+        // Given
+        _mock.Setup(i => i.GetByID(It.IsAny<int>())).Returns((Item?)null);
+        ItemsController ctr = new ItemsController(_mock.Object);
+
+        // When
+        ActionResult<ItemResponse> response = ctr.GetByID2(It.IsAny<int>());
+
+        // Then
+        Assert.IsType<NotFoundObjectResult>(response.Result);
+    }
 }
