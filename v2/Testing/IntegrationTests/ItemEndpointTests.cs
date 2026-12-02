@@ -1,6 +1,7 @@
 ﻿using System.Net;
 using System.Net.Http.Json;
 using API;
+using API.DTOs;
 using API.Models;
 
 namespace IntegrationTests;
@@ -23,7 +24,7 @@ public class ItemEndpointTests : IClassFixture<MemoryAppFactory<Program>>
 
         // When
         HttpResponseMessage response = await client.GetAsync($"{ItemsURL}");
-        ICollection<Item>? items = await response.Content.ReadFromJsonAsync<ICollection<Item>>();
+        ICollection<ItemResponse>? items = await response.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
 
         // Then
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -40,7 +41,7 @@ public class ItemEndpointTests : IClassFixture<MemoryAppFactory<Program>>
 
         // When
         HttpResponseMessage response = await client.GetAsync($"{ItemsURL}/{id}");
-        Item? item = await response.Content.ReadFromJsonAsync<Item>();
+        ItemResponse? item = await response.Content.ReadFromJsonAsync<ItemResponse>();
 
         // Then
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
