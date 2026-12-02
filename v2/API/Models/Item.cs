@@ -21,8 +21,8 @@ public class Item
     public ItemPackaging Packaging { get; init; } = null!;
     public ItemPreservation Preservation { get; init; } = null!;
     public Supplier Supplier { get; init; } = null!;
-    public Inventory Inventory { get; init; } = null!;
 
+    public ICollection<Location> Locations { get; init; } = [];
     public ICollection<Transfer> Transfers { get; init; } = [];
     public ICollection<Order> Orders { get; init; } = [];
     public ICollection<Shipment> Shipments { get; init; } = [];
