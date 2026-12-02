@@ -49,43 +49,12 @@ public class ItemControllerTests
     {
         // Given
         int id = It.IsAny<int>();
-        _mock.Setup(i => i.GetByID(id)).Returns(new Item { ID = id });
-        ItemsController ctr = new ItemsController(_mock.Object);
-
-        // When
-        ActionResult<Item> response = ctr.GetByID(id);
-
-        // Then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
-        Item result = Assert.IsType<Item>(httpResponse.Value);
-        Assert.Equal(id, result.ID);
-    }
-
-    [Fact]
-    public void GetByID_NotFound_ReturnsNotFound()
-    {
-        // Given
-        _mock.Setup(i => i.GetByID(It.IsAny<int>())).Returns((Item?)null);
-        ItemsController ctr = new ItemsController(_mock.Object);
-
-        // When
-        ActionResult<Item> response = ctr.GetByID(It.IsAny<int>());
-
-        // Then
-        Assert.IsType<NotFoundObjectResult>(response.Result);
-    }
-
-    [Fact]
-    public void GetByID2_Found_ReturnsOKWithItem()
-    {
-        // Given
-        int id = It.IsAny<int>();
         ItemResponse exp = new ItemResponse { ID = id, Description = "Lorem ipsum" };
-        _mock.Setup(i => i.GetByID2(id)).Returns(exp);
+        _mock.Setup(i => i.GetByID(id)).Returns(exp);
         ItemsController ctr = new ItemsController(_mock.Object);
 
         // When
-        ActionResult<ItemResponse> response = ctr.GetByID2(id);
+        ActionResult<ItemResponse> response = ctr.GetByID(id);
 
         // Then
         OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
@@ -94,14 +63,14 @@ public class ItemControllerTests
     }
 
     [Fact]
-    public void GetByID2_NotFound_ReturnsNotFound()
+    public void GetByID_NotFound_ReturnsNotFound()
     {
         // Given
-        _mock.Setup(i => i.GetByID(It.IsAny<int>())).Returns((Item?)null);
+        _mock.Setup(i => i.GetByID(It.IsAny<int>())).Returns((ItemResponse?)null);
         ItemsController ctr = new ItemsController(_mock.Object);
 
         // When
-        ActionResult<ItemResponse> response = ctr.GetByID2(It.IsAny<int>());
+        ActionResult<ItemResponse> response = ctr.GetByID(It.IsAny<int>());
 
         // Then
         Assert.IsType<NotFoundObjectResult>(response.Result);

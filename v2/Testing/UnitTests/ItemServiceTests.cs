@@ -12,7 +12,7 @@ public class ItemServiceTests
     private readonly Mock<IRepository<Item>> _mock = new Mock<IRepository<Item>>();
 
     [Fact]
-    public void GetAll2_Items_ReturnsAllItems()
+    public void GetAll_Items_ReturnsAllItems()
     {
         // Given
         Item[] expected = [new Item { ID = 1 }, new Item { ID = 2 }];
@@ -49,7 +49,7 @@ public class ItemServiceTests
         ItemService service = new ItemService(_mock.Object);
 
         // When
-        Item? result = service.GetByID(id);
+        ItemResponse? result = service.GetByID(id);
 
         // Then
         Assert.NotNull(result);
@@ -65,38 +65,7 @@ public class ItemServiceTests
         ItemService service = new ItemService(_mock.Object);
 
         // When
-        Item? result = service.GetByID(id);
-
-        // Then
-        Assert.Null(result);
-    }
-
-    [Fact]
-    public void GetByID2_Found_ReturnsItemWithID()
-    {
-        // Given
-        int id = 1;
-        _mock.Setup(r => r.FindFirst(item => item.ID == id)).Returns(new Item { ID = id });
-        ItemService service = new ItemService(_mock.Object);
-
-        // When
-        ItemResponse? result = service.GetByID2(id);
-
-        // Then
-        Assert.NotNull(result);
-        Assert.Equal(id, result.ID);
-    }
-
-    [Fact]
-    public void GetByID2_NotFound_ReturnsNull()
-    {
-        // Given
-        int id = 1;
-        _mock.Setup(r => r.FindFirst(item => item.ID == id)).Returns((Item?)null);
-        ItemService service = new ItemService(_mock.Object);
-
-        // When
-        ItemResponse? result = service.GetByID2(id);
+        ItemResponse? result = service.GetByID(id);
 
         // Then
         Assert.Null(result);

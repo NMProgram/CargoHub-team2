@@ -19,12 +19,7 @@ public class ItemService : IItemService
         return _repo.FindAll().Select(ItemFactory.ToResponse).ToArray();
     }
 
-    public Item? GetByID(int id)
-    {
-        return _repo.FindFirst(item => item.ID == id);
-    }
-
-    public ItemResponse? GetByID2(int id)
+    public ItemResponse? GetByID(int id)
     {
         Item? result = _repo.FindFirst(item => item.ID == id);
         return result is not null ? ItemFactory.ToResponse(result) : null;

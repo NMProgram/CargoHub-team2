@@ -24,15 +24,9 @@ public class ItemsController : ControllerBase
     }
 
     [HttpGet("{id:int}")]
-    public ActionResult<Item> GetByID(int id)
+    public ActionResult<ItemResponse> GetByID(int id)
     {
-        Item? item = _service.GetByID(id);
-        return item is null ? NotFound($"No item with ID {id} was found.") : Ok(item);
-    }
-
-    public ActionResult<ItemResponse> GetByID2(int id)
-    {
-        ItemResponse? item = _service.GetByID2(id);
+        ItemResponse? item = _service.GetByID(id);
         return item is null ? NotFound($"No item with ID {id} was found.") : Ok(item);
     }
 }
