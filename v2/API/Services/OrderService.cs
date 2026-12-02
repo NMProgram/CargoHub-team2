@@ -3,7 +3,8 @@ using API.Repositories;
 
 namespace API.Services;
 
-public class OrderService
+
+public class OrderService : IOrderService
 {
     
     private readonly IRepository<Order> _repo;
@@ -18,7 +19,7 @@ public class OrderService
         return _repo.FindAll();
     }
 
-    public Order GetByID(int id)
+    public Order? GetByID(int id)
     {
         return _repo.FindFirst(order => order.ID == id);
     }
