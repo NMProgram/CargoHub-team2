@@ -3,7 +3,7 @@ using API.Repositories;
 
 namespace API.Services;
 
-public class ItemService
+public class ItemService : IItemService
 {
     private readonly IRepository<Item> _repo;
 
