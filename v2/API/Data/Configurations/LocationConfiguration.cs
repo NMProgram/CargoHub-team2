@@ -10,7 +10,8 @@ public class LocationConfiguration : IEntityTypeConfiguration<Location>
     {
         entity.Property(l => l.ID).UseAutoincrement();
 
-        entity.HasOne(l => l.Inventory).WithMany(inv => inv.Locations);
+        entity.HasMany(l => l.Items).WithMany(item => item.Locations).UsingEntity<Inventory>();
+
         entity.HasOne(l => l.Warehouse).WithMany(w => w.Locations);
     }
 }
