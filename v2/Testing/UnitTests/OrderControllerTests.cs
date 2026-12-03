@@ -1,12 +1,13 @@
 namespace UnitTests;
 
-using API.Models;
 using API.Controllers;
-using API.Services;
-using Microsoft.AspNetCore.Mvc;
-using Moq;
 using API.DTOs;
 using API.Factories;
+using API.Services;
+
+using Microsoft.AspNetCore.Mvc;
+
+using Moq;
 
 public class OrderControllersTests
 {
@@ -28,7 +29,7 @@ public class OrderControllersTests
 
         // Then
         OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(results.Result);
-        Assert.Equal(orders, httpResponse.Value);    
+        Assert.Equal(orders, httpResponse.Value);
     }
 
     [Fact]
@@ -42,7 +43,7 @@ public class OrderControllersTests
         ActionResult<OrderResponse> results = controller.GetAll();
 
         // Then
-        Assert.IsType<NoContentResult>(results.Result); 
+        Assert.IsType<NoContentResult>(results.Result);
     }
 
     [Fact]
@@ -59,8 +60,8 @@ public class OrderControllersTests
         // Then
         OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
         OrderResponse result = Assert.IsType<OrderResponse>(httpResponse.Value);
-        Assert.Equal(order, result);    
-}
+        Assert.Equal(order, result);
+    }
 
     [Fact]
     public void GetByID_NoOrder_ReturnsNoContentStatus()
@@ -74,6 +75,6 @@ public class OrderControllersTests
         ActionResult<OrderResponse> response = controller.GetByID(999);
 
         // Then
-        Assert.IsType<NotFoundObjectResult>(response.Result); 
+        Assert.IsType<NotFoundObjectResult>(response.Result);
     }
 }

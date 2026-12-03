@@ -1,11 +1,12 @@
 namespace UnitTests;
 
+using API.DTOs;
+using API.Factories;
 using API.Models;
 using API.Repositories;
 using API.Services;
+
 using Moq;
-using API.DTOs;
-using API.Factories;
 
 
 public class OrderServiceTests
@@ -49,7 +50,7 @@ public class OrderServiceTests
     {
         // Given
         int id = 1;
-        Order expected = new Order{ ID = id, CustomerPONumber = "1" };
+        Order expected = new Order { ID = id, CustomerPONumber = "1" };
         _mock.Setup(r => r.FindFirst(order => order.ID == id)).Returns(expected);
         OrderService service = new OrderService(_mock.Object);
 

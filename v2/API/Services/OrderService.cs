@@ -1,13 +1,13 @@
 namespace API.Services;
 
-using API.Models;
-using API.Repositories;
 using API.DTOs;
 using API.Factories;
+using API.Models;
+using API.Repositories;
 
 public class OrderService : IOrderService
 {
-    
+
     private readonly IRepository<Order> _repo;
     public OrderService(IRepository<Order> repo)
     {
@@ -16,8 +16,8 @@ public class OrderService : IOrderService
 
     public ICollection<OrderResponse> GetAll()
     {
-        
-        return _repo.FindAll().Select(OrderFactory.ToResponse).ToArray();
+
+        return [.. _repo.FindAll().Select(OrderFactory.ToResponse)];
     }
 
     public OrderResponse? GetByID(int id)

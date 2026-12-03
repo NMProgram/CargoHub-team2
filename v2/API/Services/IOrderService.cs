@@ -1,7 +1,6 @@
 namespace API.Services;
 
 using API.DTOs;
-using API.Models;
 
 public interface IOrderService
 {
