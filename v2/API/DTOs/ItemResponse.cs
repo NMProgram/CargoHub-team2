@@ -1,0 +1,13 @@
+namespace API.DTOs;
+
+public record ItemResponse
+{
+    public required int ID { get; init; }
+    public required string Description { get; init; }
+    public required string Barcode { get; init; }
+    public required string ModelNumber { get; init; }
+    public required int CommodityCode { get; init; }
+    public required double UnitWeight { get; init; }
+    public required int CaseSize { get; init; }
+    public required string SupplierSKU { get; init; }
+}

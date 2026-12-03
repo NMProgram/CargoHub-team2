@@ -1,7 +1,8 @@
 namespace API.Data;
 
-using Models;
 using Microsoft.EntityFrameworkCore;
+
+using Models;
 
 public class CargoHubDbContext(DbContextOptions<CargoHubDbContext> options) : DbContext(options)
 {

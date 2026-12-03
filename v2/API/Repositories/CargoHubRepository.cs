@@ -1,7 +1,9 @@
 namespace API.Repositories;
 
-using Data;
 using System.Linq.Expressions;
+
+using Data;
+
 using Microsoft.EntityFrameworkCore;
 
 public class CargoHubRepository<T> : IRepository<T>
@@ -26,7 +28,7 @@ where T : class
 
     public ICollection<T> FindAll(params Expression<Func<T, object>>[] includes)
     {
-        return ApplyIncludes(_set, includes).ToArray();
+        return [.. ApplyIncludes(_set, includes)];
     }
 
     public T? FindFirst(Expression<Func<T, bool>> predicate, params Expression<Func<T, object>>[] includes)
@@ -37,7 +39,7 @@ where T : class
     public ICollection<T> FindMany(Expression<Func<T, bool>> predicate, params Expression<Func<T, object>>[] includes)
     {
         IQueryable<T> query = _set.Where(predicate);
-        return ApplyIncludes(query, includes).ToArray();
+        return [.. ApplyIncludes(query, includes)];
     }
 
     private static IQueryable<T> ApplyIncludes(IQueryable<T> query, Expression<Func<T, object>>[] includes)
