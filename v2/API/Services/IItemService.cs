@@ -1,7 +1,6 @@
 namespace API.Services;
 
 using API.DTOs;
-using Models;
 
 public interface IItemService
 {

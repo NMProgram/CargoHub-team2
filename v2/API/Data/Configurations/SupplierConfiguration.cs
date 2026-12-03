@@ -1,8 +1,9 @@
+namespace API.Data.Configurations;
+
 using API.Models;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
-namespace API.Data.Configurations;
 
 public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
 {

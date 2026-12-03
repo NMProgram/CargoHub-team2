@@ -1,9 +1,9 @@
-using API.DTOs;
-using API.Models;
-using API.Services;
-using Microsoft.AspNetCore.Mvc;
-
 namespace API.Controllers;
+
+using API.DTOs;
+using API.Services;
+
+using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]

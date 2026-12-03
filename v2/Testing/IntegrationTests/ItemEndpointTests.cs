@@ -1,10 +1,10 @@
-﻿using System.Net;
+﻿namespace IntegrationTests;
+
+using System.Net;
 using System.Net.Http.Json;
+
 using API;
 using API.DTOs;
-using API.Models;
-
-namespace IntegrationTests;
 
 public class ItemEndpointTests : IClassFixture<MemoryAppFactory<Program>>
 {

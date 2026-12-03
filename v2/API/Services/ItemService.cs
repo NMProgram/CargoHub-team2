@@ -1,9 +1,9 @@
+namespace API.Services;
+
 using API.DTOs;
 using API.Factories;
 using API.Models;
 using API.Repositories;
-
-namespace API.Services;
 
 public class ItemService : IItemService
 {
@@ -16,7 +16,7 @@ public class ItemService : IItemService
 
     public ICollection<ItemResponse> GetAll()
     {
-        return _repo.FindAll().Select(ItemFactory.ToResponse).ToArray();
+        return [.. _repo.FindAll().Select(ItemFactory.ToResponse)];
     }
 
     public ItemResponse? GetByID(int id)
