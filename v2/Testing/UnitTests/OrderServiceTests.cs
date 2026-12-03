@@ -1,10 +1,12 @@
+namespace UnitTests;
+
 using API.Models;
 using API.Repositories;
 using API.Services;
 using Moq;
+using API.DTOs;
+using API.Factories;
 
-
-namespace UnitTests;
 
 public class OrderServiceTests
 {
@@ -14,15 +16,16 @@ public class OrderServiceTests
     public void GetAll_Orders_ReturnsAllOrders()
     {
         // Given
-        Order[] expected = [new Order{ ID = 1, CustomerPONumber = "1" }, new Order { ID = 2, CustomerPONumber = "2"}];
+        Order[] expected = [OrderFactory.ExampleOrder1, OrderFactory.ExampleOrder2];
+
         _mock.Setup(r => r.FindAll()).Returns(expected);
         OrderService service = new OrderService(_mock.Object);
 
         // When
-        ICollection<Order> results = service.GetAll();
+        ICollection<OrderResponse> results = service.GetAll();
 
         // Then
-        Assert.Equal(expected, results);
+        Assert.Equal(expected.Select(OrderFactory.ToResponse), results);
     }
 
     [Fact]
@@ -34,10 +37,10 @@ public class OrderServiceTests
         OrderService service = new OrderService(_mock.Object);
 
         // When
-        ICollection<Order> results = service.GetAll();
+        ICollection<OrderResponse> response = service.GetAll();
 
         // Then
-        Assert.Empty(results);
+        Assert.Empty(response);
     }
 
 
@@ -45,29 +48,31 @@ public class OrderServiceTests
     public void GetByID_Order_ReturnsOrderWithID()
     {
         // Given
-        Order expected = new Order{ ID = 1, CustomerPONumber = "1" };
-        _mock.Setup(r => r.FindFirst(order => order.ID == 1)).Returns(expected);
+        int id = 1;
+        Order expected = new Order{ ID = id, CustomerPONumber = "1" };
+        _mock.Setup(r => r.FindFirst(order => order.ID == id)).Returns(expected);
         OrderService service = new OrderService(_mock.Object);
 
         // When
-        Order? results = service.GetByID(expected.ID);
+        OrderResponse? response = service.GetByID(id);
 
         // Then
-        Assert.Equal(expected, results);
+        Assert.NotNull(response);
+        Assert.Equal(id, response.ID);
     }
 
     [Fact]
     public void GetByID_NoOrder_ReturnsNull()
     {
         // Given
-        Order expected = new Order{ ID = 1, CustomerPONumber = "1" };
-        _mock.Setup(r => r.FindFirst(order => order.ID == 2)).Returns(expected);
+        int id = 1;
+        _mock.Setup(r => r.FindFirst(order => order.ID == id)).Returns((Order?)null);
         OrderService service = new OrderService(_mock.Object);
 
         // When
-        Order? results = service.GetByID(expected.ID);
+        OrderResponse? response = service.GetByID(id);
 
         // Then
-        Assert.Null(results);
+        Assert.Null(response);
     }
 }

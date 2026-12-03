@@ -1,10 +1,12 @@
+namespace UnitTests;
+
 using API.Models;
 using API.Controllers;
 using API.Services;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
-
-namespace UnitTests;
+using API.DTOs;
+using API.Factories;
 
 public class OrderControllersTests
 {
@@ -14,12 +16,15 @@ public class OrderControllersTests
     public void GetAll_Orders_ReturnsOKStatusWithOrders()
     {
         // Given
-        ICollection<Order> orders = [ new Order{ ID = 1, CustomerPONumber = "1"}, new Order{ ID = 2, CustomerPONumber = "2" }];
+        ICollection<OrderResponse> orders = [
+            OrderFactory.ToResponse(OrderFactory.ExampleOrder1),
+            OrderFactory.ToResponse(OrderFactory.ExampleOrder2)
+        ];
         _mock.Setup(r => r.GetAll()).Returns(orders);
-        OrdersController service = new OrdersController(_mock.Object);
+        OrdersController controller = new OrdersController(_mock.Object);
 
         // When
-        ActionResult<Order> results = service.GetAll();
+        ActionResult<OrderResponse> results = controller.GetAll();
 
         // Then
         OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(results.Result);
@@ -30,12 +35,11 @@ public class OrderControllersTests
     public void GetAll_NoOrders_ReturnsNoContentStatus()
     {
         // Given
-        ICollection<Order> orders = [];
-        _mock.Setup(r => r.GetAll()).Returns(orders);
-        OrdersController service = new OrdersController(_mock.Object);
+        _mock.Setup(r => r.GetAll()).Returns([]);
+        OrdersController controller = new OrdersController(_mock.Object);
 
         // When
-        ActionResult<Order> results = service.GetAll();
+        ActionResult<OrderResponse> results = controller.GetAll();
 
         // Then
         Assert.IsType<NoContentResult>(results.Result); 
@@ -44,33 +48,32 @@ public class OrderControllersTests
     [Fact]
     public void GetByID_Order_ReturnsOkStatusWithOrder()
     {
-        int id = 1;
         // Given
-        Order order = new Order{ ID = id, CustomerPONumber = "1"};
-        _mock.Setup(r => r.GetByID(id)).Returns(order);
-        OrdersController service = new OrdersController(_mock.Object);
+        OrderResponse order = OrderFactory.ToResponse(OrderFactory.ExampleOrder1);
+        _mock.Setup(r => r.GetByID(order.ID)).Returns(order);
+        OrdersController controller = new OrdersController(_mock.Object);
 
         // When
-        ActionResult<Order> result = service.GetByID(id);
+        ActionResult<OrderResponse> response = controller.GetByID(order.ID);
 
         // Then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(result.Result);
-        Assert.Equal(order, httpResponse.Value);    
-    }
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
+        OrderResponse result = Assert.IsType<OrderResponse>(httpResponse.Value);
+        Assert.Equal(order, result);    
+}
 
     [Fact]
     public void GetByID_NoOrder_ReturnsNoContentStatus()
     {
-        int id = 1;
         // Given
-        Order order = new Order{ ID = id, CustomerPONumber = "1"};
-        _mock.Setup(r => r.GetByID(id)).Returns(order);
-        OrdersController service = new OrdersController(_mock.Object);
+        OrderResponse order = OrderFactory.ToResponse(OrderFactory.ExampleOrder1);
+        _mock.Setup(r => r.GetByID(order.ID)).Returns(order);
+        OrdersController controller = new OrdersController(_mock.Object);
 
         // When
-        ActionResult<Order> result = service.GetByID(999);
+        ActionResult<OrderResponse> response = controller.GetByID(999);
 
         // Then
-        Assert.IsType<NotFoundResult>(result.Result); 
+        Assert.IsType<NotFoundObjectResult>(response.Result); 
     }
 }

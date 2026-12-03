@@ -1,3 +1,4 @@
+using API.DTOs;
 using API.Models;
 using API.Repositories;
 using API.Services;
@@ -16,14 +17,14 @@ public class OrdersController : ControllerBase
         _service = service;
     }
 
-    public ActionResult<Order> GetAll()
+    public ActionResult<OrderResponse> GetAll()
     {
-        ICollection<Order> orders = _service.GetAll();
+        ICollection<OrderResponse> orders = _service.GetAll();
         return orders.Count == 0 ? NoContent() : Ok(orders);
     }
-    public ActionResult<Order> GetByID(int id)
+    public ActionResult<OrderResponse> GetByID(int id)
     {
-        Order? order = _service.GetByID(id);
-        return order is null ? NotFound() : Ok(order);
+        OrderResponse? order = _service.GetByID(id);
+        return order is null ? NotFound($"No order with ID {id} was found.") : Ok(order);
     }
 }

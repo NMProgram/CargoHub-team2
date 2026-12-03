@@ -1,9 +1,10 @@
-using API.Models;
-
 namespace API.Services;
+
+using API.DTOs;
+using API.Models;
 
 public interface IOrderService
 {
-    ICollection<Order> GetAll();
-    Order? GetByID(int id);
+    ICollection<OrderResponse> GetAll();
+    OrderResponse? GetByID(int id);
 }

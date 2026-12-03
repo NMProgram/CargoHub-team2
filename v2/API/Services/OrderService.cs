@@ -1,8 +1,9 @@
-using API.Models;
-using API.Repositories;
-
 namespace API.Services;
 
+using API.Models;
+using API.Repositories;
+using API.DTOs;
+using API.Factories;
 
 public class OrderService : IOrderService
 {
@@ -13,15 +14,16 @@ public class OrderService : IOrderService
         _repo = repo;
     }
 
-    public ICollection<Order> GetAll()
+    public ICollection<OrderResponse> GetAll()
     {
         
-        return _repo.FindAll();
+        return _repo.FindAll().Select(OrderFactory.ToResponse).ToArray();
     }
 
-    public Order? GetByID(int id)
+    public OrderResponse? GetByID(int id)
     {
-        return _repo.FindFirst(order => order.ID == id);
+        Order? result = _repo.FindFirst(order => order.ID == id);
+        return result is not null ? OrderFactory.ToResponse(result) : null;
     }
 
 }
