@@ -1,11 +1,12 @@
-﻿using API.Models;
-using API.Repositories;
-using Moq;
-using API.Services;
+﻿namespace UnitTests;
+
 using API.DTOs;
 using API.Factories;
+using API.Models;
+using API.Repositories;
+using API.Services;
 
-namespace UnitTests;
+using Moq;
 
 public class ItemServiceTests
 {
@@ -20,7 +21,7 @@ public class ItemServiceTests
         ItemService service = new ItemService(_mock.Object);
 
         // When
-        ItemResponse[] results = service.GetAll().ToArray();
+        ItemResponse[] results = [.. service.GetAll()];
 
         // Then
         Assert.Equal(expected.Select(ItemFactory.ToResponse), results);

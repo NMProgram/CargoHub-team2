@@ -1,7 +1,7 @@
+namespace API.Factories;
+
 using API.DTOs;
 using API.Models;
-
-namespace API.Factories;
 
 public static class ItemFactory
 {

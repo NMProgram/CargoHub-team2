@@ -1,6 +1,6 @@
-using System.Linq.Expressions;
-
 namespace API.Repositories;
+
+using System.Linq.Expressions;
 
 public interface IRepository<T>
 where T : class

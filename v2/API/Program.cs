@@ -1,9 +1,12 @@
 namespace API;
 
-using Data;
-using Repositories;
-using Microsoft.EntityFrameworkCore;
 using API.Services;
+
+using Data;
+
+using Microsoft.EntityFrameworkCore;
+
+using Repositories;
 
 public class Program
 {

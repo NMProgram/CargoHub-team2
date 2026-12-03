@@ -1,12 +1,13 @@
+namespace IntegrationTests;
+
 using API.Data;
 using API.Models;
+
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
-
-namespace IntegrationTests;
 
 public class MemoryAppFactory<TProgram> : WebApplicationFactory<TProgram> where TProgram : class
 {
@@ -21,7 +22,7 @@ public class MemoryAppFactory<TProgram> : WebApplicationFactory<TProgram> where 
                 options.UseSqlite("Data Source=testing.db");
             });
 
-            SetupDatabase(services);
+            MemoryAppFactory<TProgram>.SetupDatabase(services);
 
         });
 
@@ -39,7 +40,7 @@ public class MemoryAppFactory<TProgram> : WebApplicationFactory<TProgram> where 
         }
     }
 
-    private void SetupDatabase(IServiceCollection services)
+    private static void SetupDatabase(IServiceCollection services)
     {
         using IServiceScope scope = services.BuildServiceProvider().CreateScope();
 
@@ -48,10 +49,10 @@ public class MemoryAppFactory<TProgram> : WebApplicationFactory<TProgram> where 
         context.Database.EnsureDeleted();
         context.Database.EnsureCreated();
 
-        SeedDatabase(context);
+        MemoryAppFactory<TProgram>.SeedDatabase(context);
     }
 
-    private void SeedDatabase(CargoHubDbContext ctx)
+    private static void SeedDatabase(CargoHubDbContext ctx)
     {
         DateTimeOffset offset = new DateTimeOffset(2025, 8, 20, 23, 0, 0, TimeSpan.FromHours(1));
         ItemPackaging packaging = new ItemPackaging
