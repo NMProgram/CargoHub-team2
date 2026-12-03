@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace API.Migrations
 {
     [DbContext(typeof(CargoHubDbContext))]
-    [Migration("20261130111245_Initialize Models")]
-    partial class InitializeModels
+    [Migration("20261203140400_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -152,6 +152,8 @@ namespace API.Migrations
 
                     b.HasKey("ItemID", "LocationID");
 
+                    b.HasIndex("LocationID");
+
                     b.ToTable("Inventories");
                 });
 
@@ -182,12 +184,6 @@ namespace API.Migrations
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("TEXT");
-
-                    b.Property<int>("InventoryItemID")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("InventoryLocationID")
-                        .HasColumnType("INTEGER");
 
                     b.Property<string>("ModelNumber")
                         .IsRequired()
@@ -221,8 +217,6 @@ namespace API.Migrations
                     b.HasIndex("PreservationID");
 
                     b.HasIndex("SupplierID");
-
-                    b.HasIndex("InventoryItemID", "InventoryLocationID");
 
                     b.ToTable("Items");
                 });
@@ -311,12 +305,6 @@ namespace API.Migrations
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("InventoryItemID")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("InventoryLocationID")
-                        .HasColumnType("INTEGER");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -330,8 +318,6 @@ namespace API.Migrations
                     b.HasKey("ID");
 
                     b.HasIndex("WarehouseID");
-
-                    b.HasIndex("InventoryItemID", "InventoryLocationID");
 
                     b.ToTable("Locations");
                 });
@@ -736,6 +722,25 @@ namespace API.Migrations
                     b.Navigation("Contact");
                 });
 
+            modelBuilder.Entity("API.Models.Inventory", b =>
+                {
+                    b.HasOne("API.Models.Item", "Item")
+                        .WithMany()
+                        .HasForeignKey("ItemID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("API.Models.Location", "Location")
+                        .WithMany()
+                        .HasForeignKey("LocationID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Item");
+
+                    b.Navigation("Location");
+                });
+
             modelBuilder.Entity("API.Models.Item", b =>
                 {
                     b.HasOne("API.Models.ItemAssortment", "Assortment")
@@ -762,15 +767,7 @@ namespace API.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("API.Models.Inventory", "Inventory")
-                        .WithMany("Items")
-                        .HasForeignKey("InventoryItemID", "InventoryLocationID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("Assortment");
-
-                    b.Navigation("Inventory");
 
                     b.Navigation("Packaging");
 
@@ -786,14 +783,6 @@ namespace API.Migrations
                         .HasForeignKey("WarehouseID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("API.Models.Inventory", "Inventory")
-                        .WithMany("Locations")
-                        .HasForeignKey("InventoryItemID", "InventoryLocationID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Inventory");
 
                     b.Navigation("Warehouse");
                 });
@@ -1021,13 +1010,6 @@ namespace API.Migrations
                     b.Navigation("Suppliers");
 
                     b.Navigation("Warehouses");
-                });
-
-            modelBuilder.Entity("API.Models.Inventory", b =>
-                {
-                    b.Navigation("Items");
-
-                    b.Navigation("Locations");
                 });
 
             modelBuilder.Entity("API.Models.ItemAssortment", b =>

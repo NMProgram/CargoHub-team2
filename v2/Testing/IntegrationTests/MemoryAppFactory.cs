@@ -5,21 +5,24 @@ using API.Models;
 
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 
 public class MemoryAppFactory<TProgram> : WebApplicationFactory<TProgram> where TProgram : class
 {
+    private readonly SqliteConnection _connection = new SqliteConnection("Data Source=:memory:");
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        _connection.Open();
         builder.ConfigureServices(services =>
         {
             RemoveOldDbContext(services);
 
             services.AddDbContext<CargoHubDbContext>((container, options) =>
             {
-                options.UseSqlite("Data Source=testing.db");
+                options.UseSqlite(_connection);
             });
 
             MemoryAppFactory<TProgram>.SetupDatabase(services);
@@ -125,6 +128,43 @@ public class MemoryAppFactory<TProgram> : WebApplicationFactory<TProgram> where 
             UpdatedAt = offset
         };
 
+        Client client = new Client
+        {
+            ID = 1,
+            Name = "Jumbo",
+            Address = address,
+            Contact = contact,
+            CreatedAt = offset,
+            UpdatedAt = offset,
+        };
+
+        Warehouse warehouse = new Warehouse
+        {
+            ID = 1,
+            Code = "123",
+            Name = "Jumbo Warehouse 1",
+            Address = address,
+            Contact = contact,
+            CreatedAt = offset,
+            UpdatedAt = offset,
+        };
+
+        Order order = new Order
+        {
+            ID = 1,
+            IsShipped = false,
+            OrderDate = offset,
+            RequestDate = offset,
+            CustomerPONumber = "01",
+            ShippingNotes = "Example notes for the shipment",
+            Client = client,
+            ShipToClient = client,
+            BillToClient = client,
+            Warehouse = warehouse,
+            CreatedAt = offset,
+            UpdatedAt = offset,
+        };
+
         ctx.ItemPackagings.AddRange(packaging);
         ctx.ItemAssortments.AddRange(assortment);
         ctx.ItemPreservations.AddRange(preservation);
@@ -132,6 +172,7 @@ public class MemoryAppFactory<TProgram> : WebApplicationFactory<TProgram> where 
         ctx.Contacts.AddRange(contact);
         ctx.Suppliers.AddRange(supplier);
         ctx.Items.AddRange(item);
+        ctx.Orders.AddRange(order);
         ctx.SaveChanges();
     }
 }

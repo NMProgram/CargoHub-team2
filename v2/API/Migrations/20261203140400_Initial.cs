@@ -2,12 +2,10 @@
 
 namespace API.Migrations;
 
-using System;
-
 using Microsoft.EntityFrameworkCore.Migrations;
 
 /// <inheritdoc />
-public partial class InitializeModels : Migration
+public partial class Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -46,24 +44,6 @@ public partial class InitializeModels : Migration
             constraints: table =>
             {
                 table.PrimaryKey("PK_Contacts", x => x.ID);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "Inventories",
-            columns: table => new
-            {
-                ItemID = table.Column<int>(type: "INTEGER", nullable: false),
-                LocationID = table.Column<int>(type: "INTEGER", nullable: false),
-                QuantityOnHand = table.Column<int>(type: "INTEGER", nullable: false),
-                QuantityExpected = table.Column<int>(type: "INTEGER", nullable: false),
-                QuantityOrdered = table.Column<int>(type: "INTEGER", nullable: false),
-                QuantityAllocated = table.Column<int>(type: "INTEGER", nullable: false),
-                CreatedAt = table.Column<DateTimeOffset>(type: "TEXT", nullable: false),
-                UpdatedAt = table.Column<DateTimeOffset>(type: "TEXT", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_Inventories", x => new { x.ItemID, x.LocationID });
             });
 
         migrationBuilder.CreateTable(
@@ -311,19 +291,11 @@ public partial class InitializeModels : Migration
                 CaseSize = table.Column<int>(type: "INTEGER", nullable: false),
                 SupplierSKU = table.Column<string>(type: "TEXT", nullable: false),
                 CreatedAt = table.Column<DateTimeOffset>(type: "TEXT", nullable: false),
-                UpdatedAt = table.Column<DateTimeOffset>(type: "TEXT", nullable: false),
-                InventoryItemID = table.Column<int>(type: "INTEGER", nullable: false),
-                InventoryLocationID = table.Column<int>(type: "INTEGER", nullable: false)
+                UpdatedAt = table.Column<DateTimeOffset>(type: "TEXT", nullable: false)
             },
             constraints: table =>
             {
                 table.PrimaryKey("PK_Items", x => x.ID);
-                table.ForeignKey(
-                    name: "FK_Items_Inventories_InventoryItemID_InventoryLocationID",
-                    columns: x => new { x.InventoryItemID, x.InventoryLocationID },
-                    principalTable: "Inventories",
-                    principalColumns: ["ItemID", "LocationID"],
-                    onDelete: ReferentialAction.Cascade);
                 table.ForeignKey(
                     name: "FK_Items_ItemAssortments_AssortmentID",
                     column: x => x.AssortmentID,
@@ -360,19 +332,11 @@ public partial class InitializeModels : Migration
                 Code = table.Column<string>(type: "TEXT", nullable: false),
                 Name = table.Column<string>(type: "TEXT", nullable: false),
                 CreatedAt = table.Column<DateTimeOffset>(type: "TEXT", nullable: false),
-                UpdatedAt = table.Column<DateTimeOffset>(type: "TEXT", nullable: false),
-                InventoryItemID = table.Column<int>(type: "INTEGER", nullable: false),
-                InventoryLocationID = table.Column<int>(type: "INTEGER", nullable: false)
+                UpdatedAt = table.Column<DateTimeOffset>(type: "TEXT", nullable: false)
             },
             constraints: table =>
             {
                 table.PrimaryKey("PK_Locations", x => x.ID);
-                table.ForeignKey(
-                    name: "FK_Locations_Inventories_InventoryItemID_InventoryLocationID",
-                    columns: x => new { x.InventoryItemID, x.InventoryLocationID },
-                    principalTable: "Inventories",
-                    principalColumns: ["ItemID", "LocationID"],
-                    onDelete: ReferentialAction.Cascade);
                 table.ForeignKey(
                     name: "FK_Locations_Warehouses_WarehouseID",
                     column: x => x.WarehouseID,
@@ -424,6 +388,36 @@ public partial class InitializeModels : Migration
                     name: "FK_Orders_Warehouses_WarehouseID",
                     column: x => x.WarehouseID,
                     principalTable: "Warehouses",
+                    principalColumn: "ID",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "Inventories",
+            columns: table => new
+            {
+                ItemID = table.Column<int>(type: "INTEGER", nullable: false),
+                LocationID = table.Column<int>(type: "INTEGER", nullable: false),
+                QuantityOnHand = table.Column<int>(type: "INTEGER", nullable: false),
+                QuantityExpected = table.Column<int>(type: "INTEGER", nullable: false),
+                QuantityOrdered = table.Column<int>(type: "INTEGER", nullable: false),
+                QuantityAllocated = table.Column<int>(type: "INTEGER", nullable: false),
+                CreatedAt = table.Column<DateTimeOffset>(type: "TEXT", nullable: false),
+                UpdatedAt = table.Column<DateTimeOffset>(type: "TEXT", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Inventories", x => new { x.ItemID, x.LocationID });
+                table.ForeignKey(
+                    name: "FK_Inventories_Items_ItemID",
+                    column: x => x.ItemID,
+                    principalTable: "Items",
+                    principalColumn: "ID",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_Inventories_Locations_LocationID",
+                    column: x => x.LocationID,
+                    principalTable: "Locations",
                     principalColumn: "ID",
                     onDelete: ReferentialAction.Cascade);
             });
@@ -590,14 +584,14 @@ public partial class InitializeModels : Migration
             column: "ContactID");
 
         migrationBuilder.CreateIndex(
+            name: "IX_Inventories_LocationID",
+            table: "Inventories",
+            column: "LocationID");
+
+        migrationBuilder.CreateIndex(
             name: "IX_Items_AssortmentID",
             table: "Items",
             column: "AssortmentID");
-
-        migrationBuilder.CreateIndex(
-            name: "IX_Items_InventoryItemID_InventoryLocationID",
-            table: "Items",
-            columns: ["InventoryItemID", "InventoryLocationID"]);
 
         migrationBuilder.CreateIndex(
             name: "IX_Items_PackagingID",
@@ -613,11 +607,6 @@ public partial class InitializeModels : Migration
             name: "IX_Items_SupplierID",
             table: "Items",
             column: "SupplierID");
-
-        migrationBuilder.CreateIndex(
-            name: "IX_Locations_InventoryItemID_InventoryLocationID",
-            table: "Locations",
-            columns: ["InventoryItemID", "InventoryLocationID"]);
 
         migrationBuilder.CreateIndex(
             name: "IX_Locations_WarehouseID",
@@ -721,6 +710,9 @@ public partial class InitializeModels : Migration
     protected override void Down(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.DropTable(
+            name: "Inventories");
+
+        migrationBuilder.DropTable(
             name: "OrderItems");
 
         migrationBuilder.DropTable(
@@ -776,9 +768,6 @@ public partial class InitializeModels : Migration
 
         migrationBuilder.DropTable(
             name: "Clients");
-
-        migrationBuilder.DropTable(
-            name: "Inventories");
 
         migrationBuilder.DropTable(
             name: "Warehouses");
