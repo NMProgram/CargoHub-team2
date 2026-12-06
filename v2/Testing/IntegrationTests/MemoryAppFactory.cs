@@ -5,59 +5,40 @@ using API.Models;
 
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Data.Sqlite;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 
 public class MemoryAppFactory<TProgram> : WebApplicationFactory<TProgram> where TProgram : class
 {
-    private readonly SqliteConnection _connection = new SqliteConnection("Data Source=:memory:");
+    private static readonly Lock _lock = new();
+    private static bool s_isInitialized;
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        _connection.Open();
-        builder.ConfigureServices(services =>
-        {
-            RemoveOldDbContext(services);
-
-            services.AddDbContext<CargoHubDbContext>((container, options) =>
-            {
-                options.UseSqlite(_connection);
-            });
-
-            MemoryAppFactory<TProgram>.SetupDatabase(services);
-
-        });
-
+        builder.ConfigureServices(SetupDatabase);
         builder.UseEnvironment("Development");
     }
 
-    private static void RemoveOldDbContext(IServiceCollection services)
+    private void SetupDatabase(IServiceCollection services)
     {
-        ServiceDescriptor? dbContextDescriptor = services.SingleOrDefault(d =>
-            d.ServiceType == typeof(IDbContextOptionsConfiguration<CargoHubDbContext>));
-
-        if (dbContextDescriptor is not null)
+        lock(_lock)
         {
-            services.Remove(dbContextDescriptor);
+            if (s_isInitialized)
+            {
+                return;
+            }
+
+            using IServiceScope scope = services.BuildServiceProvider().CreateScope();
+            CargoHubDbContext context = scope.ServiceProvider.GetRequiredService<CargoHubDbContext>();
+            context.Database.EnsureDeleted();
+            context.Database.EnsureCreated();
+            MemoryAppFactory<TProgram>.SeedDatabase(context);
+            s_isInitialized = true;
         }
-    }
-
-    private static void SetupDatabase(IServiceCollection services)
-    {
-        using IServiceScope scope = services.BuildServiceProvider().CreateScope();
-
-        CargoHubDbContext context = scope.ServiceProvider.GetRequiredService<CargoHubDbContext>();
-
-        context.Database.EnsureDeleted();
-        context.Database.EnsureCreated();
-
-        MemoryAppFactory<TProgram>.SeedDatabase(context);
+        
     }
 
     private static void SeedDatabase(CargoHubDbContext ctx)
     {
-        DateTimeOffset offset = new DateTimeOffset(2025, 8, 20, 23, 0, 0, TimeSpan.FromHours(1));
+        DateTimeOffset offset = new DateTime(2025, 8, 20, 0, 0, 0, kind: DateTimeKind.Utc);
         ItemPackaging packaging = new ItemPackaging
         {
             ID = 1,
