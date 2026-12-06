@@ -13,6 +13,8 @@ public class Program
     {
         WebApplication app = BuildApp(args);
 
+        Seeder.SeedDatabase(app);
+
         app.MapControllers();
 
         app.Run();
@@ -34,7 +36,7 @@ public class Program
         string conString = builder.Configuration.GetConnectionString("Default") ??
             throw new InvalidOperationException("Connection string was not found.");
 
-        builder.Services.AddDbContext<CargoHubDbContext>(options => options.UseSqlite(conString));
+        builder.Services.AddDbContext<CargoHubDbContext>(options => options.UseNpgsql(conString));
     }
 
     static void SetupServices(WebApplicationBuilder builder) => builder.Services
