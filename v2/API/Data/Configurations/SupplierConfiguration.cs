@@ -9,7 +9,7 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
 {
     public void Configure(EntityTypeBuilder<Supplier> entity)
     {
-        entity.Property(c => c.ID).UseAutoincrement();
+        entity.Property(c => c.ID).UseSerialColumn();
 
         entity.HasOne(supplier => supplier.Address).WithOne(a => a.Supplier);
         entity.HasOne(supplier => supplier.Contact).WithMany(contact => contact.Suppliers);

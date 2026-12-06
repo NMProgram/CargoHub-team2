@@ -9,7 +9,7 @@ public class AddressConfiguration : IEntityTypeConfiguration<Address>
 {
     public void Configure(EntityTypeBuilder<Address> entity)
     {
-        entity.Property(a => a.ID).UseAutoincrement();
+        entity.Property(a => a.ID).UseSerialColumn();
 
         entity.HasOne(a => a.Warehouse).WithOne(w => w.Address);
         entity.HasOne(a => a.Supplier).WithOne(s => s.Address);
