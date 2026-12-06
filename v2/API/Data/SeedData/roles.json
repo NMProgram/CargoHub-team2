@@ -1,0 +1,44 @@
+[
+    {
+        "ID": 1,
+        "Name": "Dashboard User",
+        "CreatedAt": "2026-12-03T21:44:38Z",
+        "UpdatedAt": "2026-12-03T21:44:38Z"
+    },
+    {
+        "ID": 2,
+        "Name": "Facility Manager",
+        "CreatedAt": "2026-12-03T21:44:38Z",
+        "UpdatedAt": "2026-12-03T21:44:38Z"
+    },
+    {
+        "ID": 3,
+        "Name": "Smartglass User",
+        "CreatedAt": "2026-12-03T21:44:38Z",
+        "UpdatedAt": "2026-12-03T21:44:38Z"
+    },
+    {
+        "ID": 4,
+        "Name": "Order Picker",
+        "CreatedAt": "2026-12-03T21:44:38Z",
+        "UpdatedAt": "2026-12-03T21:44:38Z"
+    },
+    {
+        "ID": 5,
+        "Name": "Station User",
+        "CreatedAt": "2026-12-03T21:44:38Z",
+        "UpdatedAt": "2026-12-03T21:44:38Z"
+    },
+    {
+        "ID": 6,
+        "Name": "Shipping Station User",
+        "CreatedAt": "2026-12-03T21:44:38Z",
+        "UpdatedAt": "2026-12-03T21:44:38Z"
+    },
+    {
+        "ID": 7,
+        "Name": "Receiving Station User",
+        "CreatedAt": "2026-12-03T21:44:38Z",
+        "UpdatedAt": "2026-12-03T21:44:38Z"
+    }
+]

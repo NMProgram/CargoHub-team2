@@ -1,0 +1,14 @@
+[
+    {
+        "ID": 1,
+        "Name": "Scheduled"
+    },
+    {
+        "ID": 2,
+        "Name": "Transit"
+    },
+    {
+        "ID": 3,
+        "Name": "Delivered"
+    }
+]
