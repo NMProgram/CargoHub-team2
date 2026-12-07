@@ -8,12 +8,12 @@ using Microsoft.EntityFrameworkCore;
 
 public static class Seeder
 {
-    public static void SeedDatabase(WebApplication app)
+    public static async Task SeedDatabase(WebApplication app)
     {
-        using var scope = app.Services.CreateScope();
+        await using var scope = app.Services.CreateAsyncScope();
         var ctx = scope.ServiceProvider.GetRequiredService<CargoHubDbContext>();
-        ctx.Database.EnsureDeleted();
-        ctx.Database.EnsureCreated();
+        await ctx.Database.EnsureDeletedAsync();
+        await ctx.Database.EnsureCreatedAsync();
 
         HandleSeeding(ctx.Addresses, "addresses");
         HandleSeeding(ctx.Contacts, "contacts");
@@ -47,6 +47,13 @@ public static class Seeder
         HandleSeeding(ctx.Roles, "roles");
         HandleSeeding(ctx.UserRoles, "userroles");
         ctx.SaveChanges();
+    }
+
+    public static async Task Migrate(WebApplication app)
+    {
+        await using var scope = app.Services.CreateAsyncScope();
+        var ctx = scope.ServiceProvider.GetRequiredService<CargoHubDbContext>();
+        await ctx.Database.MigrateAsync();
     }
 
     private static void HandleSeeding<T>(DbSet<T> set, string fileName)
