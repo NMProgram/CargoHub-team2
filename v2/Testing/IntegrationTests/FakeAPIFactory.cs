@@ -5,59 +5,49 @@ using API.Models;
 
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 
-public class MemoryAppFactory<TProgram> : WebApplicationFactory<TProgram> where TProgram : class
+using Testcontainers.PostgreSql;
+
+public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncLifetime where TProgram : class
 {
-    private readonly SqliteConnection _connection = new SqliteConnection("Data Source=:memory:");
+    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:alpine")
+        .WithDatabase("cargohub")
+        .WithUsername("admin")
+        .WithPassword("PasswordTest123")
+        .Build();
+
+    public async Task InitializeAsync()
+    {
+        await _postgres.StartAsync();
+        await SetupDatabase(Services);
+    }
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        _connection.Open();
-        builder.ConfigureServices(services =>
-        {
-            RemoveOldDbContext(services);
-
-            services.AddDbContext<CargoHubDbContext>((container, options) =>
-            {
-                options.UseSqlite(_connection);
-            });
-
-            MemoryAppFactory<TProgram>.SetupDatabase(services);
-
-        });
-
-        builder.UseEnvironment("Development");
+        builder.UseSetting("ConnectionStrings:DefaultConnection", _postgres.GetConnectionString());
     }
 
-    private static void RemoveOldDbContext(IServiceCollection services)
+    async Task IAsyncLifetime.DisposeAsync()
     {
-        ServiceDescriptor? dbContextDescriptor = services.SingleOrDefault(d =>
-            d.ServiceType == typeof(IDbContextOptionsConfiguration<CargoHubDbContext>));
-
-        if (dbContextDescriptor is not null)
-        {
-            services.Remove(dbContextDescriptor);
-        }
+        await base.DisposeAsync();
+        await _postgres.DisposeAsync();
     }
 
-    private static void SetupDatabase(IServiceCollection services)
+    private static async Task SetupDatabase(IServiceProvider services)
     {
-        using IServiceScope scope = services.BuildServiceProvider().CreateScope();
-
+        using IServiceScope scope = services.CreateScope();
         CargoHubDbContext context = scope.ServiceProvider.GetRequiredService<CargoHubDbContext>();
-
-        context.Database.EnsureDeleted();
-        context.Database.EnsureCreated();
-
-        MemoryAppFactory<TProgram>.SeedDatabase(context);
+        await context.Database.MigrateAsync();
+        await context.Database.EnsureDeletedAsync();
+        await context.Database.EnsureCreatedAsync();
+        SeedDatabase(context);
     }
 
     private static void SeedDatabase(CargoHubDbContext ctx)
     {
-        DateTimeOffset offset = new DateTimeOffset(2025, 8, 20, 23, 0, 0, TimeSpan.FromHours(1));
+        DateTimeOffset offset = new DateTime(2025, 8, 20, 0, 0, 0, kind: DateTimeKind.Utc);
         ItemPackaging packaging = new ItemPackaging
         {
             ID = 1,

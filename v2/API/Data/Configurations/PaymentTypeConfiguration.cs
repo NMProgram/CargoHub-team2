@@ -9,7 +9,7 @@ public class PaymentTypeConfiguration : IEntityTypeConfiguration<PaymentType>
 {
     public void Configure(EntityTypeBuilder<PaymentType> entity)
     {
-        entity.Property(c => c.ID).UseAutoincrement();
+        entity.Property(c => c.ID).UseSerialColumn();
 
         entity.HasMany(ss => ss.Shipments).WithOne(s => s.PaymentType);
     }
