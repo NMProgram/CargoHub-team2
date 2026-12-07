@@ -6,12 +6,12 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
-public class ItemEndpointTests : IClassFixture<MemoryAppFactory<Program>>
+public class ItemEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 {
     private const string ItemsURL = "http://localhost:5041/api/items";
-    private readonly MemoryAppFactory<Program> _factory;
+    private readonly FakeAPIFactory<Program> _factory;
 
-    public ItemEndpointTests(MemoryAppFactory<Program> factory)
+    public ItemEndpointTests(FakeAPIFactory<Program> factory)
     {
         _factory = factory;
     }
