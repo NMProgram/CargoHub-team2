@@ -19,7 +19,7 @@ public class MemoryAppFactory<TProgram> : WebApplicationFactory<TProgram> where 
 
     private void SetupDatabase(IServiceCollection services)
     {
-        lock(_lock)
+        lock (_lock)
         {
             if (s_isInitialized)
             {
@@ -33,7 +33,7 @@ public class MemoryAppFactory<TProgram> : WebApplicationFactory<TProgram> where 
             MemoryAppFactory<TProgram>.SeedDatabase(context);
             s_isInitialized = true;
         }
-        
+
     }
 
     private static void SeedDatabase(CargoHubDbContext ctx)
