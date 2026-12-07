@@ -35,7 +35,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         await _postgres.DisposeAsync();
     }
 
-    private async Task SetupDatabase(IServiceProvider services)
+    private static async Task SetupDatabase(IServiceProvider services)
     {
         using IServiceScope scope = services.CreateScope();
         CargoHubDbContext context = scope.ServiceProvider.GetRequiredService<CargoHubDbContext>();
