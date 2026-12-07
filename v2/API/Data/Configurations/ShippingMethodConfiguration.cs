@@ -9,7 +9,7 @@ public class ShippingMethodConfiguration : IEntityTypeConfiguration<ShippingMeth
 {
     public void Configure(EntityTypeBuilder<ShippingMethod> entity)
     {
-        entity.Property(c => c.ID).UseSerialColumn();
+        entity.Property(c => c.ID).UseAutoincrement();
 
         entity.HasMany(ss => ss.Shipments).WithOne(s => s.Method);
     }

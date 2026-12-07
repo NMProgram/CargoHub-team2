@@ -9,7 +9,7 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 {
     public void Configure(EntityTypeBuilder<Order> entity)
     {
-        entity.Property(o => o.ID).UseSerialColumn();
+        entity.Property(o => o.ID).UseAutoincrement();
 
         entity.HasOne(o => o.ShipToClient);
         entity.HasOne(o => o.BillToClient);

@@ -9,7 +9,7 @@ public class LocationConfiguration : IEntityTypeConfiguration<Location>
 {
     public void Configure(EntityTypeBuilder<Location> entity)
     {
-        entity.Property(l => l.ID).UseSerialColumn();
+        entity.Property(l => l.ID).UseAutoincrement();
 
         entity.HasMany(l => l.Items).WithMany(item => item.Locations).UsingEntity<Inventory>();
 

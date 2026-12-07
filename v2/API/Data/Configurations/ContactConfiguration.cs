@@ -9,7 +9,7 @@ public class ContactConfiguration : IEntityTypeConfiguration<Contact>
 {
     public void Configure(EntityTypeBuilder<Contact> entity)
     {
-        entity.Property(contact => contact.ID).UseSerialColumn();
+        entity.Property(contact => contact.ID).UseAutoincrement();
 
         entity.HasMany(contact => contact.Clients).WithOne(client => client.Contact);
         entity.HasMany(contact => contact.Suppliers).WithOne(s => s.Contact);

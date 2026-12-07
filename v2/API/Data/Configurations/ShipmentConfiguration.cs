@@ -9,7 +9,7 @@ public class ShipmentConfiguration : IEntityTypeConfiguration<Shipment>
 {
     public void Configure(EntityTypeBuilder<Shipment> entity)
     {
-        entity.Property(s => s.ID).UseSerialColumn();
+        entity.Property(s => s.ID).UseAutoincrement();
 
         entity.HasOne(s => s.Status).WithMany(status => status.Shipments);
         entity.HasOne(s => s.Order).WithMany(o => o.Shipments);
