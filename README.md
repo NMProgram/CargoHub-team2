@@ -15,12 +15,29 @@ This repo aims to fix the code left by the original developers using a RESTful a
 
 Once we've achieved that goal, we aim to extend the functionality of this system to become something more than what was left by the original team.
 
-## Team Setup
+## Container Setup
 
-To connect to the PostgreSQL database, use the following key-value pairs in *appsettings.Development.json*:
+The Docker container is required to test the application. Use the following commands to set it up locally.
 
-|Username|Password|
-|--------|--------|
-|[nmprogram](github.com/NMProgram)|*NickMartens*|
-|[selinabms](github.com/selinabms)|*SelinaBoumansour*|
-|[xqs-02](github.com/XQS-02)|*XuqiSun-02*|
+Ensure that Docker Desktop is running and you have Docker Engine installed.
+
+You can optionally create an alias for these commands (see below).
+
+### Setup
+
+```pwsh
+docker compose up -d --build
+```
+
+### Teardown
+
+```bash
+docker compose down
+```
+
+### Alias
+
+```bash
+alias dcu='docker compose up -d --build'
+alias dcd='docker compose down'
+```
