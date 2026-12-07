@@ -9,7 +9,7 @@ public class ItemPackagingConfiguration : IEntityTypeConfiguration<ItemPackaging
 {
     public void Configure(EntityTypeBuilder<ItemPackaging> entity)
     {
-        entity.Property(package => package.ID).UseAutoincrement();
+        entity.Property(package => package.ID).UseSerialColumn();
 
         entity.HasMany(package => package.Items).WithOne(item => item.Packaging);
     }
