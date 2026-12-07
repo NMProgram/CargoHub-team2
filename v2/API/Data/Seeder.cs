@@ -1,8 +1,6 @@
-namespace API;
+namespace API.Data;
 
 using System.Text.Json;
-
-using Data;
 
 using Microsoft.EntityFrameworkCore;
 
