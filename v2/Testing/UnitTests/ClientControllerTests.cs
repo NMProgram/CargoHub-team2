@@ -18,8 +18,8 @@ public class ClientControllersTests
     {
         // Given
         ICollection<ClientResponse> clients = [
-            ClientFactory.ToResponse(ClientFactory.ExampleClient2)
             ClientFactory.ToResponse(ClientFactory.ExampleClient1),
+            ClientFactory.ToResponse(ClientFactory.ExampleClient2),
         ];
         _mock.Setup(r => r.GetAll()).Returns(clients);
         ClientsController controller = new ClientsController(_mock.Object);
@@ -69,7 +69,7 @@ public class ClientControllersTests
         // Given
         ClientResponse client = ClientFactory.ToResponse(ClientFactory.ExampleClient1);
         _mock.Setup(r => r.GetByID(client.ID)).Returns(client);
-        ClientsController controller = new WarehousesController(_mock.Object);
+        ClientsController controller = new ClientsController(_mock.Object);
 
         // When
         ActionResult<ClientResponse> response = controller.GetByID(999);

@@ -23,7 +23,7 @@ public static class ClientFactory
         UpdatedAt = DateTimeOffset.UtcNow
     };
 
-    public static Client ExampleClient1 => new Client
+    public static Client ExampleClient2 => new Client
     {
         ID = 2,
         AddressID = 2,

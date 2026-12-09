@@ -50,7 +50,7 @@ public class ClientServiceTests
     {
         // Given
         int id = 1;
-        Client expected = new Client { ID = id };
+        Client expected = new Client { ID = id, Name = "Jumbo Jacobstraat" };
         _mock.Setup(r => r.FindFirst(client => client.ID == id)).Returns(expected);
         ClientService service = new ClientService(_mock.Object);
 
