@@ -144,9 +144,9 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         Client client = new Client
         {
             ID = 1,
-            Name = "Jumbo",
-            Address = address,
-            Contact = contact,
+            AddressID = 1,
+            ContactID = 1,
+            Name = "Jumbo Jobstraat",
             CreatedAt = offset,
             UpdatedAt = offset,
         };
@@ -167,6 +167,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = offset,
         };
 
+        ctx.Clients.AddRange(client);
         ctx.Warehouses.AddRange(warehouse);
         ctx.Locations.AddRange(location);
         ctx.ItemPackagings.AddRange(packaging);
