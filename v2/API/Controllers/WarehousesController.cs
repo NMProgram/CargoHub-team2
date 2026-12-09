@@ -17,16 +17,16 @@ public class WarehousesController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<WarehouseResponse> GetAll()
+    public IActionResult GetAll()
     {
-        ICollection<WarehouseResponse> warehouses = _service.GetAll();
-        return warehouses.Count == 0 ? NoContent() : Ok(warehouses);
+        ICollection<WarehouseResponse> results = _service.GetAll();
+        return results.Count == 0 ? NoContent() : Ok(results);
     }
 
     [HttpGet("{id:int}")]
-    public ActionResult<WarehouseResponse> GetByID(int id)
+    public IActionResult GetByID(int id)
     {
-        WarehouseResponse? warehouse = _service.GetByID(id);
-        return warehouse is null ? NotFound($"No warehouse with ID {id} was found.") : Ok(warehouse);
+        WarehouseResponse? result = _service.GetByID(id);
+        return result is null ? NotFound($"No warehouse with ID {id} was found.") : Ok(result);
     }
 }
