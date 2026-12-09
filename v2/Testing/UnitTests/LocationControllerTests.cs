@@ -25,10 +25,10 @@ public class LocationControllersTests
         LocationsController controller = new LocationsController(_mock.Object);
 
         // When
-        ActionResult<LocationResponse> results = controller.GetAll();
+        IActionResult results = controller.GetAll();
 
         // Then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(results.Result);
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(results);
         Assert.Equal(locations, httpResponse.Value);
     }
 
@@ -40,10 +40,10 @@ public class LocationControllersTests
         LocationsController controller = new LocationsController(_mock.Object);
 
         // When
-        ActionResult<LocationResponse> results = controller.GetAll();
+        IActionResult results = controller.GetAll();
 
         // Then
-        Assert.IsType<NoContentResult>(results.Result);
+        Assert.IsType<NoContentResult>(results);
     }
 
     [Fact]
@@ -55,16 +55,16 @@ public class LocationControllersTests
         LocationsController controller = new LocationsController(_mock.Object);
 
         // When
-        ActionResult<LocationResponse> response = controller.GetByID(location.ID);
+        IActionResult response = controller.GetByID(location.ID);
 
         // Then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response);
         LocationResponse result = Assert.IsType<LocationResponse>(httpResponse.Value);
         Assert.Equal(location, result);
     }
 
     [Fact]
-    public void GetByID_NoLocation_ReturnsNoContentStatus()
+    public void GetByID_NoLocation_ReturnsNotFound()
     {
         // Given
         LocationResponse location = LocationFactory.ToResponse(LocationFactory.ExampleLocation1);
@@ -72,9 +72,9 @@ public class LocationControllersTests
         LocationsController controller = new LocationsController(_mock.Object);
 
         // When
-        ActionResult<LocationResponse> response = controller.GetByID(999);
+        IActionResult response = controller.GetByID(999);
 
         // Then
-        Assert.IsType<NotFoundObjectResult>(response.Result);
+        Assert.IsType<NotFoundObjectResult>(response);
     }
 }
