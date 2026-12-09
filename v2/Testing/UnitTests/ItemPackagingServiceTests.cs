@@ -20,8 +20,10 @@ public class ItemPackagingServiceTests
         ];
         _mock.Setup(r => r.FindAll()).Returns(packagings);
         ItemPackagingService service = new ItemPackagingService(_mock.Object);
+
         // When
         ICollection<ItemPackaging> result = service.GetAll();
+
         // Then
         Assert.Equal(packagings, result);
     }
@@ -41,5 +43,20 @@ public class ItemPackagingServiceTests
         // Then
         Assert.NotNull(found);
         Assert.Equal(packaging.ID, found.ID);
+    }
+
+    [Fact]
+    public void GetByID_NotFound_ReturnsNull()
+    {
+        // Given
+        int id = -1;
+        _mock.Setup(r => r.FindFirst(p => p.ID == id)).Returns((ItemPackaging?)null);
+        ItemPackagingService service = new ItemPackagingService(_mock.Object);
+
+        // When
+        ItemPackaging? found = service.GetByID(id);
+
+        // Then
+        Assert.Null(found);
     }
 }
