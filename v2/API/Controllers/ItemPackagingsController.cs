@@ -6,7 +6,7 @@ using API.Services;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
-[Route("/api/[controller]")]
+[Route("/api/packagings")]
 public class ItemPackagingsController : ControllerBase
 {
     private readonly IItemPackagingService _service;

@@ -8,7 +8,7 @@ using API.DTOs;
 
 public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 {
-    private const string PackagingURL = "http://localhost:5041/api/itemPackagings";
+    private const string PackagingURL = "http://localhost:5041/api/packagings";
     private readonly FakeAPIFactory<Program> _factory;
 
     public ItemPackagingEndpointTests(FakeAPIFactory<Program> factory)
