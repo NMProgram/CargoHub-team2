@@ -25,10 +25,10 @@ public class ItemControllerTests
         ItemsController ctr = new ItemsController(_mock.Object);
 
         // When
-        ActionResult<ItemResponse> response = ctr.GetAll();
+        IActionResult response = ctr.GetAll();
 
         // Then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response);
         Assert.Equal(exp, httpResponse.Value);
     }
 
@@ -40,10 +40,10 @@ public class ItemControllerTests
         ItemsController ctr = new ItemsController(_mock.Object);
 
         // When
-        ActionResult<ItemResponse> response = ctr.GetAll();
+        IActionResult response = ctr.GetAll();
 
         // Then
-        Assert.IsType<NoContentResult>(response.Result);
+        Assert.IsType<NoContentResult>(response);
     }
 
     [Fact]
@@ -56,10 +56,10 @@ public class ItemControllerTests
         ItemsController ctr = new ItemsController(_mock.Object);
 
         // When
-        ActionResult<ItemResponse> response = ctr.GetByID(id);
+        IActionResult response = ctr.GetByID(id);
 
         // Then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response);
         ItemResponse result = Assert.IsType<ItemResponse>(httpResponse.Value);
         Assert.Equal(exp, result);
     }
@@ -72,9 +72,9 @@ public class ItemControllerTests
         ItemsController ctr = new ItemsController(_mock.Object);
 
         // When
-        ActionResult<ItemResponse> response = ctr.GetByID(It.IsAny<int>());
+        IActionResult response = ctr.GetByID(It.IsAny<int>());
 
         // Then
-        Assert.IsType<NotFoundObjectResult>(response.Result);
+        Assert.IsType<NotFoundObjectResult>(response);
     }
 }
