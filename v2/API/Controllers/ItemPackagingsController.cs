@@ -27,6 +27,6 @@ public class ItemPackagingsController : ControllerBase
     public IActionResult GetByID(int id)
     {
         ItemPackagingResponse? result = _service.GetByID(id);
-        return result is null ? NotFound() : Ok(result);
+        return result is null ? NotFound($"No packaging with ID {id} was found.") : Ok(result);
     }
 }
