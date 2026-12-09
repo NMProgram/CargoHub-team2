@@ -1,14 +1,15 @@
+namespace API.Data.Configurations;
+
 using API.Models;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
-namespace API.Data.Configurations;
 
 public class OrderConfiguration : IEntityTypeConfiguration<Order>
 {
     public void Configure(EntityTypeBuilder<Order> entity)
     {
-        entity.Property(o => o.ID).UseAutoincrement();
+        entity.Property(o => o.ID).UseSerialColumn();
 
         entity.HasOne(o => o.ShipToClient);
         entity.HasOne(o => o.BillToClient);

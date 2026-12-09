@@ -1,0 +1,83 @@
+[
+    {
+        "ID": 1,
+        "AddressID": 322,
+        "ContactID": 322,
+        "Code": "VGH-AMB",
+        "Name": "Jumbo DC Veghel Ambient",
+        "CreatedAt": "2024-06-21T22:43:23Z",
+        "UpdatedAt": "2024-06-23T04:51:45Z"
+    },
+    {
+        "ID": 2,
+        "AddressID": 323,
+        "ContactID": 323,
+        "Code": "WDN-AMB",
+        "Name": "Jumbo DC Woerden",
+        "CreatedAt": "2025-03-03T05:50:10Z",
+        "UpdatedAt": "2025-03-15T04:09:20Z"
+    },
+    {
+        "ID": 3,
+        "AddressID": 324,
+        "ContactID": 324,
+        "Code": "BDA-AMB",
+        "Name": "Jumbo DC Breda",
+        "CreatedAt": "2024-12-12T17:53:58Z",
+        "UpdatedAt": "2024-12-19T13:28:22Z"
+    },
+    {
+        "ID": 4,
+        "AddressID": 325,
+        "ContactID": 325,
+        "Code": "BLN-AMB",
+        "Name": "Jumbo DC Beilen",
+        "CreatedAt": "2024-06-08T05:17:49Z",
+        "UpdatedAt": "2024-07-04T17:41:42Z"
+    },
+    {
+        "ID": 5,
+        "AddressID": 326,
+        "ContactID": 326,
+        "Code": "NWG-AMB",
+        "Name": "Jumbo DC Nieuwegein Houdbaar",
+        "CreatedAt": "2024-05-15T01:18:52Z",
+        "UpdatedAt": "2024-06-12T18:17:17Z"
+    },
+    {
+        "ID": 6,
+        "AddressID": 327,
+        "ContactID": 327,
+        "Code": "NWG-VRS",
+        "Name": "Jumbo DC Nieuwegein Vers",
+        "CreatedAt": "2025-10-17T10:23:08Z",
+        "UpdatedAt": "2025-10-19T00:24:54Z"
+    },
+    {
+        "ID": 7,
+        "AddressID": 328,
+        "ContactID": 328,
+        "Code": "RLT-DVR",
+        "Name": "Jumbo DC Raalte Diepvries",
+        "CreatedAt": "2024-02-16T06:55:15Z",
+        "UpdatedAt": "2024-02-20T21:05:01Z"
+    },
+    {
+        "ID": 9,
+        "AddressID": 330,
+        "ContactID": 330,
+        "Code": "DBO-EFC",
+        "Name": "Jumbo EFC Den Bosch",
+        "CreatedAt": "2026-02-24T01:00:38Z",
+        "UpdatedAt": "2026-03-25T07:24:47Z"
+    },
+    {
+        "ID": 10,
+        "AddressID": 331,
+        "ContactID": 331,
+        "Code": "BLW-EFC",
+        "Name": "Jumbo EFC Bleiswijk",
+        "CreatedAt": "2024-02-11T05:19:57Z",
+        "UpdatedAt": "2024-03-09T12:13:49Z"
+    }
+]

@@ -1,0 +1,18 @@
+[
+    {
+        "ID": 1,
+        "Name": "Standard"
+    },
+    {
+        "ID": 2,
+        "Name": "Express"
+    },
+    {
+        "ID": 3,
+        "Name": "Overnight"
+    },
+    {
+        "ID": 4,
+        "Name": "Freight"
+    }
+]

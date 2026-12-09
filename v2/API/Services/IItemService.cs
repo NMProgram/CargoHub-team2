@@ -1,0 +1,9 @@
+namespace API.Services;
+
+using API.DTOs;
+
+public interface IItemService
+{
+    ICollection<ItemResponse> GetAll();
+    ItemResponse? GetByID(int id);
+}

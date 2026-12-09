@@ -10,5 +10,5 @@ public class Location
     public DateTimeOffset UpdatedAt { get; init; }
 
     public Warehouse Warehouse { get; init; } = null!;
-    public Inventory Inventory { get; init; } = null!;
+    public ICollection<Item> Items { get; init; } = [];
 }

@@ -1,14 +1,19 @@
 namespace API;
 
+using API.Repositories;
+using API.Services;
+
 using Data;
-using Repositories;
+
 using Microsoft.EntityFrameworkCore;
 
 public class Program
 {
-    static void Main(string[] args)
+    static async Task Main(string[] args)
     {
         WebApplication app = BuildApp(args);
+
+        await Seeder.Migrate(app);
 
         app.MapControllers();
 
@@ -28,13 +33,15 @@ public class Program
 
     static void SetupDbContext(WebApplicationBuilder builder)
     {
-        string conString = builder.Configuration.GetConnectionString("Default") ??
-            throw new InvalidOperationException("Connection string was not found.");
+        string conString = builder.Configuration.GetConnectionString("DefaultConnection")
+            ?? throw new InvalidOperationException("Connection string was not set.");
 
-        builder.Services.AddDbContext<CargoHubDbContext>(options => options.UseSqlite(conString));
+        builder.Services.AddDbContext<CargoHubDbContext>(options => options.UseNpgsql(conString));
     }
 
     static void SetupServices(WebApplicationBuilder builder) => builder.Services
     .AddScoped(typeof(IRepository<>), typeof(CargoHubRepository<>))
+    .AddScoped<IOrderService, OrderService>()
+    .AddScoped<IItemService, ItemService>()
     .AddControllers();
 }

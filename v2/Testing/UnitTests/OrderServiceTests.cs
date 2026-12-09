@@ -1,0 +1,79 @@
+namespace UnitTests;
+
+using API.DTOs;
+using API.Factories;
+using API.Models;
+using API.Repositories;
+using API.Services;
+
+using Moq;
+
+
+public class OrderServiceTests
+{
+    private readonly Mock<IRepository<Order>> _mock = new Mock<IRepository<Order>>();
+
+    [Fact]
+    public void GetAll_Orders_ReturnsAllOrders()
+    {
+        // Given
+        Order[] expected = [OrderFactory.ExampleOrder1, OrderFactory.ExampleOrder2];
+
+        _mock.Setup(r => r.FindAll()).Returns(expected);
+        OrderService service = new OrderService(_mock.Object);
+
+        // When
+        ICollection<OrderResponse> results = service.GetAll();
+
+        // Then
+        Assert.Equal(expected.Select(OrderFactory.ToResponse), results);
+    }
+
+    [Fact]
+    public void GetAll_NoOrders_ReturnsEmptyArray()
+    {
+        // Given
+        Order[] expected = [];
+        _mock.Setup(r => r.FindAll()).Returns(expected);
+        OrderService service = new OrderService(_mock.Object);
+
+        // When
+        ICollection<OrderResponse> response = service.GetAll();
+
+        // Then
+        Assert.Empty(response);
+    }
+
+
+    [Fact]
+    public void GetByID_Order_ReturnsOrderWithID()
+    {
+        // Given
+        int id = 1;
+        Order expected = new Order { ID = id, CustomerPONumber = "1" };
+        _mock.Setup(r => r.FindFirst(order => order.ID == id)).Returns(expected);
+        OrderService service = new OrderService(_mock.Object);
+
+        // When
+        OrderResponse? response = service.GetByID(id);
+
+        // Then
+        Assert.NotNull(response);
+        Assert.Equal(id, response.ID);
+    }
+
+    [Fact]
+    public void GetByID_NoOrder_ReturnsNull()
+    {
+        // Given
+        int id = 1;
+        _mock.Setup(r => r.FindFirst(order => order.ID == id)).Returns((Order?)null);
+        OrderService service = new OrderService(_mock.Object);
+
+        // When
+        OrderResponse? response = service.GetByID(id);
+
+        // Then
+        Assert.Null(response);
+    }
+}

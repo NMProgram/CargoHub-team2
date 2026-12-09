@@ -1,3 +1,0 @@
-GET http://localhost:3000/items
-API_KEY: d4s2a0b0a1n4a0l0y7t
-###
