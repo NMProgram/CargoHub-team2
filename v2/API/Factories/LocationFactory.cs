@@ -9,7 +9,6 @@ public static class LocationFactory
     public static LocationResponse ToResponse(Location location) => new LocationResponse
     {
         ID = location.ID,
-        WarehouseID = location.WarehouseID,
         Code = location.Code,
         Name = location.Name,
         // Warehouse = location.Warehouse,
