@@ -16,4 +16,9 @@ public class ItemPackagingService : IItemPackagingService
     {
         return _repo.FindAll();
     }
+
+    public ItemPackaging? GetByID(int id)
+    {
+        return _repo.FindFirst(p => p.ID == id);
+    }
 }
