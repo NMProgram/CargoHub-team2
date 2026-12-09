@@ -16,9 +16,17 @@ public class ItemPackagingsController : ControllerBase
         _service = service;
     }
 
-    public ActionResult<ICollection<ItemPackagingResponse>> GetAll()
+    [HttpGet]
+    public IActionResult GetAll()
     {
         ICollection<ItemPackagingResponse> results = _service.GetAll();
         return results.Count == 0 ? NoContent() : Ok(results);
+    }
+
+    [HttpGet("{id:int}")]
+    public IActionResult GetByID(int id)
+    {
+        ItemPackagingResponse? result = _service.GetByID(id);
+        return result is null ? NotFound() : Ok(result);
     }
 }

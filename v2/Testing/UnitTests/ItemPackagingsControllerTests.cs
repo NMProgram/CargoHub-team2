@@ -29,10 +29,10 @@ public class ItemPackagingsControllerTests
         ItemPackagingsController ctr = new ItemPackagingsController(_mock.Object);
 
         // When
-        ActionResult<ICollection<ItemPackagingResponse>> response = ctr.GetAll();
+        IActionResult response = ctr.GetAll();
 
         // Then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response);
         Assert.Equal(packagings, httpResponse.Value);
     }
 
@@ -45,9 +45,9 @@ public class ItemPackagingsControllerTests
         ItemPackagingsController ctr = new ItemPackagingsController(_mock.Object);
 
         // When
-        ActionResult<ICollection<ItemPackagingResponse>> response = ctr.GetAll();
+        IActionResult response = ctr.GetAll();
 
         // Then
-        Assert.IsType<NoContentResult>(response.Result);
+        Assert.IsType<NoContentResult>(response);
     }
 }
