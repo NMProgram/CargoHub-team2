@@ -31,6 +31,20 @@ public class ItemPackagingServiceTests
     }
 
     [Fact]
+    public void GetAll_NoPackages_ReturnsEmptyArray()
+    {
+        // Given
+        _mock.Setup(r => r.FindAll()).Returns([]);
+        ItemPackagingService service = new ItemPackagingService(_mock.Object);
+
+        // When
+        ICollection<ItemPackagingResponse> result = service.GetAll();
+
+        // Then
+        Assert.Empty(result);
+    }
+
+    [Fact]
     public void GetByID_Found_ReturnsPackageWithID()
     {
         // Given
