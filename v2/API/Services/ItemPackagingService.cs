@@ -16,7 +16,7 @@ public class ItemPackagingService : IItemPackagingService
 
     public ICollection<ItemPackagingResponse> GetAll()
     {
-        return _repo.FindAll().Select(ItemPackagingFactory.ToResponse).ToArray();
+        return [.. _repo.FindAll().Select(ItemPackagingFactory.ToResponse)];
     }
 
     public ItemPackagingResponse? GetByID(int id)
