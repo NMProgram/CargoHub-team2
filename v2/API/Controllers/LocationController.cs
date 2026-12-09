@@ -16,7 +16,6 @@ public class LocationsController : ControllerBase
         _service = service;
     }
 
-
     [HttpGet]
     public ActionResult<LocationResponse> GetAll()
     {

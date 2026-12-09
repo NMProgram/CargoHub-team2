@@ -16,7 +16,6 @@ public class OrdersController : ControllerBase
         _service = service;
     }
 
-
     [HttpGet]
     public ActionResult<OrderResponse> GetAll()
     {

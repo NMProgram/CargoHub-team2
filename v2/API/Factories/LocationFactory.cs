@@ -5,6 +5,7 @@ using API.Models;
 
 public static class LocationFactory
 {
+    // Warehouse & Items are commented out till they've been made
     public static LocationResponse ToResponse(Location location) => new LocationResponse
     {
         ID = location.ID,
@@ -21,6 +22,8 @@ public static class LocationFactory
         WarehouseID = 1,
         Code = "VGH-AMB-B12-R6-B7",
         Name = "Zone B, Aisle 2, Rack 4",
+        CreatedAt = DateTimeOffset.UnixEpoch,
+        UpdatedAt = DateTimeOffset.UtcNow
         // Warehouse = null,
         // Items = [],
     };
@@ -31,6 +34,8 @@ public static class LocationFactory
         WarehouseID = 1,
         Code = "VGH-AMB-B12-R6-B7",
         Name = "Zone B, Aisle 2, Rack 4",
+        CreatedAt = DateTimeOffset.UnixEpoch,
+        UpdatedAt = DateTimeOffset.UtcNow
         // Warehouse = null,
         // Items = [],
     };
