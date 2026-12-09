@@ -17,14 +17,14 @@ public class ItemsController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<ItemResponse> GetAll()
+    public IActionResult GetAll()
     {
         ICollection<ItemResponse> items = _service.GetAll();
         return items.Count == 0 ? NoContent() : Ok(items);
     }
 
     [HttpGet("{id:int}")]
-    public ActionResult<ItemResponse> GetByID(int id)
+    public IActionResult GetByID(int id)
     {
         ItemResponse? item = _service.GetByID(id);
         return item is null ? NotFound($"No item with ID {id} was found.") : Ok(item);
