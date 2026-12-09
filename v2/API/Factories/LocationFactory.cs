@@ -22,7 +22,7 @@ public static class LocationFactory
         Code = "VGH-AMB-B12-R6-B7",
         Name = "Zone B, Aisle 2, Rack 4",
         CreatedAt = DateTimeOffset.UnixEpoch,
-        UpdatedAt = DateTimeOffset.UtcNow
+        UpdatedAt = DateTimeOffset.UtcNow,
         Warehouse = null,
         Items = [],
     };
@@ -33,7 +33,7 @@ public static class LocationFactory
         Code = "VGH-AMB-B12-R6-B7",
         Name = "Zone B, Aisle 2, Rack 4",
         CreatedAt = DateTimeOffset.UnixEpoch,
-        UpdatedAt = DateTimeOffset.UtcNow
+        UpdatedAt = DateTimeOffset.UtcNow,
         Warehouse = null,
         Items = [],
     };
