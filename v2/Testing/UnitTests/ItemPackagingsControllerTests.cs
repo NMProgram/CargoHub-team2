@@ -35,4 +35,19 @@ public class ItemPackagingsControllerTests
         OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
         Assert.Equal(packagings, httpResponse.Value);
     }
+
+    [Fact]
+    public void GetAll_NoItems_ReturnsEmptyArray()
+    {
+        // Given
+        _mock.Setup(p => p.GetAll()).Returns([]);
+
+        ItemPackagingsController ctr = new ItemPackagingsController(_mock.Object);
+
+        // When
+        ActionResult<ICollection<ItemPackagingResponse>> response = ctr.GetAll();
+
+        // Then
+        Assert.IsType<NoContentResult>(response.Result);
+    }
 }
