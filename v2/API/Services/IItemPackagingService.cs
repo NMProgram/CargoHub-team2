@@ -1,8 +1,8 @@
 namespace API.Services;
 
-using API.Models;
+using API.DTOs;
 
 public interface IItemPackagingService
 {
-    ICollection<ItemPackaging> GetAll();
+    ICollection<ItemPackagingResponse> GetAll();
 }

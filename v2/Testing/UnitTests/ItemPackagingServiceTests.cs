@@ -1,5 +1,7 @@
 namespace UnitTests;
 
+using API.DTOs;
+using API.Factories;
 using API.Models;
 using API.Repositories;
 using API.Services;
@@ -15,17 +17,17 @@ public class ItemPackagingServiceTests
     {
         // Given
         ItemPackaging[] packagings = [
-            new ItemPackaging { Name = "Single" },
-            new ItemPackaging { Name = "Multipack" }
+            ItemPackagingFactory.Single,
+            ItemPackagingFactory.Multipack
         ];
         _mock.Setup(r => r.FindAll()).Returns(packagings);
         ItemPackagingService service = new ItemPackagingService(_mock.Object);
 
         // When
-        ICollection<ItemPackaging> result = service.GetAll();
+        ICollection<ItemPackagingResponse> result = service.GetAll();
 
         // Then
-        Assert.Equal(packagings, result);
+        Assert.Equal(packagings.Select(ItemPackagingFactory.ToResponse), result);
     }
 
     [Fact]
@@ -33,7 +35,7 @@ public class ItemPackagingServiceTests
     {
         // Given
         int id = 1;
-        ItemPackaging packaging = new ItemPackaging { ID = id, Name = "Lorem ipsum" };
+        ItemPackaging packaging = ItemPackagingFactory.Single;
         _mock.Setup(r => r.FindFirst(p => p.ID == id)).Returns(packaging);
         ItemPackagingService service = new ItemPackagingService(_mock.Object);
 
