@@ -1,11 +1,19 @@
 namespace API.Services;
 
 using API.Models;
+using API.Repositories;
 
-public class ItemPackagingService
+public class ItemPackagingService : IItemPackagingService
 {
-    public ItemPackaging[] GetAll(ItemPackaging[] packagings)
+    private readonly IRepository<ItemPackaging> _repo;
+
+    public ItemPackagingService(IRepository<ItemPackaging> repo)
     {
-        return packagings;
+        _repo = repo;
+    }
+
+    public ICollection<ItemPackaging> GetAll()
+    {
+        return _repo.FindAll();
     }
 }
