@@ -12,7 +12,7 @@ public static class LocationFactory
         WarehouseID = location.WarehouseID,
         Code = location.Code,
         Name = location.Name,
-        Warehouse = location.Warehouse,
+        // Warehouse = location.Warehouse,
         Items = location.Items,
     };
 
@@ -23,7 +23,7 @@ public static class LocationFactory
         Name = "Zone B, Aisle 2, Rack 4",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow,
-        Warehouse = null,
+        // Warehouse = null,
         Items = [],
     };
 
@@ -34,7 +34,7 @@ public static class LocationFactory
         Name = "Zone B, Aisle 2, Rack 4",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow,
-        Warehouse = null,
+        // Warehouse = null,
         Items = [],
     };
 }
