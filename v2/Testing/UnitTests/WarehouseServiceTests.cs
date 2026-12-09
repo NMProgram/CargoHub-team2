@@ -1,0 +1,80 @@
+namespace UnitTests;
+
+using API.DTOs;
+using API.Factories;
+using API.Models;
+using API.Repositories;
+using API.Services;
+
+using Moq;
+
+
+public class WarehouseServiceTests
+{
+    private readonly Mock<IRepository<Warehouse>> _mock = new Mock<IRepository<Warehouse>>();
+
+    [Fact]
+    public void GetAll_Warehouses_ReturnsAllWarehouses()
+    {
+        // Given
+        Warehouse[] expected = [WarehouseFactory.ExampleWarehouse1, WarehouseFactory.ExampleWarehouse2];
+
+        _mock.Setup(r => r.FindAll()).Returns(expected);
+        WarehouseService service = new WarehouseService(_mock.Object);
+
+        // When
+        ICollection<WarehouseResponse> results = service.GetAll();
+
+        // Then
+        Assert.Equal(expected.Select(WarehouseFactory.ToResponse), results);
+    }
+
+    [Fact]
+    public void GetAll_NoWarehouses_ReturnsEmptyArray()
+    {
+        // Given
+        Warehouse[] expected = [];
+        _mock.Setup(r => r.FindAll()).Returns(expected);
+        WarehouseService service = new WarehouseService(_mock.Object);
+
+        // When
+        ICollection<WarehouseResponse> response = service.GetAll();
+
+        // Then
+        Assert.Empty(response);
+    }
+
+
+    [Fact]
+    public void GetByID_Warehouse_ReturnsWarehouseWithID()
+    {
+        // Given
+        int id = 1;
+        Warehouse expected = new Warehouse { ID = id, Code = "ABC-XYZ", Name = "Jumbo Den Haag" };
+        _mock.Setup(r => r.FindFirst(warehouse => warehouse.ID == id)).Returns(expected);
+        WarehouseService service = new WarehouseService(_mock.Object);
+
+        // When
+        WarehouseResponse? response = service.GetByID(id);
+
+        // Then
+        Assert.NotNull(response);
+        Assert.Equal(id, response.ID);
+    }
+
+    [Fact]
+    public void GetByID_NoWarehouse_ReturnsNull()
+    {
+        // Given
+        int id = 1;
+        _mock.Setup(r => r.FindFirst(warehouse => warehouse.ID == id)).Returns((Warehouse?)null);
+        WarehouseService service = new WarehouseService(_mock.Object);
+
+        // When
+        WarehouseResponse? response = service.GetByID(id);
+
+        // Then
+        Assert.Null(response);
+    }
+
+}
