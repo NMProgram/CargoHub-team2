@@ -34,17 +34,17 @@ public class ItemPackagingServiceTests
     public void GetByID_Found_ReturnsPackageWithID()
     {
         // Given
-        int id = 1;
         ItemPackaging packaging = ItemPackagingFactory.Single;
+        int id = packaging.ID;
         _mock.Setup(r => r.FindFirst(p => p.ID == id)).Returns(packaging);
         ItemPackagingService service = new ItemPackagingService(_mock.Object);
 
         // When
-        ItemPackaging? found = service.GetByID(id);
+        ItemPackagingResponse? found = service.GetByID(id);
 
         // Then
         Assert.NotNull(found);
-        Assert.Equal(packaging.ID, found.ID);
+        Assert.Equal(id, found.ID);
     }
 
     [Fact]
@@ -56,7 +56,7 @@ public class ItemPackagingServiceTests
         ItemPackagingService service = new ItemPackagingService(_mock.Object);
 
         // When
-        ItemPackaging? found = service.GetByID(id);
+        ItemPackagingResponse? found = service.GetByID(id);
 
         // Then
         Assert.Null(found);

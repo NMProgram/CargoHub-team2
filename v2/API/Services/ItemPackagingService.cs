@@ -19,8 +19,9 @@ public class ItemPackagingService : IItemPackagingService
         return _repo.FindAll().Select(ItemPackagingFactory.ToResponse).ToArray();
     }
 
-    public ItemPackaging? GetByID(int id)
+    public ItemPackagingResponse? GetByID(int id)
     {
-        return _repo.FindFirst(p => p.ID == id);
+        ItemPackaging? packaging = _repo.FindFirst(p => p.ID == id);
+        return packaging is null ? null : ItemPackagingFactory.ToResponse(packaging);
     }
 }
