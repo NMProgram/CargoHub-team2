@@ -11,3 +11,6 @@ __*__
 
 # REST files (for endpoint testing)
 *.rest
+
+# Environment variables
+.env
