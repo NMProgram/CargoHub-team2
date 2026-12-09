@@ -12,7 +12,7 @@ public static class LocationFactory
         Code = location.Code,
         Name = location.Name,
         // Warehouse = location.Warehouse,
-        Items = location.Items,
+        Items = [.. location.Items.Select(ItemFactory.ToResponse)],
     };
 
     public static Location ExampleLocation1 => new Location
