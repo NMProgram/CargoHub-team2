@@ -18,14 +18,14 @@ public class OrdersController : ControllerBase
 
 
     [HttpGet]
-    public ActionResult<OrderResponse> GetAll()
+    public IActionResult GetAll()
     {
         ICollection<OrderResponse> orders = _service.GetAll();
         return orders.Count == 0 ? NoContent() : Ok(orders);
     }
 
     [HttpGet("{id:int}")]
-    public ActionResult<OrderResponse> GetByID(int id)
+    public IActionResult GetByID(int id)
     {
         OrderResponse? order = _service.GetByID(id);
         return order is null ? NotFound($"No order with ID {id} was found.") : Ok(order);
