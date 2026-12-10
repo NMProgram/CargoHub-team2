@@ -3,6 +3,7 @@ namespace UnitTests;
 using API.Controllers;
 using API.DTOs;
 using API.Factories;
+using API.Models;
 using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
@@ -22,7 +23,7 @@ public class IItemPreservationsControllerTests
             ItemPreservationFactory.ToResponse(ItemPreservationFactory.Diepvries)
         ];
         _mock.Setup(pres => pres.GetAll()).Returns(expected);
-        IItemPreservationsController ctr = new ItemPreservationsController(_mock.Object);
+        ItemPreservationsController ctr = new ItemPreservationsController(_mock.Object);
 
         // When
         IActionResult result = ctr.GetAll();
@@ -37,12 +38,44 @@ public class IItemPreservationsControllerTests
     {
         // Given
         _mock.Setup(pres => pres.GetAll()).Returns([]);
-        IItemPreservationsController ctr = new ItemPreservationsController(_mock.Object);
+        ItemPreservationsController ctr = new ItemPreservationsController(_mock.Object);
 
         // When
         IActionResult result = ctr.GetAll();
 
         // Then
         Assert.IsType<NoContentResult>(result);
+    }
+
+    [Fact]
+    public void GetByID_Found_ReturnsOkWithPreservation()
+    {
+        // Given
+        int id = 1;
+        ItemPreservationResponse exp = ItemPreservationFactory.ToResponse(new ItemPreservation { ID = id });
+        _mock.Setup(pres => pres.GetByID(id)).Returns(exp);
+        ItemPreservationsController ctr = new ItemPreservationsController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.GetByID(id);
+
+        // Then
+        OkObjectResult response = Assert.IsType<OkObjectResult>(result);
+        Assert.Equal(exp, response.Value);
+    }
+
+    [Fact]
+    public void GetByID_NotFound_ReturnsNotFoundWithError()
+    {
+        // Given
+        int id = -1;
+        _mock.Setup(pres => pres.GetByID(id)).Returns((ItemPreservationResponse?)null);
+        ItemPreservationsController ctr = new ItemPreservationsController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.GetByID(id);
+
+        // Then
+        Assert.IsType<NotFoundObjectResult>(result);
     }
 }

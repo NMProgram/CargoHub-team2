@@ -6,13 +6,7 @@ using API.Services;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
-public interface IItemPreservationsController
-{
-    IActionResult GetAll();
-    IActionResult GetByID(int id);
-}
-
-public class ItemPreservationsController : ControllerBase, IItemPreservationsController
+public class ItemPreservationsController : ControllerBase
 {
     private readonly IItemPreservationService _service;
 
@@ -29,6 +23,7 @@ public class ItemPreservationsController : ControllerBase, IItemPreservationsCon
 
     public IActionResult GetByID(int id)
     {
-        throw new NotImplementedException();
+        ItemPreservationResponse? preservation = _service.GetByID(id);
+        return preservation is null ? NotFound($"No preservation method with ID {id} was found.") : Ok(preservation);
     }
 }
