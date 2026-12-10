@@ -57,7 +57,7 @@ public class ItemAssortmentsControllerTests
 
         // When
         IActionResult result = ctr.GetByID(id);
-        
+
         // Then
         OkObjectResult response = Assert.IsType<OkObjectResult>(result);
         Assert.Equal(exp, response.Value);
@@ -73,7 +73,7 @@ public class ItemAssortmentsControllerTests
 
         // When
         IActionResult result = ctr.GetByID(id);
-        
+
         // Then
         Assert.IsType<NotFoundObjectResult>(result);
     }

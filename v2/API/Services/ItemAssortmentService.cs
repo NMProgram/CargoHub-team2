@@ -16,7 +16,7 @@ public class ItemAssortmentService : IItemAssortmentService
 
     public ICollection<ItemAssortmentResponse> GetAll()
     {
-        return _repo.FindAll().Select(ItemAssortmentFactory.ToResponse).ToArray();
+        return [.. _repo.FindAll().Select(ItemAssortmentFactory.ToResponse)];
     }
 
     public ItemAssortmentResponse? GetByID(int id)
