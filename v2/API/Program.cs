@@ -43,6 +43,7 @@ public class Program
     .AddScoped(typeof(IRepository<>), typeof(CargoHubRepository<>))
     .AddScoped<IOrderService, OrderService>()
     .AddScoped<IItemService, ItemService>()
+    .AddScoped<ILocationService, LocationService>()
     .AddScoped<IItemPackagingService, ItemPackagingService>()
     .AddControllers();
 }
