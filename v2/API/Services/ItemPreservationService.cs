@@ -19,8 +19,9 @@ public class ItemPreservationService : IItemPreservationService
         return _repo.FindAll().Select(ItemPreservationFactory.ToResponse).ToArray();
     }
 
-    public ItemPreservationResponse GetByID(int id)
+    public ItemPreservationResponse? GetByID(int id)
     {
-        throw new NotImplementedException();
+        ItemPreservation? preserve = _repo.FindFirst(preserve => preserve.ID == id);
+        return preserve is null ? null : ItemPreservationFactory.ToResponse(preserve);
     }
 }

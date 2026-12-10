@@ -5,5 +5,5 @@ using API.DTOs;
 public interface IItemPreservationService
 {
     ICollection<ItemPreservationResponse> GetAll();
-    ItemPreservationResponse GetByID(int id);
+    ItemPreservationResponse? GetByID(int id);
 }
