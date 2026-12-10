@@ -45,4 +45,36 @@ public class ItemAssortmentsControllerTests
         // Then
         Assert.IsType<NoContentResult>(result);
     }
+
+    [Fact]
+    public void GetByID_Found_ReturnsOkWithAssortment()
+    {
+        // Given
+        int id = 1;
+        ItemAssortmentResponse exp = ItemAssortmentFactory.ToResponse(ItemAssortmentFactory.GroenteEnFruit);
+        _mock.Setup(ass => ass.GetByID(id)).Returns(exp);
+        ItemAssortmentsController ctr = new ItemAssortmentsController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.GetByID(id);
+        
+        // Then
+        OkObjectResult response = Assert.IsType<OkObjectResult>(result);
+        Assert.Equal(exp, response.Value);
+    }
+
+    [Fact]
+    public void GetByID_NotFound_ReturnsNotFoundWithError()
+    {
+        // Given
+        int id = -1;
+        _mock.Setup(ass => ass.GetByID(id)).Returns((ItemAssortmentResponse?)null);
+        ItemAssortmentsController ctr = new ItemAssortmentsController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.GetByID(id);
+        
+        // Then
+        Assert.IsType<NotFoundObjectResult>(result);
+    }
 }
