@@ -17,14 +17,14 @@ public class LocationsController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<LocationResponse> GetAll()
+    public IActionResult GetAll()
     {
         ICollection<LocationResponse> locations = _service.GetAll();
         return locations.Count == 0 ? NoContent() : Ok(locations);
     }
 
     [HttpGet("{id:int}")]
-    public ActionResult<LocationResponse> GetByID(int id)
+    public IActionResult GetByID(int id)
     {
         LocationResponse? location = _service.GetByID(id);
         return location is null ? NotFound($"No location with ID {id} was found.") : Ok(location);

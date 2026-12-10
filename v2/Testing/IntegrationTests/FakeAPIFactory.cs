@@ -67,8 +67,6 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             Name = "Zone B, Aisle 2, Rack 4",
             CreatedAt = DateTimeOffset.UnixEpoch,
             UpdatedAt = DateTimeOffset.UtcNow,
-            Warehouse = warehouse,
-            // Items = [],
         };
 
         ItemPackaging packaging = new ItemPackaging
