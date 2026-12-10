@@ -11,8 +11,6 @@ public static class LocationFactory
         ID = location.ID,
         Code = location.Code,
         Name = location.Name,
-        // Warehouse = location.Warehouse,
-        Items = location.Items
     };
 
     public static Location ExampleLocation1 => new Location
@@ -22,8 +20,6 @@ public static class LocationFactory
         Name = "Zone B, Aisle 2, Rack 4",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow,
-        // Warehouse = null,
-        Items = [],
     };
 
     public static Location ExampleLocation2 => new Location
@@ -33,7 +29,5 @@ public static class LocationFactory
         Name = "Zone B, Aisle 2, Rack 4",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow,
-        // Warehouse = null,
-        Items = [],
     };
 }
