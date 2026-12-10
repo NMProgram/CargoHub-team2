@@ -19,7 +19,7 @@ public class WarehouseServiceTests
         // Given
         Warehouse[] expected = [WarehouseFactory.ExampleWarehouse1, WarehouseFactory.ExampleWarehouse2];
 
-        _mock.Setup(r => r.FindAll()).Returns(expected);
+        _mock.Setup(r => r.FindAll(w => w.Address, w => w.Contact)).Returns(expected);
         WarehouseService service = new WarehouseService(_mock.Object);
 
         // When
@@ -34,7 +34,7 @@ public class WarehouseServiceTests
     {
         // Given
         Warehouse[] expected = [];
-        _mock.Setup(r => r.FindAll()).Returns(expected);
+        _mock.Setup(r => r.FindAll(w => w.Address, w => w.Contact)).Returns(expected);
         WarehouseService service = new WarehouseService(_mock.Object);
 
         // When
@@ -50,8 +50,8 @@ public class WarehouseServiceTests
     {
         // Given
         int id = 1;
-        Warehouse expected = new Warehouse { ID = id, Code = "ABC-XYZ", Name = "Jumbo Den Haag" };
-        _mock.Setup(r => r.FindFirst(warehouse => warehouse.ID == id)).Returns(expected);
+        Warehouse expected = new Warehouse { ID = id, Code = "ABC-XYZ", Name = "Jumbo Den Haag", Address = AddressFactory.ExampleAddress1, Contact = ContactFactory.ExampleContact1 };
+        _mock.Setup(r => r.FindFirst(warehouse => warehouse.ID == id, w => w.Address, w => w.Contact)).Returns(expected);
         WarehouseService service = new WarehouseService(_mock.Object);
 
         // When
@@ -67,7 +67,7 @@ public class WarehouseServiceTests
     {
         // Given
         int id = 1;
-        _mock.Setup(r => r.FindFirst(warehouse => warehouse.ID == id)).Returns((Warehouse?)null);
+        _mock.Setup(r => r.FindFirst(warehouse => warehouse.ID == id, w => w.Address, w => w.Contact)).Returns((Warehouse?)null);
         WarehouseService service = new WarehouseService(_mock.Object);
 
         // When
