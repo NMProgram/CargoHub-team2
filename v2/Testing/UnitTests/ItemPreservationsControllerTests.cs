@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 
 using Moq;
 
-public class IItemPreservationsControllerTests
+public class ItemPreservationsControllerTests
 {
     private readonly Mock<IItemPreservationService> _mock = new Mock<IItemPreservationService>();
 
