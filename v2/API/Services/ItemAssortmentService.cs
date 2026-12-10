@@ -21,6 +21,7 @@ public class ItemAssortmentService : IItemAssortmentService
 
     public ItemAssortmentResponse? GetByID(int id)
     {
-        throw new NotImplementedException();
+        ItemAssortment? assortment = _repo.FindFirst(ass => ass.ID == id);
+        return assortment is null ? null : ItemAssortmentFactory.ToResponse(assortment);
     }
 }

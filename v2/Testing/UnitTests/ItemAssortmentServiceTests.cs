@@ -40,4 +40,35 @@ public class ItemAssortmentServiceTests
         // Then
         Assert.Empty(result);
     }
+
+    [Fact]
+    public void GetByID_Found_ReturnsAssortmentWithID()
+    {
+        // Given
+        int id = 1;
+        _mock.Setup(ass => ass.FindFirst(ass => ass.ID == id)).Returns(new ItemAssortment { ID = id });
+        ItemAssortmentService service = new ItemAssortmentService(_mock.Object);
+
+        // When
+        ItemAssortmentResponse? result = service.GetByID(id);
+
+        // Then
+        Assert.NotNull(result);
+        Assert.Equal(id, result.ID);
+    }
+
+    [Fact]
+    public void GetByID_NotFound_ReturnsNull()
+    {
+        // Given
+        int id = -1;
+        _mock.Setup(ass => ass.FindFirst(ass => ass.ID == id)).Returns((ItemAssortment?)null);
+        ItemAssortmentService service = new ItemAssortmentService(_mock.Object);
+
+        // When
+        ItemAssortmentResponse? result = service.GetByID(id);
+
+        // Then
+        Assert.Null(result);
+    }
 }
