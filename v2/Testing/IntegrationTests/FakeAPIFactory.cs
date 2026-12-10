@@ -48,6 +48,27 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
     private static void SeedDatabase(CargoHubDbContext ctx)
     {
         DateTimeOffset offset = new DateTime(2025, 8, 20, 0, 0, 0, kind: DateTimeKind.Utc);
+        Warehouse warehouse = new Warehouse
+        {
+            ID = 1,
+            AddressID = 1,
+            ContactID = 1,
+            Code = "ABC-DEF",
+            Name = "Jumbo Rotterdam",
+            CreatedAt = DateTimeOffset.UnixEpoch,
+            UpdatedAt = DateTimeOffset.UtcNow
+        };
+
+        Location location = new Location
+        {
+            ID = 1,
+            WarehouseID = 1,
+            Code = "VGH-AMB-B12-R6-B7",
+            Name = "Zone B, Aisle 2, Rack 4",
+            CreatedAt = DateTimeOffset.UnixEpoch,
+            UpdatedAt = DateTimeOffset.UtcNow,
+        };
+
         ItemPackaging packaging = new ItemPackaging
         {
             ID = 1,
@@ -128,17 +149,6 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = offset,
         };
 
-        Warehouse warehouse = new Warehouse
-        {
-            ID = 1,
-            Code = "123",
-            Name = "Jumbo Warehouse 1",
-            Address = address,
-            Contact = contact,
-            CreatedAt = offset,
-            UpdatedAt = offset,
-        };
-
         Order order = new Order
         {
             ID = 1,
@@ -155,6 +165,8 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = offset,
         };
 
+        ctx.Warehouses.AddRange(warehouse);
+        ctx.Locations.AddRange(location);
         ctx.ItemPackagings.AddRange(packaging);
         ctx.ItemAssortments.AddRange(assortment);
         ctx.ItemPreservations.AddRange(preservation);
