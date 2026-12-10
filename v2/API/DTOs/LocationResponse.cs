@@ -1,7 +1,5 @@
 namespace API.DTOs;
 
-using API.Models;
-
 public record LocationResponse
 {
     public required int ID { get; init; }
