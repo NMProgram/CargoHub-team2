@@ -25,10 +25,10 @@ public class WarehouseControllersTests
         WarehousesController controller = new WarehousesController(_mock.Object);
 
         // When
-        ActionResult<WarehouseResponse> results = controller.GetAll();
+        IActionResult response = controller.GetAll();
 
         // Then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(results.Result);
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response);
         Assert.Equal(warehouses, httpResponse.Value);
     }
 
@@ -40,10 +40,10 @@ public class WarehouseControllersTests
         WarehousesController controller = new WarehousesController(_mock.Object);
 
         // When
-        ActionResult<WarehouseResponse> results = controller.GetAll();
+        IActionResult response = controller.GetAll();
 
         // Then
-        Assert.IsType<NoContentResult>(results.Result);
+        Assert.IsType<NoContentResult>(response);
     }
 
     [Fact]
@@ -55,16 +55,16 @@ public class WarehouseControllersTests
         WarehousesController controller = new WarehousesController(_mock.Object);
 
         // When
-        ActionResult<WarehouseResponse> response = controller.GetByID(warehouse.ID);
+        IActionResult response = controller.GetByID(warehouse.ID);
 
         // Then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response);
         WarehouseResponse result = Assert.IsType<WarehouseResponse>(httpResponse.Value);
         Assert.Equal(warehouse, result);
     }
 
     [Fact]
-    public void GetByID_NoWarehouse_ReturnsNoContentStatus()
+    public void GetByID_NoWarehouse_ReturnsNoFound()
     {
         // Given
         WarehouseResponse warehouse = WarehouseFactory.ToResponse(WarehouseFactory.ExampleWarehouse1);
@@ -72,9 +72,9 @@ public class WarehouseControllersTests
         WarehousesController controller = new WarehousesController(_mock.Object);
 
         // When
-        ActionResult<WarehouseResponse> response = controller.GetByID(999);
+        IActionResult response = controller.GetByID(999);
 
         // Then
-        Assert.IsType<NotFoundObjectResult>(response.Result);
+        Assert.IsType<NotFoundObjectResult>(response);
     }
 }
