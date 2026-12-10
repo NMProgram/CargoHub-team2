@@ -6,6 +6,8 @@ using API.Services;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
+[ApiController]
+[Route("api/preservations")]
 public class ItemPreservationsController : ControllerBase
 {
     private readonly IItemPreservationService _service;
@@ -15,12 +17,14 @@ public class ItemPreservationsController : ControllerBase
         _service = service;
     }
 
+    [HttpGet]
     public IActionResult GetAll()
     {
         ICollection<ItemPreservationResponse> preservations = _service.GetAll();
         return preservations.Count == 0 ? NoContent() : Ok(preservations);
     }
 
+    [HttpGet("{id:int}")]
     public IActionResult GetByID(int id)
     {
         ItemPreservationResponse? preservation = _service.GetByID(id);
