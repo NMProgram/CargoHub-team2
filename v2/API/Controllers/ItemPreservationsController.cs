@@ -3,7 +3,6 @@ namespace API.Controllers;
 using API.DTOs;
 using API.Services;
 
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]

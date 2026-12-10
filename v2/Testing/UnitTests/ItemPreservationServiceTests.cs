@@ -1,7 +1,6 @@
 namespace UnitTests;
 
 using API.DTOs;
-using API.Factories;
 using API.Models;
 using API.Repositories;
 using API.Services;
@@ -20,7 +19,7 @@ public class ItemPreservationServiceTests
         // Given
         ItemPreservation[] expected = [Vers, Houdbaar];
         _mock.Setup(r => r.FindAll()).Returns(expected);
-        IItemPreservationService service = new ItemPreservationService(_mock.Object);
+        ItemPreservationService service = new ItemPreservationService(_mock.Object);
 
         // When
         ICollection<ItemPreservationResponse> results = service.GetAll();
@@ -34,7 +33,7 @@ public class ItemPreservationServiceTests
     {
         // Given
         _mock.Setup(r => r.FindAll()).Returns([]);
-        IItemPreservationService service = new ItemPreservationService(_mock.Object);
+        ItemPreservationService service = new ItemPreservationService(_mock.Object);
 
         // When
         ICollection<ItemPreservationResponse> results = service.GetAll();
@@ -49,7 +48,7 @@ public class ItemPreservationServiceTests
         // Given
         int id = 1;
         _mock.Setup(r => r.FindFirst(pres => pres.ID == id)).Returns(new ItemPreservation { ID = id });
-        IItemPreservationService service = new ItemPreservationService(_mock.Object);
+        ItemPreservationService service = new ItemPreservationService(_mock.Object);
 
         // When
         ItemPreservationResponse? result = service.GetByID(id);
@@ -65,7 +64,7 @@ public class ItemPreservationServiceTests
         // Given
         int id = -1;
         _mock.Setup(r => r.FindFirst(pres => pres.ID == id)).Returns((ItemPreservation?)null);
-        IItemPreservationService service = new ItemPreservationService(_mock.Object);
+        ItemPreservationService service = new ItemPreservationService(_mock.Object);
 
         // When
         ItemPreservationResponse? result = service.GetByID(id);

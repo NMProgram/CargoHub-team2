@@ -16,7 +16,7 @@ public class ItemPreservationService : IItemPreservationService
 
     public ICollection<ItemPreservationResponse> GetAll()
     {
-        return _repo.FindAll().Select(ItemPreservationFactory.ToResponse).ToArray();
+        return [.. _repo.FindAll().Select(ItemPreservationFactory.ToResponse)];
     }
 
     public ItemPreservationResponse? GetByID(int id)
