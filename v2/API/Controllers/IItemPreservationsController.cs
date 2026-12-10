@@ -1,5 +1,6 @@
 namespace API.Controllers;
 
+using API.DTOs;
 using API.Services;
 
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -22,7 +23,8 @@ public class ItemPreservationsController : ControllerBase, IItemPreservationsCon
 
     public IActionResult GetAll()
     {
-        return Ok(_service.GetAll());
+        ICollection<ItemPreservationResponse> preservations = _service.GetAll();
+        return preservations.Count == 0 ? NoContent() : Ok(preservations);
     }
 
     public IActionResult GetByID(int id)

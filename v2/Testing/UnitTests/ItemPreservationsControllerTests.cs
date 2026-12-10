@@ -31,4 +31,18 @@ public class IItemPreservationsControllerTests
         OkObjectResult response = Assert.IsType<OkObjectResult>(result);
         Assert.Equal(expected, response.Value);
     }
+
+    [Fact]
+    public void GetAll_NoPreservations_ReturnsNoContent()
+    {
+        // Given
+        _mock.Setup(pres => pres.GetAll()).Returns([]);
+        IItemPreservationsController ctr = new ItemPreservationsController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.GetAll();
+
+        // Then
+        Assert.IsType<NoContentResult>(result);
+    }
 }
