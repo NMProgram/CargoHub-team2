@@ -14,6 +14,7 @@ public class Program
         WebApplication app = BuildApp(args);
 
         await Seeder.Migrate(app);
+        //await Seeder.SeedDatabase(app);
 
         app.MapControllers();
 
@@ -44,6 +45,7 @@ public class Program
     .AddScoped<IOrderService, OrderService>()
     .AddScoped<IItemService, ItemService>()
     .AddScoped<ILocationService, LocationService>()
+    .AddScoped<IWarehouseService, WarehouseService>()
     .AddScoped<IItemPackagingService, ItemPackagingService>()
     .AddScoped<IItemPreservationService, ItemPreservationService>()
     .AddScoped<IItemAssortmentService, ItemAssortmentService>()
