@@ -27,7 +27,6 @@ public class LocationServiceTests
 
         // Then
         Assert.Equal(expected.Select(LocationFactory.ToResponse), results);
-        Assert.Fail();
     }
 
     [Fact]
