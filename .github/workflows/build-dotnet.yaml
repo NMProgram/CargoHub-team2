@@ -42,7 +42,7 @@ jobs:
       - wait: build
 
       - name: Run Unit Tests
-        working-directory: v2
+        working-directory: v2/Testing/UnitTests
         run: >
           dotnet test 
           --no-build
