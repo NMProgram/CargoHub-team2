@@ -76,6 +76,7 @@ jobs:
           --results-directory TestResults
       
       - name: Upload Test Results
+        if: ${{ failure() }}
         uses: actions/upload-artifact@v6
         with:
           path: ./TestResults
