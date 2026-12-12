@@ -1,83 +1,57 @@
 on: [push]
 
+
+
 jobs:
+  build:
+    strategy:
+      matrix:
+        dotnet_version: [ '9.0.x', '10.0.x', '11.0.x' ]
+        systems: [ ubuntu-latest, windows-latest, macos-latest ]
 
-  restore:
-    runs-on: ubuntu-latest
-
+    runs-on: ${{ matrix.systems }}
+    
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
       - name: Install .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: ${{ matrix.dotnet_version }}
       
-      - uses: actions/checkout@v7
-
       - name: Restore Packages
         working-directory: v2
         run: dotnet restore
-
-  build:
-    runs-on: ubuntu-latest
-    needs: restore
-
-    steps:
-      - uses: actions/checkout@v7
-
+      
       - name: Build Solution
+        id: build
         working-directory: v2
-        run: dotnet build
-
-  lint:
-    runs-on: ubuntu-latest
-    needs: restore
-
-    steps:
-      - uses: actions/checkout@v7
+        run: dotnet build --no-restore
+        background: true
 
       - name: Run linting
+        working-directory: v2
         run: >
-          dotnet format v2 
+          dotnet format
           --no-restore
           -v diag 
           --verify-no-changes
           --report LintResults
       
-      - name: Upload linting results
+      - wait: build
+
+      - name: Run Unit Tests
+        run: >
+          dotnet test 
+          --no-build
+          --logger trx
+          --results-directory TestResults
+      
+      - name: Upload Artifacts
         if: ${{ failure() }}
         uses: actions/upload-artifact@v6
         with:
-          path: ./LintResults
-
-  test:
-    runs-on: ubuntu-latest
-    needs: build
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Run Unit Tests
-        working-directory: v2/Testing/UnitTests
-        run: >
-          dotnet test 
-          --no-build 
-          --logger trx
-          --results-directory UnitTestResults
-      
-      - name: Run Integration Tests
-        working-directory: v2/Testing/IntegrationTests
-        run: >
-          dotnet test 
-          --no-build 
-          --logger trx
-          --results-directory IntegrationTestResults
-      
-      - name: Concatenate test results
-        if: ${{ failure() }}
-        run: cp IntegrationTestResults UnitTestResults ./TestResults
-
-      - name: Upload Test Results
-        if: ${{ failure() }}
-        uses: actions/upload-artifact@v7
-        with:
-          path: ./TestResults
+          path: |
+            ./LintResults
+            ./TestResults
