@@ -22,12 +22,6 @@ jobs:
         working-directory: v2
         run: dotnet restore
       
-      - name: Build Solution
-        id: build
-        working-directory: v2
-        run: dotnet build --no-restore
-        background: true
-
       - name: Run linting
         working-directory: v2
         run: >
@@ -36,8 +30,11 @@ jobs:
           -v diag 
           --verify-no-changes
           --report LintResults
-      
-      - wait: build
+        background: true
+
+      - name: Build Solution
+        working-directory: v2
+        run: dotnet build --no-restore
 
       - name: Run Unit Tests
         working-directory: v2/Testing/UnitTests
