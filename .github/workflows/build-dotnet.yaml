@@ -62,7 +62,7 @@ jobs:
             ./TestResults
   
   test:
-    needs: build
+    needs: install
     runs-on: ubuntu-latest
 
     steps:
