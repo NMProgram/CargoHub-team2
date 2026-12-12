@@ -35,6 +35,7 @@ jobs:
           --report LintResults
       
       - name: Upload linting results
+        if: ${{ failure() }}
         uses: actions/upload-artifact@v6
         with:
           path: ./LintResults
@@ -55,6 +56,7 @@ jobs:
           --results-directory UnitTestResults
       
       - name: Upload Unit Test Results
+        if: ${{ failure() }}
         uses: actions/upload-artifact@v7
         with:
           path: ./UnitTestResults
@@ -68,6 +70,7 @@ jobs:
           --results-directory IntegrationTestResults
       
       - name: Upload Integration Test Results
+        if: ${{ failure() }}
         uses: actions/upload-artifact@v7
         with:
           path: ./IntegrationTestResults
