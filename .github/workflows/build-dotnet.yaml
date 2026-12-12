@@ -60,6 +60,7 @@ jobs:
           path: ./UnitTestResults
       
       - name: Run Integration Tests
+        working-directory: v2/Testing/IntegrationTests
         run: >
           dotnet test 
           --no-build 
