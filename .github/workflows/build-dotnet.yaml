@@ -73,6 +73,7 @@ jobs:
           --results-directory IntegrationTestResults
       
       - name: Concatenate test results
+        if: ${{ failure() }}
         run: cp IntegrationTestResults UnitTestResults ./TestResults
 
       - name: Upload Test Results
