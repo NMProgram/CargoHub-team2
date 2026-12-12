@@ -28,7 +28,6 @@ jobs:
       - name: Run linting
         run: >
           dotnet format v2 
-          --no-restore
           --severity info 
           -v diag 
           --verify-no-changes
