@@ -1,12 +1,10 @@
 on: [push]
 
-
-
 jobs:
   build:
     strategy:
       matrix:
-        dotnet_version: [ '8.0.x', '9.0.x', '10.0.x', '11.0.x' ]
+        dotnet_version: [ '3.0.x', '4.0.x', '5.0.x', '6.0.x', '7.0.x', '8.0.x', '9.0.x', '10.0.x', '11.0.x' ]
         systems: [ ubuntu-latest, windows-latest, macos-latest ]
 
     runs-on: ${{ matrix.systems }}
@@ -56,3 +54,24 @@ jobs:
           path: |
             ./LintResults
             ./TestResults
+  
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      
+      - name: Run Integration Tests
+        working-directory: v2/Testing/IntegrationTests
+        run: >
+          dotnet test 
+          --no-build
+          --logger trx
+          --results-directory TestResults
+      
+      - name: Upload Test Results
+        uses: actions/upload-artifact@v6
+        with:
+          path: ./TestResults
