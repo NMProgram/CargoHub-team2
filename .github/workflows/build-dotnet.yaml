@@ -6,7 +6,7 @@ jobs:
   build:
     strategy:
       matrix:
-        dotnet_version: [ '9.0.x', '10.0.x', '11.0.x' ]
+        dotnet_version: [ '10.0.x', '11.0.x' ]
         systems: [ ubuntu-latest, windows-latest, macos-latest ]
 
     runs-on: ${{ matrix.systems }}
