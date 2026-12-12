@@ -4,7 +4,7 @@ jobs:
   build:
     strategy:
       matrix:
-        dotnet_version: [ '3.0.x', '4.0.x', '5.0.x', '6.0.x', '7.0.x', '8.0.x', '9.0.x', '10.0.x', '11.0.x' ]
+        dotnet_version: [ '5.0.x', '6.0.x', '7.0.x', '8.0.x', '9.0.x', '10.0.x', '11.0.x' ]
         systems: [ ubuntu-latest, windows-latest, macos-latest ]
 
     runs-on: ${{ matrix.systems }}
