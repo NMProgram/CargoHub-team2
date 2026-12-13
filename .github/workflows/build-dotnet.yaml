@@ -57,7 +57,7 @@ jobs:
           dotnet test 
           --no-build
           --logger trx
-          --results-directory ../TestResults
+          --results-directory ../../../TestResults
       
       - name: Upload Test Results
         if: ${{ failure() }}
@@ -83,7 +83,7 @@ jobs:
           dotnet test 
           --no-restore
           --logger trx
-          --results-directory ../TestResults
+          --results-directory ../../../TestResults
       
       - name: Upload Test Results
         if: ${{ failure() }}
