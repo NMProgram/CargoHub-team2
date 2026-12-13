@@ -75,6 +75,6 @@ public class ItemAssortmentsControllerTests
         IActionResult result = ctr.GetByID(id);
 
         // Then
-        Assert.IsNotType<NotFoundObjectResult>(result);
+        Assert.IsType<NotFoundObjectResult>(result);
     }
 }
