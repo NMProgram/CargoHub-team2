@@ -26,7 +26,6 @@ public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpResponseMessage response = await client.GetAsync($"{SuppliersURL}");
 
         ICollection<SupplierResponse>? supplier = await response.Content.ReadFromJsonAsync<ICollection<SupplierResponse>>();
-        
 
         // then
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
