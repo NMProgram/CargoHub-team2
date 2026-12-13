@@ -62,4 +62,52 @@ public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         // Then
         Assert.Equal(HttpStatusCode.NotFound, message.StatusCode);
     }
+
+    [Theory]
+    [InlineData(1)]
+    public async Task GetItemsWithPackaging_FoundPackagingWithItems_ReturnsOKWithItems(int id)
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage message = await client.GetAsync($"{PackagingURL}/{id}/items");
+        ICollection<ItemResponse>? items = await message.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
+
+        // Then
+        Assert.Equal(HttpStatusCode.OK, message.StatusCode);
+        Assert.NotNull(items);
+        Assert.NotEmpty(items);
+        Assert.All(items, i => Assert.Equal(i.Packaging.ID, id));
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task GetItemsWithPackaging_PackagingNotFound_ReturnsNotFoundWithError(int id)
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage message = await client.GetAsync($"{PackagingURL}/{id}/items");
+        string? error = await message.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.NotFound, message.StatusCode);
+        Assert.NotEmpty(error);
+    }
+
+    [Theory]
+    [InlineData(2)]
+    public async Task GetItemsWithPackaging_PackagingWithNoItems_ReturnsNoContent(int id)
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage message = await client.GetAsync($"{PackagingURL}/{id}/items");
+
+        // Then
+        Assert.Equal(HttpStatusCode.NoContent, message.StatusCode);
+    }
 }

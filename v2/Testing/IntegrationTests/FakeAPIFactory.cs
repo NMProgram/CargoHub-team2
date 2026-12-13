@@ -76,6 +76,15 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             CreatedAt = offset,
             UpdatedAt = offset
         };
+
+        ItemPackaging packagingWithNoItems = new ItemPackaging
+        {
+            ID = 2,
+            Name = "Multipack",
+            CreatedAt = offset,
+            UpdatedAt = offset
+        };
+
         ItemPreservation preservation = new ItemPreservation
         {
             ID = 1,
@@ -177,7 +186,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         ctx.Clients.AddRange(client);
         ctx.Warehouses.AddRange(warehouse);
         ctx.Locations.AddRange(location);
-        ctx.ItemPackagings.AddRange(packaging);
+        ctx.ItemPackagings.AddRange(packaging, packagingWithNoItems);
         ctx.ItemAssortments.AddRange(assortment, assortmentWithNoItems);
         ctx.ItemPreservations.AddRange(preservation);
         ctx.Addresses.AddRange(address);
