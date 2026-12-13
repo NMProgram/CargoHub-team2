@@ -57,13 +57,13 @@ jobs:
           dotnet test 
           --no-build
           --logger trx
-          --results-directory TestResults
+          --results-directory ../TestResults
       
       - name: Upload Test Results
         if: ${{ failure() }}
         uses: actions/upload-artifact@v6
         with:
-          path: ../TestResults
+          path: ./TestResults
 
   test:
     needs: install
@@ -83,10 +83,10 @@ jobs:
           dotnet test 
           --no-restore
           --logger trx
-          --results-directory TestResults
+          --results-directory ../TestResults
       
       - name: Upload Test Results
         if: ${{ failure() }}
         uses: actions/upload-artifact@v6
         with:
-          path: ../TestResults
+          path: ./TestResults
