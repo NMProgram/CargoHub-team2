@@ -37,6 +37,7 @@ jobs:
         run: >
           dotnet format
           --no-restore
+          --severity info
           -v diag 
           --verify-no-changes
           --report LintResults
