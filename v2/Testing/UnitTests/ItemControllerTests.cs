@@ -93,7 +93,7 @@ public class ItemControllerTests
         ItemsController ctr = new ItemsController(_mock.Object);
 
         // When
-        IActionResult result = ctr.GetByAssortment(id);
+        IActionResult result = ctr.GetAll(id);
 
         // Then
         OkObjectResult response = Assert.IsType<OkObjectResult>(result);
@@ -104,14 +104,14 @@ public class ItemControllerTests
     public void GetByAssortment_NoItems_ReturnsNotFound()
     {
         // Setup
-        int id = -1;
-        _mock.Setup(i => i.GetByAssortment(id)).Returns([]);
+        int assortmentID = -1;
+        _mock.Setup(i => i.GetByAssortment(assortmentID)).Returns([]);
 
         // Given
         ItemsController ctr = new ItemsController(_mock.Object);
 
         // When
-        IActionResult result = ctr.GetByAssortment(id);
+        IActionResult result = ctr.GetAll(assortmentID);
 
         // Then
         Assert.IsType<NoContentResult>(result);

@@ -18,9 +18,12 @@ public class ItemsController : ControllerBase
     }
 
     [HttpGet]
-    public IActionResult GetAll()
+    public IActionResult GetAll([FromQuery] int? assortmentID = null)
     {
-        ICollection<ItemResponse> items = _service.GetAll();
+        ICollection<ItemResponse> items = assortmentID is null 
+            ? _service.GetAll()
+            : _service.GetByAssortment(assortmentID.Value);
+
         return items.Count == 0 ? NoContent() : Ok(items);
     }
 
@@ -29,12 +32,5 @@ public class ItemsController : ControllerBase
     {
         ItemResponse? item = _service.GetByID(id);
         return item is null ? NotFound($"No item with ID {id} was found.") : Ok(item);
-    }
-
-    [HttpGet("assortments/{assortmentID:int}")]
-    public IActionResult GetByAssortment(int assortmentID)
-    {
-        ICollection<ItemResponse> results = _service.GetByAssortment(assortmentID);
-        return results.Count == 0 ? NoContent() : Ok(results);
     }
 }
