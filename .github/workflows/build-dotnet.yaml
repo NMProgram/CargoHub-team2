@@ -32,7 +32,6 @@ jobs:
         run: dotnet restore
       
       - name: Run linting
-        id: lint
         working-directory: v2
         run: >
           dotnet format
@@ -41,8 +40,13 @@ jobs:
           -v diag 
           --verify-no-changes
           --report LintResults
-        background: true
-
+      
+      - name: Upload linting results
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v6
+        with:
+          path: ./LintResults
+      
       - name: Build Solution
         working-directory: v2
         run: dotnet build --no-restore
@@ -60,15 +64,7 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           path: ./TestResults
-        
-      - wait: lint
 
-      - name: Upload linting results
-        if: ${{ failure() }}
-        uses: actions/upload-artifact@v6
-        with:
-          path: ./LintResults
-  
   test:
     needs: install
     runs-on: ubuntu-latest
