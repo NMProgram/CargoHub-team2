@@ -45,7 +45,7 @@ jobs:
         if: ${{ failure() }}
         uses: actions/upload-artifact@v6
         with:
-          path: ./LintResults
+          path: LintResults
       
       - name: Build Solution
         working-directory: v2
