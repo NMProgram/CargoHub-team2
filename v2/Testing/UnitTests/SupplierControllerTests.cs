@@ -1,12 +1,15 @@
 using API.Controllers;
 using API.DTOs;
-using API.Services;
 using API.Factories;
 using API.Models;
+using API.Services;
+
 using Microsoft.AspNetCore.Mvc;
+
 using Moq;
 
 namespace UnitTests;
+
 public class SupplierControllerTests
 {
     private readonly Mock<ISupplierService> _mock = new Mock<ISupplierService>();
