@@ -39,7 +39,7 @@ jobs:
           --severity info
           -v diag 
           --verify-no-changes
-          --report ./LintResults
+          --report ../LintResults
       
       - name: Upload linting results
         if: ${{ failure() }}
