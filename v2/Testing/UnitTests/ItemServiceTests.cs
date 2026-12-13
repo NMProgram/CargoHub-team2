@@ -108,4 +108,40 @@ public class ItemServiceTests
         // Then
         Assert.Empty(found);
     }
+
+    [Fact]
+    public void GetByPackaging_PackagingFoundWithItems_ReturnsItems()
+    {
+        // Setup
+        ItemPackaging assortment = ItemPackagingFactory.Multipack;
+        int packagingID = assortment.ID;
+        Item[] items = [ItemFactory.KhaKaiSoep, ItemFactory.SummerSprinkles];
+        _mock.Setup(r => r.FindMany(i => i.PackagingID == packagingID, i => i.Assortment, i => i.Packaging)).Returns(items);
+
+        // Given
+        ItemService service = new ItemService(_mock.Object);
+
+        // When
+        ICollection<ItemResponse> found = service.GetByPackaging(packagingID);
+
+        // Then
+        Assert.Equal(items.Select(ItemFactory.ToResponse), found);
+    }
+
+    [Fact]
+    public void GetByPackaging_NotFound_ReturnsEmptyArray()
+    {
+        // Setup
+        int id = -1;
+        _mock.Setup(r => r.FindMany(i => i.PackagingID == id, i => i.Assortment, i => i.Packaging)).Returns([]);
+
+        // Given
+        ItemService service = new ItemService(_mock.Object);
+
+        // When
+        ICollection<ItemResponse> found = service.GetByPackaging(id);
+
+        // Then
+        Assert.Empty(found);
+    }
 }
