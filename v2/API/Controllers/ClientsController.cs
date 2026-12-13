@@ -1,6 +1,6 @@
-using API.DTOs;
 namespace API.Controllers;
 
+using API.DTOs;
 using API.Services;
 
 using Microsoft.AspNetCore.Mvc;

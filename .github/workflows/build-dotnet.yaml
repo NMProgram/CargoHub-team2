@@ -63,7 +63,7 @@ jobs:
         if: ${{ failure() }}
         uses: actions/upload-artifact@v6
         with:
-          path: ./TestResults
+          path: ../TestResults
 
   test:
     needs: install
@@ -89,4 +89,4 @@ jobs:
         if: ${{ failure() }}
         uses: actions/upload-artifact@v6
         with:
-          path: ./TestResults
+          path: ../TestResults

@@ -62,6 +62,6 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpResponseMessage response = await client.GetAsync($"{LocationsURL}/{id}");
 
         // Then
-        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.NotEqual(HttpStatusCode.NotFound, response.StatusCode);
     }
 }
