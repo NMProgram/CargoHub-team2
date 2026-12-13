@@ -39,13 +39,13 @@ jobs:
           --severity info
           -v diag 
           --verify-no-changes
-          --report LintResults
+          --report ./LintResults
       
       - name: Upload linting results
         if: ${{ failure() }}
         uses: actions/upload-artifact@v6
         with:
-          path: LintResults
+          path: ./LintResults
       
       - name: Build Solution
         working-directory: v2
