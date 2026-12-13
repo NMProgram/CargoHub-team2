@@ -2,6 +2,8 @@ namespace UnitTests;
 
 using API.Controllers;
 using API.DTOs;
+using API.Factories;
+using API.Models;
 using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
@@ -37,7 +39,7 @@ public class ItemPackagingsControllerTests
     }
 
     [Fact]
-    public void GetAll_NoItems_ReturnsEmptyArray()
+    public void GetAll_NoPackagings_ReturnsEmptyArray()
     {
         // Given
         _packagings.Setup(p => p.GetAll()).Returns([]);
@@ -49,5 +51,40 @@ public class ItemPackagingsControllerTests
 
         // Then
         Assert.IsType<NoContentResult>(response);
+    }
+
+    [Fact]
+    public void GetByID_PackageFound_ReturnsOk()
+    {
+        // Given
+        ItemPackagingResponse packaging = ToResponse(Single);
+        int id = packaging.ID;
+        _packagings.Setup(p => p.GetByID(id)).Returns(packaging);
+
+        ItemPackagingsController ctr = new ItemPackagingsController(_packagings.Object, _items.Object);
+
+        // When
+        IActionResult result = ctr.GetByID(id);
+
+        // Then
+        OkObjectResult response = Assert.IsType<OkObjectResult>(result);
+        Assert.Equal(packaging, response.Value);
+    }
+
+    [Fact]
+    public void GetByID_NoPackaging_ReturnsNotFoundWithError()
+    {
+        // Given
+        int id = -1;
+        _packagings.Setup(p => p.GetByID(id)).Returns((ItemPackagingResponse?)null);
+
+        ItemPackagingsController ctr = new ItemPackagingsController(_packagings.Object, _items.Object);
+
+        // When
+        IActionResult result = ctr.GetByID(id);
+
+        // Then
+        NotFoundObjectResult response = Assert.IsType<NotFoundObjectResult>(result);
+        Assert.NotNull(response.Value);
     }
 }
