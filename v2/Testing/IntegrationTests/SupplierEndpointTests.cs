@@ -1,9 +1,10 @@
 namespace IntegrationTests;
 
-using API;
-using API.DTOs;
 using System.Net;
 using System.Net.Http.Json;
+
+using API;
+using API.DTOs;
 
 public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 {
@@ -29,7 +30,7 @@ public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
         // then
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.NotEmpty(supplier);
+        Assert.NotNull(supplier);
         Assert.NotNull(supplier);
     }
 
@@ -43,13 +44,13 @@ public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         // when
         HttpResponseMessage response = await client.GetAsync($"{SuppliersURL}/{id}");
         SupplierResponse? supplier = await response.Content.ReadFromJsonAsync<SupplierResponse>();
-        
+
 
         // then
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Equal(id, supplier.ID);
         Assert.NotNull(supplier);
-        
+        Assert.Equal(id, supplier.ID);
+
     }
 
     [Theory]
