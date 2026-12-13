@@ -28,6 +28,7 @@ public static class ItemFactory
         UnitWeight = 0.336,
         CaseSize = 6,
         SupplierSKU = "SKU-9642297",
+        Assortment = ItemAssortmentFactory.BierEnWijn,
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
     };
@@ -42,6 +43,7 @@ public static class ItemFactory
         UnitWeight = 1.11,
         CaseSize = 12,
         SupplierSKU = "SKU-7188397",
+        Assortment = ItemAssortmentFactory.BroodEnGebak,
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
     };

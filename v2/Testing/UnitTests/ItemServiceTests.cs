@@ -10,15 +10,16 @@ using Moq;
 
 public class ItemServiceTests
 {
-    private readonly Mock<IRepository<Item>> _mock = new Mock<IRepository<Item>>();
+    private readonly Mock<IRepository<Item>> _items = new Mock<IRepository<Item>>();
+    private readonly Mock<IRepository<ItemAssortment>> _assortments = new Mock<IRepository<ItemAssortment>>();
 
     [Fact]
     public void GetAll_Items_ReturnsAllItems()
     {
         // Given
         Item[] expected = [ItemFactory.SummerSprinkles, ItemFactory.KhaKaiSoep];
-        _mock.Setup(r => r.FindAll(i => i.Assortment)).Returns(expected);
-        ItemService service = new ItemService(_mock.Object);
+        _items.Setup(r => r.FindAll(i => i.Assortment)).Returns(expected);
+        ItemService service = new ItemService(_items.Object, _assortments.Object);
 
         // When
         ItemResponse[] results = [.. service.GetAll()];
@@ -31,8 +32,8 @@ public class ItemServiceTests
     public void GetAll_NoItems_ReturnsEmptyArray()
     {
         // Given
-        _mock.Setup(r => r.FindAll(i => i.Assortment)).Returns([]);
-        ItemService service = new ItemService(_mock.Object);
+        _items.Setup(r => r.FindAll(i => i.Assortment)).Returns([]);
+        ItemService service = new ItemService(_items.Object, _assortments.Object);
 
         // When
         ICollection<ItemResponse> results = service.GetAll();
@@ -45,9 +46,10 @@ public class ItemServiceTests
     public void GetByID_Found_ReturnsItemWithID()
     {
         // Given
-        int id = 1;
-        _mock.Setup(r => r.FindFirst(item => item.ID == id, i => i.Assortment)).Returns(new Item { ID = id });
-        ItemService service = new ItemService(_mock.Object);
+        Item item = ItemFactory.KhaKaiSoep;
+        int id = item.ID;
+        _items.Setup(r => r.FindFirst(item => item.ID == id, i => i.Assortment)).Returns(item);
+        ItemService service = new ItemService(_items.Object, _assortments.Object);
 
         // When
         ItemResponse? result = service.GetByID(id);
@@ -62,8 +64,8 @@ public class ItemServiceTests
     {
         // Given
         int id = 1;
-        _mock.Setup(r => r.FindFirst(item => item.ID == id, i => i.Assortment)).Returns((Item?)null);
-        ItemService service = new ItemService(_mock.Object);
+        _items.Setup(r => r.FindFirst(item => item.ID == id, i => i.Assortment)).Returns((Item?)null);
+        ItemService service = new ItemService(_items.Object, _assortments.Object);
 
         // When
         ItemResponse? result = service.GetByID(id);
