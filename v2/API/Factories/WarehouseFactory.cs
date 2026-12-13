@@ -36,4 +36,14 @@ public static class WarehouseFactory
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
     };
+
+    public static WarehouseResponse WithLocations(LocationResponse[] locations) => new WarehouseResponse
+    {
+        ID = 2,
+        Code = "XYZ-ABC",
+        Name = "Jumbo Den Haag",
+        Locations = locations,
+        Address = AddressFactory.ToResponse(AddressFactory.ExampleAddress1),
+        Contact = ContactFactory.ToResponse(ContactFactory.ExampleContact1)
+    };
 }

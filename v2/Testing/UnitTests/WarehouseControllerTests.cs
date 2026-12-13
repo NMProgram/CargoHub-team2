@@ -77,4 +77,26 @@ public class WarehouseControllersTests
         // Then
         Assert.IsType<NotFoundObjectResult>(response);
     }
+
+    [Fact]
+    public void GetAllLocations_WarehouseWithLocationsFound_ReturnsLocations()
+    {
+        // Setup
+        LocationResponse[] locations = [
+            LocationFactory.ToResponse(LocationFactory.ExampleLocation1),
+            LocationFactory.ToResponse(LocationFactory.ExampleLocation2)
+        ];
+        WarehouseResponse warehouse = WarehouseFactory.WithLocations(locations);
+        _mock.Setup(w => w.GetByID(warehouse.ID)).Returns(warehouse);
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.GetLocations(warehouse.ID);
+
+        // Then
+        OkObjectResult response = Assert.IsType<OkObjectResult>(result);
+        Assert.Equal(locations, response.Value);
+    }
 }

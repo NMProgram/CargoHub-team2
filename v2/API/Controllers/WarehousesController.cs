@@ -29,4 +29,11 @@ public class WarehousesController : ControllerBase
         WarehouseResponse? result = _service.GetByID(id);
         return result is null ? NotFound($"No warehouse with ID {id} was found.") : Ok(result);
     }
+
+    [HttpGet("{id:int}/locations")]
+    public IActionResult GetLocations(int id)
+    {
+        WarehouseResponse? result = _service.GetByID(id);
+        return result is null ? NotFound($"No warehouse with ID {id} was found.") : Ok(result.Locations);
+    }
 }
