@@ -76,5 +76,6 @@ public class ItemAssortmentsControllerTests
 
         // Then
         Assert.IsType<NotFoundObjectResult>(result);
+        Assert.Fail();
     }
 }

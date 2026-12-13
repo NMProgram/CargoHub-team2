@@ -21,7 +21,7 @@ jobs:
       matrix:
         systems: [ ubuntu-latest, windows-latest, macos-latest ]
 
-    runs-on: ${{ matrix.systems }}
+    runs-on: macos-latest
     
     steps:
       - name: Checkout
