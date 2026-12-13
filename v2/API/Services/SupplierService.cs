@@ -1,9 +1,9 @@
 namespace API.Services;
 
-using API.Repositories;
-using API.Models;
 using API.DTOs;
 using API.Factories;
+using API.Models;
+using API.Repositories;
 
 public class SupplierService : ISupplierService
 {
@@ -24,7 +24,7 @@ public class SupplierService : ISupplierService
     public SupplierResponse? GetByID(int id)
     {
         Supplier? result = _repo.FindFirst(s => s.ID == id);
-        if(result is null) return null;
+        if (result is null) return null;
         return SupplierFactory.ToResponse(result);
     }
 
