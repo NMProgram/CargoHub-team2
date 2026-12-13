@@ -15,7 +15,8 @@ public static class ItemFactory
         UnitWeight = item.UnitWeight,
         CaseSize = item.CaseSize,
         SupplierSKU = item.SupplierSKU,
-        Assortment = ItemAssortmentFactory.ToResponse(item.Assortment)
+        Assortment = ItemAssortmentFactory.ToResponse(item.Assortment),
+        Packaging = ItemPackagingFactory.ToResponse(item.Packaging)
     };
 
     public static Item SummerSprinkles => new Item
@@ -28,6 +29,7 @@ public static class ItemFactory
         UnitWeight = 0.336,
         CaseSize = 6,
         Assortment = ItemAssortmentFactory.BroodEnGebak,
+        Packaging = ItemPackagingFactory.Multipack,
         SupplierSKU = "SKU-9642297",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
@@ -43,6 +45,7 @@ public static class ItemFactory
         UnitWeight = 1.11,
         CaseSize = 12,
         Assortment = ItemAssortmentFactory.BierEnWijn,
+        Packaging = ItemPackagingFactory.Single,
         SupplierSKU = "SKU-7188397",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow

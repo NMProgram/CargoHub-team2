@@ -12,4 +12,5 @@ public record ItemResponse
     public required string SupplierSKU { get; init; }
 
     public required ItemAssortmentResponse Assortment { get; init; }
+    public required ItemPackagingResponse Packaging { get; init; }
 }
