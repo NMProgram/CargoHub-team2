@@ -77,43 +77,4 @@ public class ItemControllerTests
         // Then
         Assert.IsType<NotFoundObjectResult>(response);
     }
-
-    [Fact]
-    public void GetByAssortment_FoundItems_ReturnsOK()
-    {
-        // Setup
-        int id = 1;
-        ItemResponse[] items = [
-            ItemFactory.ToResponse(ItemFactory.KhaKaiSoep),
-            ItemFactory.ToResponse(ItemFactory.SummerSprinkles)
-        ];
-        _mock.Setup(i => i.GetByAssortment(id)).Returns(items);
-
-        // Given
-        ItemsController ctr = new ItemsController(_mock.Object);
-
-        // When
-        IActionResult result = ctr.GetAll(id);
-
-        // Then
-        OkObjectResult response = Assert.IsType<OkObjectResult>(result);
-        Assert.Equal(items, response.Value);
-    }
-
-    [Fact]
-    public void GetByAssortment_NoItems_ReturnsNotFound()
-    {
-        // Setup
-        int assortmentID = -1;
-        _mock.Setup(i => i.GetByAssortment(assortmentID)).Returns([]);
-
-        // Given
-        ItemsController ctr = new ItemsController(_mock.Object);
-
-        // When
-        IActionResult result = ctr.GetAll(assortmentID);
-
-        // Then
-        Assert.IsType<NoContentResult>(result);
-    }
 }

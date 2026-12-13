@@ -62,35 +62,4 @@ public class ItemEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         // Then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
-
-    [Theory]
-    [InlineData(1)]
-    public async Task GetByAssortment_WithItems_ReturnsOkWithItems(int assortmentID)
-    {
-        // Given
-        HttpClient client = _factory.CreateClient();
-
-        // When
-        HttpResponseMessage response = await client.GetAsync($"{ItemsURL}?assortmentID={assortmentID}");
-        ICollection<ItemResponse>? items = await response.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
-
-        // Then
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.NotNull(items);
-        Assert.NotEmpty(items);
-    }
-
-    [Theory]
-    [InlineData(-1)]
-    public async Task GetByAssortment_NoItems_ReturnsNoContent(int assortmentID)
-    {
-        // Given
-        HttpClient client = _factory.CreateClient();
-
-        // When
-        HttpResponseMessage response = await client.GetAsync($"{ItemsURL}?assortmentID={assortmentID}");
-
-        // Then
-        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
-    }
 }

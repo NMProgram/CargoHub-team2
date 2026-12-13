@@ -17,12 +17,9 @@ public class ItemsController : ControllerBase
     }
 
     [HttpGet]
-    public IActionResult GetAll([FromQuery] int? assortmentID = null)
+    public IActionResult GetAll()
     {
-        ICollection<ItemResponse> items = assortmentID is null
-            ? _service.GetAll()
-            : _service.GetByAssortment(assortmentID.Value);
-
+        ICollection<ItemResponse> items = _service.GetAll();
         return items.Count == 0 ? NoContent() : Ok(items);
     }
 
