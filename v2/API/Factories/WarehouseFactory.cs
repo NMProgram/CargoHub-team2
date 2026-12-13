@@ -12,7 +12,7 @@ public static class WarehouseFactory
         Name = warehouse.Name,
         Address = AddressFactory.ToResponse(warehouse.Address),
         Contact = ContactFactory.ToResponse(warehouse.Contact),
-        Locations = warehouse.Locations.Select(LocationFactory.ToResponse).ToArray()
+        Locations = [.. warehouse.Locations.Select(LocationFactory.ToResponse)]
     };
 
     public static Warehouse ExampleWarehouse1 => new Warehouse

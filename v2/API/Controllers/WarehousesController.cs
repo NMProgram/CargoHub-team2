@@ -41,7 +41,7 @@ public class WarehousesController : ControllerBase
 
         return HandleCollection(result.Locations);
     }
-    
+
     private IActionResult HandleCollection<T>(ICollection<T> collection)
         => collection.Count == 0 ? NoContent() : Ok(collection);
 
