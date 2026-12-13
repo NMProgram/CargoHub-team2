@@ -1,11 +1,13 @@
-using Moq;
 using API.DTOs;
-using API.Models;
 using API.Factories;
+using API.Models;
 using API.Repositories;
 using API.Services;
 
+using Moq;
+
 namespace UnitTests;
+
 public class SupplierServiceTests
 {
     private readonly Mock<IRepository<Supplier>> _mock = new Mock<IRepository<Supplier>>();
@@ -68,7 +70,7 @@ public class SupplierServiceTests
         int id = 1;
         _mock.Setup(s => s.FindFirst(s => s.ID == It.IsAny<int>())).Returns((Supplier?)null);
         SupplierService service = new SupplierService(_mock.Object);
-        
+
         // when
         SupplierResponse? result = service.GetByID(id);
 
