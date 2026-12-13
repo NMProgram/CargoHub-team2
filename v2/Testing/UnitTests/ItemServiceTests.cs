@@ -79,7 +79,7 @@ public class ItemServiceTests
         // Setup
         ItemAssortment assortment = ItemAssortmentFactory.BierEnWijn;
         int assortmentID = assortment.ID;
-        Item[] items = [ ItemFactory.KhaKaiSoep, ItemFactory.SummerSprinkles ];
+        Item[] items = [ItemFactory.KhaKaiSoep, ItemFactory.SummerSprinkles];
         _mock.Setup(r => r.FindMany(i => i.AssortmentID == assortmentID, i => i.Assortment)).Returns(items);
 
         // Given

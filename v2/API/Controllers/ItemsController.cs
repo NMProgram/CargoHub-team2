@@ -1,7 +1,6 @@
 namespace API.Controllers;
 
 using API.DTOs;
-using API.Models;
 using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
@@ -20,7 +19,7 @@ public class ItemsController : ControllerBase
     [HttpGet]
     public IActionResult GetAll([FromQuery] int? assortmentID = null)
     {
-        ICollection<ItemResponse> items = assortmentID is null 
+        ICollection<ItemResponse> items = assortmentID is null
             ? _service.GetAll()
             : _service.GetByAssortment(assortmentID.Value);
 

@@ -28,6 +28,6 @@ public class ItemService : IItemService
     public ICollection<ItemResponse> GetByAssortment(int assortmentID)
     {
         ICollection<Item> result = _repo.FindMany(item => item.AssortmentID == assortmentID, i => i.Assortment);
-        return result.Select(ItemFactory.ToResponse).ToArray();
+        return [.. result.Select(ItemFactory.ToResponse)];
     }
 }

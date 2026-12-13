@@ -84,7 +84,7 @@ public class ItemControllerTests
         // Setup
         int id = 1;
         ItemResponse[] items = [
-            ItemFactory.ToResponse(ItemFactory.KhaKaiSoep), 
+            ItemFactory.ToResponse(ItemFactory.KhaKaiSoep),
             ItemFactory.ToResponse(ItemFactory.SummerSprinkles)
         ];
         _mock.Setup(i => i.GetByAssortment(id)).Returns(items);
