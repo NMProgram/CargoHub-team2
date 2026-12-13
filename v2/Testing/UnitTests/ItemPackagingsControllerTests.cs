@@ -12,7 +12,8 @@ using static API.Factories.ItemPackagingFactory;
 
 public class ItemPackagingsControllerTests
 {
-    private readonly Mock<IItemPackagingService> _mock = new Mock<IItemPackagingService>();
+    private readonly Mock<IItemPackagingService> _packagings = new Mock<IItemPackagingService>();
+    private readonly Mock<IItemService> _items = new Mock<IItemService>();
 
     [Fact]
     public void GetAll_ReturnsAllPackagings()
@@ -23,9 +24,9 @@ public class ItemPackagingsControllerTests
             ToResponse(Multipack)
         ];
 
-        _mock.Setup(p => p.GetAll()).Returns(packagings);
+        _packagings.Setup(p => p.GetAll()).Returns(packagings);
 
-        ItemPackagingsController ctr = new ItemPackagingsController(_mock.Object);
+        ItemPackagingsController ctr = new ItemPackagingsController(_packagings.Object, _items.Object);
 
         // When
         IActionResult response = ctr.GetAll();
@@ -39,9 +40,9 @@ public class ItemPackagingsControllerTests
     public void GetAll_NoItems_ReturnsEmptyArray()
     {
         // Given
-        _mock.Setup(p => p.GetAll()).Returns([]);
+        _packagings.Setup(p => p.GetAll()).Returns([]);
 
-        ItemPackagingsController ctr = new ItemPackagingsController(_mock.Object);
+        ItemPackagingsController ctr = new ItemPackagingsController(_packagings.Object, _items.Object);
 
         // When
         IActionResult response = ctr.GetAll();

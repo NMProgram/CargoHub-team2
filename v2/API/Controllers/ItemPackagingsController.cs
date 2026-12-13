@@ -9,24 +9,26 @@ using Microsoft.AspNetCore.Mvc;
 [Route("/api/packagings")]
 public class ItemPackagingsController : ControllerBase
 {
-    private readonly IItemPackagingService _service;
+    private readonly IItemPackagingService _packaging;
+    private readonly IItemService _items;
 
-    public ItemPackagingsController(IItemPackagingService service)
+    public ItemPackagingsController(IItemPackagingService packaging, IItemService items)
     {
-        _service = service;
+        _packaging = packaging;
+        _items = items;
     }
 
     [HttpGet]
     public IActionResult GetAll()
     {
-        ICollection<ItemPackagingResponse> results = _service.GetAll();
+        ICollection<ItemPackagingResponse> results = _packaging.GetAll();
         return results.Count == 0 ? NoContent() : Ok(results);
     }
 
     [HttpGet("{id:int}")]
     public IActionResult GetByID(int id)
     {
-        ItemPackagingResponse? result = _service.GetByID(id);
+        ItemPackagingResponse? result = _packaging.GetByID(id);
         return result is null ? NotFound($"No packaging with ID {id} was found.") : Ok(result);
     }
 }
