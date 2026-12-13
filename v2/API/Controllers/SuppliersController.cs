@@ -1,8 +1,9 @@
 namespace API.Controllers;
 
-using Microsoft.AspNetCore.Mvc;
 using API.DTOs;
 using API.Services;
+
+using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -16,10 +17,10 @@ public class SuppliersController : ControllerBase
     }
 
     [HttpGet("{id:int}")]
-    public ActionResult<SupplierResponse>? GetByID(int id)
+    public ActionResult<SupplierResponse> GetByID(int id)
     {
         SupplierResponse? supplier = _service.GetByID(id);
-        if(supplier == null) return NotFound($"No supplier with ID {id} was found.");
+        if (supplier == null) return NotFound($"No supplier with ID {id} was found.");
         return Ok(supplier);
     }
 
@@ -27,7 +28,7 @@ public class SuppliersController : ControllerBase
     public ActionResult<ICollection<SupplierResponse>> GetAll()
     {
         ICollection<SupplierResponse> suppliers = _service.GetAll();
-        if(suppliers.Count == 0) return NoContent();
+        if (suppliers.Count == 0) return NoContent();
         return Ok(suppliers);
 
     }
