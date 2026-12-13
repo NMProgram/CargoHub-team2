@@ -6,4 +6,5 @@ public interface IItemService
 {
     ICollection<ItemResponse> GetAll();
     ItemResponse? GetByID(int id);
+    ICollection<ItemResponse> GetByAssortment(int assortmentID);
 }

@@ -73,4 +73,23 @@ public class ItemServiceTests
         // Then
         Assert.Null(result);
     }
+
+    [Fact]
+    public void GetByAssortment_AssortmentFoundWithItems_ReturnsItems()
+    {
+        // Setup
+        ItemAssortment assortment = ItemAssortmentFactory.BierEnWijn;
+        int assortmentID = assortment.ID;
+        Item[] items = [ ItemFactory.KhaKaiSoep, ItemFactory.SummerSprinkles ];
+        _items.Setup(r => r.FindMany(i => i.AssortmentID == assortmentID, i => i.Assortment)).Returns(items);
+
+        // Given
+        ItemService service = new ItemService(_items.Object, _assortments.Object);
+
+        // When
+        ICollection<ItemResponse> found = service.GetByAssortment(assortmentID);
+
+        // Then
+        Assert.Equal(items.Select(ItemFactory.ToResponse), found);
+    }
 }

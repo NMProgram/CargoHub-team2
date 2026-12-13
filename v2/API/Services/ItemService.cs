@@ -26,4 +26,10 @@ public class ItemService : IItemService
         Item? result = _items.FindFirst(item => item.ID == id, i => i.Assortment);
         return result is not null ? ItemFactory.ToResponse(result) : null;
     }
+
+    public ICollection<ItemResponse> GetByAssortment(int assortmentID)
+    {
+        ICollection<Item> result = _items.FindMany(item => item.AssortmentID == assortmentID, i => i.Assortment);
+        return result.Select(ItemFactory.ToResponse).ToArray();
+    }
 }
