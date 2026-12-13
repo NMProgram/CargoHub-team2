@@ -32,6 +32,7 @@ jobs:
         run: dotnet restore
       
       - name: Run linting
+        id: lint
         working-directory: v2
         run: >
           dotnet format
@@ -53,13 +54,19 @@ jobs:
           --logger trx
           --results-directory TestResults
       
-      - name: Upload Artifacts
+      - name: Upload Test Results
         if: ${{ failure() }}
         uses: actions/upload-artifact@v6
         with:
-          path: |
-            ./LintResults
-            ./TestResults
+          path: ./TestResults
+        
+      - wait: lint
+
+      - name: Upload linting results
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v6
+        with:
+          path: ./LintResults
   
   test:
     needs: install
