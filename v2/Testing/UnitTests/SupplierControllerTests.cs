@@ -19,7 +19,7 @@ public class SupplierControllerTests
         int id = It.IsAny<int>();
         SupplierResponse supplier = SupplierFactory.ToResponse(SupplierFactory.SupplierMo);
         _mock.Setup(s => s.GetByID(id)).Returns(supplier);
-        SupplierController ctr = new SupplierController(_mock.Object);
+        SuppliersController ctr = new SuppliersController(_mock.Object);
 
         // when
         ActionResult<SupplierResponse>? response = ctr.GetByID(id);
@@ -36,7 +36,7 @@ public class SupplierControllerTests
         // given
         ICollection<SupplierResponse> suppliers = [SupplierFactory.ToResponse(SupplierFactory.SupplierMo), SupplierFactory.ToResponse(SupplierFactory.SupplierPieter)];
         _mock.Setup(s => s.GetAll()).Returns(suppliers);
-        SupplierController ctr = new SupplierController(_mock.Object);
+        SuppliersController ctr = new SuppliersController(_mock.Object);
 
         // when
         ActionResult<ICollection<SupplierResponse>> response = ctr.GetAll();
@@ -51,7 +51,7 @@ public class SupplierControllerTests
     {
         // given
         _mock.Setup(s => s.GetByID(It.IsAny<int>())).Returns((SupplierResponse?)null);
-        SupplierController ctr = new SupplierController(_mock.Object);
+        SuppliersController ctr = new SuppliersController(_mock.Object);
 
         // when
         ActionResult<SupplierResponse>? response = ctr.GetByID(It.IsAny<int>());
@@ -66,7 +66,7 @@ public class SupplierControllerTests
     {
         // given
         _mock.Setup(s => s.GetAll()).Returns([]);
-        SupplierController ctr = new SupplierController(_mock.Object);
+        SuppliersController ctr = new SuppliersController(_mock.Object);
 
         // when
         ActionResult<ICollection<SupplierResponse>> response = ctr.GetAll();
