@@ -7,29 +7,27 @@ using API.Repositories;
 
 public class ItemService : IItemService
 {
-    private readonly IRepository<Item> _items;
-    private readonly IRepository<ItemAssortment> _assortments;
+    private readonly IRepository<Item> _repo;
 
-    public ItemService(IRepository<Item> items, IRepository<ItemAssortment> assortments)
+    public ItemService(IRepository<Item> repo)
     {
-        _items = items;
-        _assortments = assortments;
+        _repo = repo;
     }
 
     public ICollection<ItemResponse> GetAll()
     {
-        return [.. _items.FindAll(i => i.Assortment).Select(ItemFactory.ToResponse)];
+        return [.. _repo.FindAll(i => i.Assortment).Select(ItemFactory.ToResponse)];
     }
 
     public ItemResponse? GetByID(int id)
     {
-        Item? result = _items.FindFirst(item => item.ID == id, i => i.Assortment);
+        Item? result = _repo.FindFirst(item => item.ID == id, i => i.Assortment);
         return result is not null ? ItemFactory.ToResponse(result) : null;
     }
 
     public ICollection<ItemResponse> GetByAssortment(int assortmentID)
     {
-        ICollection<Item> result = _items.FindMany(item => item.AssortmentID == assortmentID, i => i.Assortment);
+        ICollection<Item> result = _repo.FindMany(item => item.AssortmentID == assortmentID, i => i.Assortment);
         return result.Select(ItemFactory.ToResponse).ToArray();
     }
 }

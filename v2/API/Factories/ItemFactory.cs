@@ -27,8 +27,8 @@ public static class ItemFactory
         CommodityCode = 6268604,
         UnitWeight = 0.336,
         CaseSize = 6,
+        Assortment = ItemAssortmentFactory.BroodEnGebak,
         SupplierSKU = "SKU-9642297",
-        Assortment = ItemAssortmentFactory.BierEnWijn,
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
     };
@@ -42,8 +42,8 @@ public static class ItemFactory
         CommodityCode = 5164420,
         UnitWeight = 1.11,
         CaseSize = 12,
+        Assortment = ItemAssortmentFactory.BierEnWijn,
         SupplierSKU = "SKU-7188397",
-        Assortment = ItemAssortmentFactory.BroodEnGebak,
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
     };
