@@ -91,4 +91,21 @@ public class ItemServiceTests
         // Then
         Assert.Equal(items.Select(ItemFactory.ToResponse), found);
     }
+
+    [Fact]
+    public void GetByAssortment_NotFound_ReturnsEmptyArray()
+    {
+        // Setup
+        int id = -1;
+        _mock.Setup(r => r.FindMany(i => i.AssortmentID == id, i => i.Assortment)).Returns([]);
+
+        // Given
+        ItemService service = new ItemService(_mock.Object);
+
+        // When
+        ICollection<ItemResponse> found = service.GetByAssortment(id);
+
+        // Then
+        Assert.Empty(found);
+    }
 }
