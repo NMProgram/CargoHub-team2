@@ -8,4 +8,6 @@ public record WarehouseResponse
 
     public required AddressResponse Address { get; init; }
     public required ContactResponse Contact { get; init; }
+
+    public required ICollection<LocationResponse> Locations { get; init; }
 }
