@@ -1,3 +1,20 @@
-[{"ID":1,"Name":"Single","CreatedAt":"2025-08-01T15:30:26Z","UpdatedAt":"2025-08-20T18:19:48Z"},
-{"ID":2,"Name":"Multipack","CreatedAt":"2025-08-01T15:30:26Z","UpdatedAt":"2025-08-17T12:37:04Z"},
-{"ID":3,"Name":"Bulk/Crate","CreatedAt":"2025-08-01T15:30:26Z","UpdatedAt":"2025-08-17T03:04:16Z"}]
+[
+    {
+        "ID": 1,
+        "Name": "Single",
+        "CreatedAt": "2025-08-01T15:30:26Z",
+        "UpdatedAt": "2025-08-20T18:19:48Z"
+    },
+    {
+        "ID": 2,
+        "Name": "Multipack",
+        "CreatedAt": "2025-08-01T15:30:26Z",
+        "UpdatedAt": "2025-08-17T12:37:04Z"
+    },
+    {
+        "ID": 3,
+        "Name": "Bulk/Crate",
+        "CreatedAt": "2025-08-01T15:30:26Z",
+        "UpdatedAt": "2025-08-17T03:04:16Z"
+    }
+]

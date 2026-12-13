@@ -1,0 +1,33 @@
+namespace API.Factories;
+
+using API.DTOs;
+using API.Models;
+
+public static class LocationFactory
+{
+
+    public static LocationResponse ToResponse(Location location) => new LocationResponse
+    {
+        ID = location.ID,
+        Code = location.Code,
+        Name = location.Name,
+    };
+
+    public static Location ExampleLocation1 => new Location
+    {
+        ID = 1,
+        Code = "VGH-AMB-B12-R6-B7",
+        Name = "Zone B, Aisle 2, Rack 4",
+        CreatedAt = DateTimeOffset.UnixEpoch,
+        UpdatedAt = DateTimeOffset.UtcNow,
+    };
+
+    public static Location ExampleLocation2 => new Location
+    {
+        ID = 1,
+        Code = "VGH-AMB-B12-R6-B7",
+        Name = "Zone B, Aisle 2, Rack 4",
+        CreatedAt = DateTimeOffset.UnixEpoch,
+        UpdatedAt = DateTimeOffset.UtcNow,
+    };
+}
