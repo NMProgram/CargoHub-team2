@@ -14,7 +14,8 @@ public static class ItemFactory
         CommodityCode = item.CommodityCode,
         UnitWeight = item.UnitWeight,
         CaseSize = item.CaseSize,
-        SupplierSKU = item.SupplierSKU
+        SupplierSKU = item.SupplierSKU,
+        Assortment = ItemAssortmentFactory.ToResponse(item.Assortment)
     };
 
     public static Item SummerSprinkles => new Item

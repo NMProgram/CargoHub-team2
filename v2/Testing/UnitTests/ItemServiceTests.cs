@@ -17,7 +17,7 @@ public class ItemServiceTests
     {
         // Given
         Item[] expected = [ItemFactory.SummerSprinkles, ItemFactory.KhaKaiSoep];
-        _mock.Setup(r => r.FindAll()).Returns(expected);
+        _mock.Setup(r => r.FindAll(i => i.Assortment)).Returns(expected);
         ItemService service = new ItemService(_mock.Object);
 
         // When
@@ -31,7 +31,7 @@ public class ItemServiceTests
     public void GetAll_NoItems_ReturnsEmptyArray()
     {
         // Given
-        _mock.Setup(r => r.FindAll()).Returns([]);
+        _mock.Setup(r => r.FindAll(i => i.Assortment)).Returns([]);
         ItemService service = new ItemService(_mock.Object);
 
         // When
@@ -46,7 +46,7 @@ public class ItemServiceTests
     {
         // Given
         int id = 1;
-        _mock.Setup(r => r.FindFirst(item => item.ID == id)).Returns(new Item { ID = id });
+        _mock.Setup(r => r.FindFirst(item => item.ID == id, i => i.Assortment)).Returns(new Item { ID = id });
         ItemService service = new ItemService(_mock.Object);
 
         // When
@@ -62,7 +62,7 @@ public class ItemServiceTests
     {
         // Given
         int id = 1;
-        _mock.Setup(r => r.FindFirst(item => item.ID == id)).Returns((Item?)null);
+        _mock.Setup(r => r.FindFirst(item => item.ID == id, i => i.Assortment)).Returns((Item?)null);
         ItemService service = new ItemService(_mock.Object);
 
         // When

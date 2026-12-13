@@ -16,12 +16,12 @@ public class ItemService : IItemService
 
     public ICollection<ItemResponse> GetAll()
     {
-        return [.. _repo.FindAll().Select(ItemFactory.ToResponse)];
+        return [.. _repo.FindAll(i => i.Assortment).Select(ItemFactory.ToResponse)];
     }
 
     public ItemResponse? GetByID(int id)
     {
-        Item? result = _repo.FindFirst(item => item.ID == id);
+        Item? result = _repo.FindFirst(item => item.ID == id, i => i.Assortment);
         return result is not null ? ItemFactory.ToResponse(result) : null;
     }
 }
