@@ -34,11 +34,15 @@ public class SuppliersController : ControllerBase
     }
 
     [HttpGet("{id:int}/items")]
-    public async Task<IActionResult> GetAllSupplierItems(int id)
+    public IActionResult GetAllSupplierItems(int id)
     {
-        ICollection<ItemResponse> suppliersitems = _service.GetAllSupplierItems(id);
-        if (suppliersitems.Count == 0) return NoContent();
-        return Ok(suppliersitems);
+        SupplierResponse? supplier = _service.GetByID(id);
+        if(supplier is null) return NotFound($"No supplier with ID {id} was found.");
+
+        ICollection<ItemResponse> items = supplier.Items;
+        if (items.Count == 0) return NoContent();
+
+        return Ok(items);
     }
 
 
