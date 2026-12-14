@@ -9,24 +9,26 @@ using Microsoft.AspNetCore.Mvc;
 [Route("api/preservations")]
 public class ItemPreservationsController : ControllerBase
 {
-    private readonly IItemPreservationService _service;
+    private readonly IItemPreservationService _preservations;
+    private readonly IItemService _items;
 
-    public ItemPreservationsController(IItemPreservationService service)
+    public ItemPreservationsController(IItemPreservationService preservations, IItemService items)
     {
-        _service = service;
+        _preservations = preservations;
+        _items = items;
     }
 
     [HttpGet]
     public IActionResult GetAll()
     {
-        ICollection<ItemPreservationResponse> preservations = _service.GetAll();
+        ICollection<ItemPreservationResponse> preservations = _preservations.GetAll();
         return preservations.Count == 0 ? NoContent() : Ok(preservations);
     }
 
     [HttpGet("{id:int}")]
     public IActionResult GetByID(int id)
     {
-        ItemPreservationResponse? preservation = _service.GetByID(id);
+        ItemPreservationResponse? preservation = _preservations.GetByID(id);
         return preservation is null ? NotFound($"No preservation method with ID {id} was found.") : Ok(preservation);
     }
 }

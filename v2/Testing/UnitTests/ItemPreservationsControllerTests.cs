@@ -12,7 +12,8 @@ using Moq;
 
 public class ItemPreservationsControllerTests
 {
-    private readonly Mock<IItemPreservationService> _mock = new Mock<IItemPreservationService>();
+    private readonly Mock<IItemPreservationService> _preservations = new Mock<IItemPreservationService>();
+    private readonly Mock<IItemService> _items = new Mock<IItemService>();
 
     [Fact]
     public void GetAll_AnyPreservations_ReturnsOkWithPreservations()
@@ -22,8 +23,8 @@ public class ItemPreservationsControllerTests
             ItemPreservationFactory.ToResponse(ItemPreservationFactory.Houdbaar),
             ItemPreservationFactory.ToResponse(ItemPreservationFactory.Diepvries)
         ];
-        _mock.Setup(pres => pres.GetAll()).Returns(expected);
-        ItemPreservationsController ctr = new ItemPreservationsController(_mock.Object);
+        _preservations.Setup(pres => pres.GetAll()).Returns(expected);
+        ItemPreservationsController ctr = new ItemPreservationsController(_preservations.Object, _items.Object);
 
         // When
         IActionResult result = ctr.GetAll();
@@ -37,8 +38,8 @@ public class ItemPreservationsControllerTests
     public void GetAll_NoPreservations_ReturnsNoContent()
     {
         // Given
-        _mock.Setup(pres => pres.GetAll()).Returns([]);
-        ItemPreservationsController ctr = new ItemPreservationsController(_mock.Object);
+        _preservations.Setup(pres => pres.GetAll()).Returns([]);
+        ItemPreservationsController ctr = new ItemPreservationsController(_preservations.Object, _items.Object);
 
         // When
         IActionResult result = ctr.GetAll();
@@ -53,8 +54,8 @@ public class ItemPreservationsControllerTests
         // Given
         int id = 1;
         ItemPreservationResponse exp = ItemPreservationFactory.ToResponse(new ItemPreservation { ID = id });
-        _mock.Setup(pres => pres.GetByID(id)).Returns(exp);
-        ItemPreservationsController ctr = new ItemPreservationsController(_mock.Object);
+        _preservations.Setup(pres => pres.GetByID(id)).Returns(exp);
+        ItemPreservationsController ctr = new ItemPreservationsController(_preservations.Object, _items.Object);
 
         // When
         IActionResult result = ctr.GetByID(id);
@@ -69,8 +70,8 @@ public class ItemPreservationsControllerTests
     {
         // Given
         int id = -1;
-        _mock.Setup(pres => pres.GetByID(id)).Returns((ItemPreservationResponse?)null);
-        ItemPreservationsController ctr = new ItemPreservationsController(_mock.Object);
+        _preservations.Setup(pres => pres.GetByID(id)).Returns((ItemPreservationResponse?)null);
+        ItemPreservationsController ctr = new ItemPreservationsController(_preservations.Object, _items.Object);
 
         // When
         IActionResult result = ctr.GetByID(id);
