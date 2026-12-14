@@ -16,7 +16,7 @@ public class ShipmentService : IShipmentService
 
     public ICollection<ShipmentResponse> GetAll()
     {
-        
+
         return [.. _repo.FindAll(
             shipment => shipment.Order,
             shipment => shipment.Status,

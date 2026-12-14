@@ -180,8 +180,8 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             ID = 1,
             Name = "Manual"
         };
-        
-        Shipment shipment = new Shipment 
+
+        Shipment shipment = new Shipment
         {
             ID = 1,
             TimeShipped = offset,
