@@ -8,7 +8,7 @@ public class SupplierResponse
     public required ContactResponse Contact { get; init; }
     public required string Name { get; init; }
     public required string Reference { get; init; }
-    public ICollection<Item> Items { get; init; } = [];
+    public ICollection<ItemResponse> Items { get; init; } = [];
 
 
 }
