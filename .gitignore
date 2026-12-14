@@ -12,5 +12,5 @@ __*__
 # REST files (for endpoint testing)
 *.rest
 
-# Hide environment variables
+# Environment variables
 .env

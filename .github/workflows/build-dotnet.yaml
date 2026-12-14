@@ -36,11 +36,17 @@ jobs:
         run: >
           dotnet format
           --no-restore
+          --severity info
           -v diag 
           --verify-no-changes
-          --report LintResults
-        background: true
-
+          --report ../LintResults
+      
+      - name: Upload linting results
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v6
+        with:
+          path: ./LintResults
+      
       - name: Build Solution
         working-directory: v2
         run: dotnet build --no-restore
@@ -51,16 +57,14 @@ jobs:
           dotnet test 
           --no-build
           --logger trx
-          --results-directory TestResults
+          --results-directory ../../../TestResults
       
-      - name: Upload Artifacts
+      - name: Upload Test Results
         if: ${{ failure() }}
         uses: actions/upload-artifact@v6
         with:
-          path: |
-            ./LintResults
-            ./TestResults
-  
+          path: ./TestResults
+
   test:
     needs: install
     runs-on: ubuntu-latest
@@ -79,7 +83,7 @@ jobs:
           dotnet test 
           --no-restore
           --logger trx
-          --results-directory TestResults
+          --results-directory ../../../TestResults
       
       - name: Upload Test Results
         if: ${{ failure() }}
