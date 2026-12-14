@@ -8,9 +8,9 @@ public record ShipmentResponse
     public required string CarrierName { get; init; }
 
     public OrderResponse Order { get; init; } = null!;
-    public string Status { get; init; } = null!;
-    public string Method { get; init; } = null!;
-    public string PaymentType { get; init; } = null!;
+    public ShipmentStatusResponse Status { get; init; } = null!;
+    public ShippingMethodResponse Method { get; init; } = null!;
+    public PaymentTypeResponse PaymentType { get; init; } = null!;
 
     public ICollection<ItemResponse> Items { get; init; } = [];
 }
