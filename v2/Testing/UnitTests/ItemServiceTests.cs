@@ -17,7 +17,7 @@ public class ItemServiceTests
     {
         // Given
         Item[] expected = [ItemFactory.SummerSprinkles, ItemFactory.KhaKaiSoep];
-        _mock.Setup(r => r.FindAll(i => i.Assortment, i => i.Packaging)).Returns(expected);
+        _mock.Setup(r => r.FindAll(i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns(expected);
         ItemService service = new ItemService(_mock.Object);
 
         // When
@@ -31,7 +31,7 @@ public class ItemServiceTests
     public void GetAll_NoItems_ReturnsEmptyArray()
     {
         // Given
-        _mock.Setup(r => r.FindAll(i => i.Assortment, i => i.Packaging)).Returns([]);
+        _mock.Setup(r => r.FindAll(i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns([]);
         ItemService service = new ItemService(_mock.Object);
 
         // When
@@ -47,7 +47,7 @@ public class ItemServiceTests
         // Given
         Item item = ItemFactory.KhaKaiSoep;
         int id = item.ID;
-        _mock.Setup(r => r.FindFirst(item => item.ID == id, i => i.Assortment, i => i.Packaging)).Returns(item);
+        _mock.Setup(r => r.FindFirst(item => item.ID == id, i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns(item);
         ItemService service = new ItemService(_mock.Object);
 
         // When
@@ -63,7 +63,7 @@ public class ItemServiceTests
     {
         // Given
         int id = 1;
-        _mock.Setup(r => r.FindFirst(item => item.ID == id, i => i.Assortment, i => i.Packaging)).Returns((Item?)null);
+        _mock.Setup(r => r.FindFirst(item => item.ID == id, i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns((Item?)null);
         ItemService service = new ItemService(_mock.Object);
 
         // When
@@ -80,7 +80,7 @@ public class ItemServiceTests
         ItemAssortment assortment = ItemAssortmentFactory.BierEnWijn;
         int assortmentID = assortment.ID;
         Item[] items = [ItemFactory.KhaKaiSoep, ItemFactory.SummerSprinkles];
-        _mock.Setup(r => r.FindMany(i => i.AssortmentID == assortmentID, i => i.Assortment, i => i.Packaging)).Returns(items);
+        _mock.Setup(r => r.FindMany(i => i.AssortmentID == assortmentID, i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns(items);
 
         // Given
         ItemService service = new ItemService(_mock.Object);
@@ -97,7 +97,7 @@ public class ItemServiceTests
     {
         // Setup
         int id = -1;
-        _mock.Setup(r => r.FindMany(i => i.AssortmentID == id, i => i.Assortment, i => i.Packaging)).Returns([]);
+        _mock.Setup(r => r.FindMany(i => i.AssortmentID == id, i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns([]);
 
         // Given
         ItemService service = new ItemService(_mock.Object);
@@ -116,7 +116,7 @@ public class ItemServiceTests
         ItemPackaging assortment = ItemPackagingFactory.Multipack;
         int packagingID = assortment.ID;
         Item[] items = [ItemFactory.KhaKaiSoep, ItemFactory.SummerSprinkles];
-        _mock.Setup(r => r.FindMany(i => i.PackagingID == packagingID, i => i.Assortment, i => i.Packaging)).Returns(items);
+        _mock.Setup(r => r.FindMany(i => i.PackagingID == packagingID, i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns(items);
 
         // Given
         ItemService service = new ItemService(_mock.Object);
@@ -133,7 +133,7 @@ public class ItemServiceTests
     {
         // Setup
         int id = -1;
-        _mock.Setup(r => r.FindMany(i => i.PackagingID == id, i => i.Assortment, i => i.Packaging)).Returns([]);
+        _mock.Setup(r => r.FindMany(i => i.PackagingID == id, i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns([]);
 
         // Given
         ItemService service = new ItemService(_mock.Object);

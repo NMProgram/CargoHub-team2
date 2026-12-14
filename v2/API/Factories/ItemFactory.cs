@@ -16,7 +16,8 @@ public static class ItemFactory
         CaseSize = item.CaseSize,
         SupplierSKU = item.SupplierSKU,
         Assortment = ItemAssortmentFactory.ToResponse(item.Assortment),
-        Packaging = ItemPackagingFactory.ToResponse(item.Packaging)
+        Packaging = ItemPackagingFactory.ToResponse(item.Packaging),
+        Preservation = ItemPreservationFactory.ToResponse(item.Preservation)
     };
 
     public static Item SummerSprinkles => new Item
@@ -30,6 +31,7 @@ public static class ItemFactory
         CaseSize = 6,
         Assortment = ItemAssortmentFactory.BroodEnGebak,
         Packaging = ItemPackagingFactory.Multipack,
+        Preservation = ItemPreservationFactory.Diepvries,
         SupplierSKU = "SKU-9642297",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
@@ -46,6 +48,7 @@ public static class ItemFactory
         CaseSize = 12,
         Assortment = ItemAssortmentFactory.BierEnWijn,
         Packaging = ItemPackagingFactory.Single,
+        Preservation = ItemPreservationFactory.Houdbaar,
         SupplierSKU = "SKU-7188397",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow

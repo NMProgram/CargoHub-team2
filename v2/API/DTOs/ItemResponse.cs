@@ -13,4 +13,5 @@ public record ItemResponse
 
     public required ItemAssortmentResponse Assortment { get; init; }
     public required ItemPackagingResponse Packaging { get; init; }
+    public required ItemPreservationResponse Preservation { get; init; }
 }
