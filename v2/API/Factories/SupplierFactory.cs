@@ -1,11 +1,7 @@
+namespace API.Factories;
 
 using API.DTOs;
 using API.Models;
-
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Migrations.Operations;
-
-namespace API.Factories;
 
 public static class SupplierFactory
 {

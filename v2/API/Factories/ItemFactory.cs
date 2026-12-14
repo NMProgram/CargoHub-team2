@@ -14,7 +14,10 @@ public static class ItemFactory
         CommodityCode = item.CommodityCode,
         UnitWeight = item.UnitWeight,
         CaseSize = item.CaseSize,
-        SupplierSKU = item.SupplierSKU
+        SupplierSKU = item.SupplierSKU,
+        Assortment = ItemAssortmentFactory.ToResponse(item.Assortment),
+        Packaging = ItemPackagingFactory.ToResponse(item.Packaging),
+        Preservation = ItemPreservationFactory.ToResponse(item.Preservation)
     };
 
     public static Item SummerSprinkles => new Item
@@ -26,6 +29,9 @@ public static class ItemFactory
         CommodityCode = 6268604,
         UnitWeight = 0.336,
         CaseSize = 6,
+        Assortment = ItemAssortmentFactory.BroodEnGebak,
+        Packaging = ItemPackagingFactory.Multipack,
+        Preservation = ItemPreservationFactory.Diepvries,
         SupplierSKU = "SKU-9642297",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
@@ -40,6 +46,9 @@ public static class ItemFactory
         CommodityCode = 5164420,
         UnitWeight = 1.11,
         CaseSize = 12,
+        Assortment = ItemAssortmentFactory.BierEnWijn,
+        Packaging = ItemPackagingFactory.Single,
+        Preservation = ItemPreservationFactory.Houdbaar,
         SupplierSKU = "SKU-7188397",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
