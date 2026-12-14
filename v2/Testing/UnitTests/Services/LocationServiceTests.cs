@@ -1,4 +1,4 @@
-namespace UnitTests;
+namespace UnitTests.Services;
 
 using API.DTOs;
 using API.Factories;

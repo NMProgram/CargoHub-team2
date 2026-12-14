@@ -1,4 +1,4 @@
-namespace UnitTests;
+namespace UnitTests.Controllers;
 
 using API.Controllers;
 using API.DTOs;
