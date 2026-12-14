@@ -77,7 +77,7 @@ public class ShipmentServiceTests
         ShipmentResponse? response = service.GetByID(id);
 
         // Then
-        Assert.NotNull(response);
+        Assert.NotNull(response.Value);
         Assert.Equal(id, response.ID);
     }
 
