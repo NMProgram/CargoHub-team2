@@ -3,6 +3,7 @@ namespace API.Controllers;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
+[Route("api/[controller]")]
 public abstract class APIController : ControllerBase
 {
     [HttpGet]
