@@ -77,4 +77,18 @@ public class SupplierServiceTests
         // then
         Assert.Null(result);
     }
+
+    [Fact]
+    public void GetAllSupplierItems_Exists()
+    {
+        // // given
+        // int id = 1;
+        // _mock.Setup(s => s.FindFirst)
+    }
+
+    [Fact]
+    public void GetAllSupplierItems_DoesntExists()
+    {
+        
+    }
 }
