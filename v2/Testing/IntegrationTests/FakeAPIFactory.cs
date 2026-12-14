@@ -139,7 +139,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             CreatedAt = offset,
             UpdatedAt = offset
         };
-        Address secondaryAddress = new Address
+        _ = new Address
         {
             ID = 2,
             StreetAddress = "Wiekslag 261",

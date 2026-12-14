@@ -1,3 +1,5 @@
+namespace UnitTests;
+
 using API.DTOs;
 using API.Factories;
 using API.Models;
@@ -5,8 +7,6 @@ using API.Repositories;
 using API.Services;
 
 using Moq;
-
-namespace UnitTests;
 
 public class SupplierServiceTests
 {
