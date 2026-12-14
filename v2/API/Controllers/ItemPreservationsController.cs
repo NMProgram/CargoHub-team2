@@ -1,13 +1,13 @@
 namespace API.Controllers;
 
 using API.DTOs;
+using API.Monads;
 using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
 
-[ApiController]
 [Route("api/preservations")]
-public class ItemPreservationsController : ControllerBase
+public class ItemPreservationsController : APIController
 {
     private readonly IItemPreservationService _preservations;
     private readonly IItemService _items;
@@ -18,30 +18,28 @@ public class ItemPreservationsController : ControllerBase
         _items = items;
     }
 
-    [HttpGet]
-    public IActionResult GetAll()
+    public override IActionResult GetAll()
     {
         ICollection<ItemPreservationResponse> preservations = _preservations.GetAll();
-        return preservations.Count == 0 ? NoContent() : Ok(preservations);
+        return ToResponse(preservations);
     }
 
-    [HttpGet("{id:int}")]
-    public IActionResult GetByID(int id)
+    public override IActionResult GetByID(int id)
     {
-        ItemPreservationResponse? preservation = _preservations.GetByID(id);
-        return preservation is null ? NotFound($"No preservation method with ID {id} was found.") : Ok(preservation);
+        Maybe<ItemPreservationResponse> preservation = _preservations.GetByID(id);
+        return ToResponse(preservation, $"No preservation method with ID {id} was found.");
     }
 
     [HttpGet("{id:int}/items")]
     public IActionResult GetItemsWithPreservation(int id)
     {
-        ItemPreservationResponse? preservation = _preservations.GetByID(id);
-        if (preservation is null)
+        IActionResult preservationResponse = GetByID(id);
+        if (preservationResponse is NotFoundObjectResult)
         {
-            return NotFound($"No preservation method with ID {id} was found.");
+            return preservationResponse;
         }
 
         ICollection<ItemResponse> items = _items.GetByPreservation(id);
-        return items.Count == 0 ? NoContent() : Ok(items);
+        return ToResponse(items);
     }
 }
