@@ -2,12 +2,12 @@ namespace API.Controllers;
 
 using API.DTOs;
 using API.Services;
+using API.Monads;
 
 using Microsoft.AspNetCore.Mvc;
 
-[ApiController]
-[Route("/api/packagings")]
-public class ItemPackagingsController : ControllerBase
+[Route("api/packagings")]
+public class ItemPackagingsController : APIController
 {
     private readonly IItemPackagingService _packaging;
     private readonly IItemService _items;
@@ -18,37 +18,28 @@ public class ItemPackagingsController : ControllerBase
         _items = items;
     }
 
-    [HttpGet]
-    public IActionResult GetAll()
+    public override IActionResult GetAll()
     {
         ICollection<ItemPackagingResponse> results = _packaging.GetAll();
-        return HandleCollection(results);
+        return ToResponse(results);
     }
 
-    [HttpGet("{id:int}")]
-    public IActionResult GetByID(int id)
+    public override IActionResult GetByID(int id)
     {
-        ItemPackagingResponse? result = _packaging.GetByID(id);
-        return result is null ? PackagingNotFound(id) : Ok(result);
+        Maybe<ItemPackagingResponse> result = _packaging.GetByID(id);
+        return ToResponse(result, $"No packaging with ID {id} was found.");
     }
 
     [HttpGet("{id:int}/items")]
     public IActionResult GetItemsWithPackaging(int id)
     {
-        ItemPackagingResponse? packaging = _packaging.GetByID(id);
-        if (packaging is null)
+        IActionResult packagingResponse = GetByID(id);
+        if (packagingResponse is NotFoundObjectResult)
         {
-            return PackagingNotFound(id);
+            return packagingResponse;
         }
 
         ICollection<ItemResponse> items = _items.GetByPackaging(id);
-        return HandleCollection(items);
-    }
-
-    private NotFoundObjectResult PackagingNotFound(int id) => NotFound($"No packaging with ID {id} was found.");
-
-    private IActionResult HandleCollection<T>(ICollection<T> collection)
-    {
-        return collection.Count == 0 ? NoContent() : Ok(collection);
+        return ToResponse(items);
     }
 }
