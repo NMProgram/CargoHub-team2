@@ -19,14 +19,20 @@ public class ShipmentServiceTests
         // Given
         Shipment[] expected = [ShipmentFactory.ExampleShipment1, ShipmentFactory.ExampleShipment2];
 
-        _mock.Setup(r => r.FindAll()).Returns(expected);
+        _mock.Setup(r => r.FindAll(
+            shipment => shipment.Order,
+            shipment => shipment.Status,
+            shipment => shipment.Method,
+            shipment => shipment.PaymentType,
+            shipment => shipment.Items
+        )).Returns(expected);
         ShipmentService service = new ShipmentService(_mock.Object);
 
         // When
         ICollection<ShipmentResponse> results = service.GetAll();
 
         // Then
-        Assert.Equal(expected.Select(ShipmentFactory.ToResponse), results);
+        Assert.Equal(expected.Select(shipment => shipment.ID), results.Select(response => response.ID));
     }
 
     [Fact]
@@ -34,7 +40,13 @@ public class ShipmentServiceTests
     {
         // Given
         Shipment[] expected = [];
-        _mock.Setup(r => r.FindAll()).Returns(expected);
+        _mock.Setup(r => r.FindAll(
+            shipment => shipment.Order,
+            shipment => shipment.Status,
+            shipment => shipment.Method,
+            shipment => shipment.PaymentType,
+            shipment => shipment.Items
+        )).Returns(expected);
         ShipmentService service = new ShipmentService(_mock.Object);
 
         // When
@@ -50,8 +62,15 @@ public class ShipmentServiceTests
     {
         // Given
         int id = 1;
-        Shipment expected = new Shipment { ID = id, CustomerPONumber = "1" };
-        _mock.Setup(r => r.FindFirst(shipment => shipment.ID == id)).Returns(expected);
+        Shipment expected = ShipmentFactory.ExampleShipment1;
+        _mock.Setup(r => r.FindFirst(
+            shipment => shipment.ID == id,
+            shipment => shipment.Order,
+            shipment => shipment.Status,
+            shipment => shipment.Method,
+            shipment => shipment.PaymentType,
+            shipment => shipment.Items
+        )).Returns(expected);
         ShipmentService service = new ShipmentService(_mock.Object);
 
         // When

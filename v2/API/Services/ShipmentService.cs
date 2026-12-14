@@ -16,13 +16,26 @@ public class ShipmentService : IShipmentService
 
     public ICollection<ShipmentResponse> GetAll()
     {
-
-        return [.. _repo.FindAll().Select(ShipmentFactory.ToResponse)];
+        
+        return [.. _repo.FindAll(
+            shipment => shipment.Order,
+            shipment => shipment.Status,
+            shipment => shipment.Method,
+            shipment => shipment.PaymentType,
+            shipment => shipment.Items
+        ).Select(ShipmentFactory.ToResponse)];
     }
 
     public ShipmentResponse? GetByID(int id)
     {
-        Shipment? result = _repo.FindFirst(shipment => shipment.ID == id);
+        Shipment? result = _repo.FindFirst(
+            shipment => shipment.ID == id,
+            shipment => shipment.Order,
+            shipment => shipment.Status,
+            shipment => shipment.Method,
+            shipment => shipment.PaymentType,
+            shipment => shipment.Items
+        );
         return result is not null ? ShipmentFactory.ToResponse(result) : null;
     }
 

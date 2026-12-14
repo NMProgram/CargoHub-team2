@@ -50,12 +50,12 @@ public class ShipmentControllersTests
     public void GetByID_Shipment_ReturnsOkStatusWithShipment()
     {
         // Given
-        ShipmentResponse shipment = Shipmentactory.ToResponse(ShipmentFactory.ExampleShipment1);
+        ShipmentResponse shipment = ShipmentFactory.ToResponse(ShipmentFactory.ExampleShipment1);
         _mock.Setup(r => r.GetByID(shipment.ID)).Returns(shipment);
         ShipmentsController controller = new ShipmentsController(_mock.Object);
 
         // When
-        IActionResult response = controller.GetByID(shipment);
+        IActionResult response = controller.GetByID(shipment.ID);
 
         // Then
         OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response);

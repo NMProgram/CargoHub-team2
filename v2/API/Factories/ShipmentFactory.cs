@@ -11,10 +11,10 @@ public static class ShipmentFactory
         TimeShipped = shipment.TimeShipped,
         IsIncoming = shipment.IsIncoming,
         CarrierName = shipment.CarrierName,
-        Order = OrderFactory.ToResponse(shipment.order),
+        Order = OrderFactory.ToResponse(shipment.Order),
         Status = shipment.Status.Name,
-        Method = shipment.Status.Name,
-        PaymentType = shipment.Status.Name,
+        Method = shipment.Method.Name,
+        PaymentType = shipment.PaymentType.Name,
         Items = [.. shipment.Items.Select(ItemFactory.ToResponse)],
     };
 
