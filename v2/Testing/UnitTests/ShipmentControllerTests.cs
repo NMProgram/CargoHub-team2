@@ -75,6 +75,7 @@ public class ShipmentControllersTests
         IActionResult response = controller.GetByID(999);
 
         // Then
+        Assert.NotNull(response);
         Assert.IsType<NotFoundObjectResult>(response);
     }
 }
