@@ -12,6 +12,7 @@ public static class WarehouseFactory
         Name = warehouse.Name,
         Address = AddressFactory.ToResponse(warehouse.Address),
         Contact = ContactFactory.ToResponse(warehouse.Contact),
+        Locations = warehouse.Locations.Select(LocationFactory.ToResponse).ToArray()
     };
 
     public static Warehouse ExampleWarehouse1 => new Warehouse
@@ -34,5 +35,15 @@ public static class WarehouseFactory
         Contact = ContactFactory.ExampleContact1,
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
+    };
+
+    public static WarehouseResponse WithLocations(LocationResponse[] locations) => new WarehouseResponse
+    {
+        ID = 2,
+        Code = "XYZ-ABC",
+        Name = "Jumbo Den Haag",
+        Locations = locations,
+        Address = AddressFactory.ToResponse(AddressFactory.ExampleAddress1),
+        Contact = ContactFactory.ToResponse(ContactFactory.ExampleContact1)
     };
 }

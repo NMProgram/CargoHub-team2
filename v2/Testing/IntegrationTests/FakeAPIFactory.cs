@@ -59,6 +59,17 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = DateTimeOffset.UtcNow
         };
 
+        Warehouse warehouseNoLocations = new Warehouse
+        {
+            ID = 2,
+            AddressID = 2,
+            ContactID = 1,
+            Code = "ABC-DEF",
+            Name = "Jumbo Rotterdam",
+            CreatedAt = DateTimeOffset.UnixEpoch,
+            UpdatedAt = DateTimeOffset.UtcNow
+        };
+
         Location location = new Location
         {
             ID = 1,
@@ -101,6 +112,18 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             CreatedAt = offset,
             UpdatedAt = offset
         };
+        Address secondaryAddress = new Address
+        {
+            ID = 2,
+            StreetAddress = "Wiekslag 261",
+            City = "Amersfoort",
+            ZipCode = "8911EW",
+            Province = "Flevoland",
+            Country = "Netherlands",
+            CreatedAt = offset,
+            UpdatedAt = offset
+        };
+
         Contact contact = new Contact
         {
             ID = 1,
@@ -166,12 +189,12 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         };
 
         ctx.Clients.AddRange(client);
-        ctx.Warehouses.AddRange(warehouse);
+        ctx.Warehouses.AddRange(warehouse, warehouseNoLocations);
         ctx.Locations.AddRange(location);
         ctx.ItemPackagings.AddRange(packaging);
         ctx.ItemAssortments.AddRange(assortment);
         ctx.ItemPreservations.AddRange(preservation);
-        ctx.Addresses.AddRange(address);
+        ctx.Addresses.AddRange(address, secondaryAddress);
         ctx.Contacts.AddRange(contact);
         ctx.Suppliers.AddRange(supplier);
         ctx.Items.AddRange(item);
