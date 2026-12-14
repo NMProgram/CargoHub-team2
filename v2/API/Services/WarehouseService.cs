@@ -17,12 +17,12 @@ public class WarehouseService : IWarehouseService
     public ICollection<WarehouseResponse> GetAll()
     {
 
-        return [.. _repo.FindAll(w => w.Address, w => w.Contact).Select(WarehouseFactory.ToResponse)];
+        return [.. _repo.FindAll(w => w.Address, w => w.Contact, w => w.Locations).Select(WarehouseFactory.ToResponse)];
     }
 
     public WarehouseResponse? GetByID(int id)
     {
-        Warehouse? result = _repo.FindFirst(warehouse => warehouse.ID == id, w => w.Address, w => w.Contact);
+        Warehouse? result = _repo.FindFirst(warehouse => warehouse.ID == id, w => w.Address, w => w.Contact, w => w.Locations);
         return result is not null ? WarehouseFactory.ToResponse(result) : null;
     }
 

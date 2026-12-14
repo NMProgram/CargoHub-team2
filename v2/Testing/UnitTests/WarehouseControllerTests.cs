@@ -77,4 +77,61 @@ public class WarehouseControllersTests
         // Then
         Assert.IsType<NotFoundObjectResult>(response);
     }
+
+    [Fact]
+    public void GetAllLocations_WarehouseWithLocationsFound_ReturnsOKResponse()
+    {
+        // Setup
+        LocationResponse[] locations = [
+            LocationFactory.ToResponse(LocationFactory.ExampleLocation1),
+            LocationFactory.ToResponse(LocationFactory.ExampleLocation2)
+        ];
+        WarehouseResponse warehouse = WarehouseFactory.WithLocations(locations);
+        _mock.Setup(w => w.GetByID(warehouse.ID)).Returns(warehouse);
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.GetLocations(warehouse.ID);
+
+        // Then
+        OkObjectResult response = Assert.IsType<OkObjectResult>(result);
+        Assert.Equal(locations, response.Value);
+    }
+
+    [Fact]
+    public void GetAllLocations_WarehouseNotFound_ReturnsNotFoundWithError()
+    {
+        // Setup
+        int id = -1;
+        _mock.Setup(w => w.GetByID(id)).Returns((WarehouseResponse?)null);
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.GetLocations(id);
+
+        // Then
+        NotFoundObjectResult response = Assert.IsType<NotFoundObjectResult>(result);
+        Assert.NotNull(response.Value);
+    }
+
+    [Fact]
+    public void GetAllLocations_NoLocationsFound_ReturnsNoContent()
+    {
+        // Setup
+        WarehouseResponse warehouse = WarehouseFactory.ToResponse(WarehouseFactory.ExampleWarehouse1);
+        _mock.Setup(w => w.GetByID(warehouse.ID)).Returns(warehouse);
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.GetLocations(warehouse.ID);
+
+        // Then
+        Assert.IsType<NoContentResult>(result);
+    }
 }
