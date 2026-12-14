@@ -16,6 +16,36 @@ public class SupplierControllerTests
 
 
     [Fact]
+    public void GetAllSuppliers_ReturnOK()
+    {
+        // given
+        ICollection<SupplierResponse> suppliers = [SupplierFactory.ToResponse(SupplierFactory.SupplierMo), SupplierFactory.ToResponse(SupplierFactory.SupplierPieter)];
+        _mock.Setup(s => s.GetAll()).Returns(suppliers);
+        SuppliersController ctr = new SuppliersController(_mock.Object);
+
+        // when
+        ActionResult<ICollection<SupplierResponse>> response = ctr.GetAll();
+
+        // then
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
+        Assert.Equal(suppliers, httpResponse.Value);
+    }
+
+    [Fact]
+    public void GetAllSuppliers_Empty_ReturnNoContent()
+    {
+        // given
+        _mock.Setup(s => s.GetAll()).Returns([]);
+        SuppliersController ctr = new SuppliersController(_mock.Object);
+
+        // when
+        ActionResult<ICollection<SupplierResponse>> response = ctr.GetAll();
+
+        // then
+        Assert.IsType<NoContentResult>(response.Result);
+    }
+
+    [Fact]
     public void GetSupplierById_ReturnOK()
     {
         // given
@@ -34,22 +64,6 @@ public class SupplierControllerTests
     }
 
     [Fact]
-    public void GetAllSuppliers_ReturnOK()
-    {
-        // given
-        ICollection<SupplierResponse> suppliers = [SupplierFactory.ToResponse(SupplierFactory.SupplierMo), SupplierFactory.ToResponse(SupplierFactory.SupplierPieter)];
-        _mock.Setup(s => s.GetAll()).Returns(suppliers);
-        SuppliersController ctr = new SuppliersController(_mock.Object);
-
-        // when
-        ActionResult<ICollection<SupplierResponse>> response = ctr.GetAll();
-
-        // then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
-        Assert.Equal(suppliers, httpResponse.Value);
-    }
-
-    [Fact]
     public void GetSupplierById_DoesntExist_ReturnNotFound()
     {
         // given
@@ -64,17 +78,5 @@ public class SupplierControllerTests
 
     }
 
-    [Fact]
-    public void GetAllSuppliers_Empty_ReturnNoContent()
-    {
-        // given
-        _mock.Setup(s => s.GetAll()).Returns([]);
-        SuppliersController ctr = new SuppliersController(_mock.Object);
 
-        // when
-        ActionResult<ICollection<SupplierResponse>> response = ctr.GetAll();
-
-        // then
-        Assert.IsType<NoContentResult>(response.Result);
-    }
 }
