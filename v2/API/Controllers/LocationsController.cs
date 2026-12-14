@@ -5,9 +5,7 @@ using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
 
-[ApiController]
-[Route("api/[controller]")]
-public class LocationsController : ControllerBase
+public class LocationsController : APIController
 {
     private readonly ILocationService _service;
 
@@ -16,17 +14,15 @@ public class LocationsController : ControllerBase
         _service = service;
     }
 
-    [HttpGet]
-    public IActionResult GetAll()
+    public override IActionResult GetAll()
     {
         ICollection<LocationResponse> locations = _service.GetAll();
-        return locations.Count == 0 ? NoContent() : Ok(locations);
+        return ToResponse(locations);
     }
 
-    [HttpGet("{id:int}")]
-    public IActionResult GetByID(int id)
+    public override IActionResult GetByID(int id)
     {
         LocationResponse? location = _service.GetByID(id);
-        return location is null ? NotFound($"No location with ID {id} was found.") : Ok(location);
+        return ToResponse(location, $"No location with ID {id} was found.");
     }
 }
