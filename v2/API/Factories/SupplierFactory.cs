@@ -12,7 +12,7 @@ public static class SupplierFactory
         Contact = ContactFactory.ToResponse(ContactFactory.ExampleContact1),
         Name = splr.Name,
         Reference = splr.Reference,
-        Items = splr.Items
+        Items = splr.Items.Select(ItemFactory.ToResponse).ToArray()
     };
 
     public static Supplier ExampleSupplier1 => new Supplier
@@ -79,6 +79,31 @@ public static class SupplierFactory
             UpdatedAt = DateTimeOffset.UtcNow
         },
         Items = []
+    };
+
+    public static SupplierResponse WithItems(ItemResponse[] items) => new SupplierResponse
+    {
+        ID = 1,
+        Name = "Mo",
+        Reference = "Mo's Chocolade",
+        Address = new AddressResponse
+        {
+            ID = 1,
+            StreetAddress = "Goeiemorgenstraat 133",
+            City = "Almere",
+            ZipCode = "4454GB",
+            Province = "Noord-Holland",
+            Country = "Nederland"
+
+        },
+        Contact = new ContactResponse
+        {
+            ID = 1,
+            Name = "Joep Veenstra",
+            PhoneNumber = "0612133449",
+            EmailAddress = "veenstrajoep@outlook.com"
+        },
+        Items = items
     };
 
 }
