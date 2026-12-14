@@ -25,7 +25,7 @@ public class SuppliersController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<ICollection<SupplierResponse>> GetAll()
+    public IActionResult GetAll()
     {
         ICollection<SupplierResponse> suppliers = _service.GetAll();
         if (suppliers.Count == 0) return NoContent();
