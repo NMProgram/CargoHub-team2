@@ -7,5 +7,7 @@ public interface ISupplierService
     ICollection<SupplierResponse> GetAll();
     SupplierResponse? GetByID(int id);
 
+    ICollection<ItemResponse> GetAllSupplierItems(int id);
+
 
 }

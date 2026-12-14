@@ -28,4 +28,13 @@ public class SupplierService : ISupplierService
         return SupplierFactory.ToResponse(result);
     }
 
+    public ICollection<ItemResponse> GetAllSupplierItems(int id)
+    {
+        SupplierResponse? supplier = GetByID(id);
+        if(supplier is null) return [];
+        ICollection<Item> result = supplier.Items;
+        return result.Select(ItemFactory.ToResponse).ToArray();
+
+    }
+
 }
