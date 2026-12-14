@@ -151,7 +151,7 @@ public class ItemServiceTests
         // Setup
         int id = It.IsAny<int>();
         Item[] items = [ItemFactory.KhaKaiSoep, ItemFactory.SummerSprinkles];
-        _mock.Setup(r => r.FindMany(i => i.PreservationID == id, 
+        _mock.Setup(r => r.FindMany(i => i.PreservationID == id,
             i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns(items);
 
         // Given
@@ -169,7 +169,7 @@ public class ItemServiceTests
     {
         // Setup
         int id = It.IsAny<int>();
-        _mock.Setup(r => r.FindMany(i => i.PreservationID == id, 
+        _mock.Setup(r => r.FindMany(i => i.PreservationID == id,
             i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns([]);
 
         // Given
