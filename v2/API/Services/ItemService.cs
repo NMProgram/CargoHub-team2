@@ -16,12 +16,31 @@ public class ItemService : IItemService
 
     public ICollection<ItemResponse> GetAll()
     {
-        return [.. _repo.FindAll().Select(ItemFactory.ToResponse)];
+        return [.. _repo.FindAll(i => i.Assortment, i => i.Packaging, i => i.Preservation).Select(ItemFactory.ToResponse)];
     }
 
     public ItemResponse? GetByID(int id)
     {
-        Item? result = _repo.FindFirst(item => item.ID == id);
+        Item? result = _repo.FindFirst(item => item.ID == id, i => i.Assortment, i => i.Packaging, i => i.Preservation);
         return result is not null ? ItemFactory.ToResponse(result) : null;
+    }
+
+    public ICollection<ItemResponse> GetByAssortment(int assortmentID)
+    {
+        ICollection<Item> result = _repo.FindMany(item => item.AssortmentID == assortmentID, i => i.Assortment, i => i.Packaging, i => i.Preservation);
+        return [.. result.Select(ItemFactory.ToResponse)];
+    }
+
+    public ICollection<ItemResponse> GetByPackaging(int packagingID)
+    {
+        ICollection<Item> result = _repo.FindMany(item => item.PackagingID == packagingID, i => i.Assortment, i => i.Packaging, i => i.Preservation);
+        return [.. result.Select(ItemFactory.ToResponse)];
+    }
+
+    public ICollection<ItemResponse> GetByPreservation(int preservationID)
+    {
+        ICollection<Item> result = _repo.FindMany(item => item.PreservationID == preservationID,
+            i => i.Assortment, i => i.Packaging, i => i.Preservation);
+        return [.. result.Select(ItemFactory.ToResponse)];
     }
 }

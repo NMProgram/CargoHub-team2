@@ -8,3 +8,4 @@ dotnet_separate_import_directive_groups = true
 csharp_using_directive_placement = inside_namespace:suggestion
 csharp_style_namespace_declarations = file_scoped:suggestion
 dotnet_diagnostic.IDE0005.severity = suggestion
+dotnet_style_prefer_collection_expression = when_types_exactly_match

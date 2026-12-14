@@ -1,25 +1,21 @@
+namespace API.Factories;
 
 using API.DTOs;
 using API.Models;
-
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Migrations.Operations;
-
-namespace API.Factories;
 
 public static class SupplierFactory
 {
     public static SupplierResponse ToResponse(Supplier splr) => new SupplierResponse
     {
         ID = splr.ID,
-        AddressID = splr.AddressID,
-        ContactID = splr.ContactID,
+        Address = AddressFactory.ToResponse(AddressFactory.ExampleAddress1),
+        Contact = ContactFactory.ToResponse(ContactFactory.ExampleContact1),
         Name = splr.Name,
         Reference = splr.Reference,
         Items = splr.Items
     };
 
-    public static Supplier SupplierMo => new Supplier
+    public static Supplier ExampleSupplier1 => new Supplier
     {
         ID = 1,
         AddressID = 1,
@@ -52,7 +48,7 @@ public static class SupplierFactory
         Items = []
     };
 
-    public static Supplier SupplierPieter => new Supplier
+    public static Supplier ExampleSupplier2 => new Supplier
     {
         ID = 2,
         AddressID = 2,

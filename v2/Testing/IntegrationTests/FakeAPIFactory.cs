@@ -59,6 +59,17 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = DateTimeOffset.UtcNow
         };
 
+        Warehouse warehouseNoLocations = new Warehouse
+        {
+            ID = 2,
+            AddressID = 2,
+            ContactID = 1,
+            Code = "ABC-DEF",
+            Name = "Jumbo Rotterdam",
+            CreatedAt = DateTimeOffset.UnixEpoch,
+            UpdatedAt = DateTimeOffset.UtcNow
+        };
+
         Location location = new Location
         {
             ID = 1,
@@ -76,6 +87,15 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             CreatedAt = offset,
             UpdatedAt = offset
         };
+
+        ItemPackaging packagingWithNoItems = new ItemPackaging
+        {
+            ID = 2,
+            Name = "Multipack",
+            CreatedAt = offset,
+            UpdatedAt = offset
+        };
+
         ItemPreservation preservation = new ItemPreservation
         {
             ID = 1,
@@ -83,6 +103,15 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             CreatedAt = offset,
             UpdatedAt = offset
         };
+
+        ItemPreservation preservationWithNoItems = new ItemPreservation
+        {
+            ID = 2,
+            Name = "Houdbaar",
+            CreatedAt = offset,
+            UpdatedAt = offset
+        };
+
         ItemAssortment assortment = new ItemAssortment
         {
             ID = 1,
@@ -90,6 +119,15 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             CreatedAt = offset,
             UpdatedAt = offset
         };
+
+        ItemAssortment assortmentWithNoItems = new ItemAssortment
+        {
+            ID = 2,
+            Name = "Bier en wijn",
+            CreatedAt = offset,
+            UpdatedAt = offset
+        };
+
         Address address = new Address
         {
             ID = 1,
@@ -101,6 +139,19 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             CreatedAt = offset,
             UpdatedAt = offset
         };
+
+        Address address2 = new Address
+        {
+            ID = 2,
+            StreetAddress = "Wiekslag 261",
+            City = "Amersfoort",
+            ZipCode = "8911EW",
+            Province = "Flevoland",
+            Country = "Netherlands",
+            CreatedAt = offset,
+            UpdatedAt = offset
+        };
+
         Contact contact = new Contact
         {
             ID = 1,
@@ -166,12 +217,12 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         };
 
         ctx.Clients.AddRange(client);
-        ctx.Warehouses.AddRange(warehouse);
+        ctx.Warehouses.AddRange(warehouse, warehouseNoLocations);
         ctx.Locations.AddRange(location);
-        ctx.ItemPackagings.AddRange(packaging);
-        ctx.ItemAssortments.AddRange(assortment);
-        ctx.ItemPreservations.AddRange(preservation);
-        ctx.Addresses.AddRange(address);
+        ctx.ItemPackagings.AddRange(packaging, packagingWithNoItems);
+        ctx.ItemAssortments.AddRange(assortment, assortmentWithNoItems);
+        ctx.ItemPreservations.AddRange(preservation, preservationWithNoItems);
+        ctx.Addresses.AddRange(address, address2);
         ctx.Contacts.AddRange(contact);
         ctx.Suppliers.AddRange(supplier);
         ctx.Items.AddRange(item);

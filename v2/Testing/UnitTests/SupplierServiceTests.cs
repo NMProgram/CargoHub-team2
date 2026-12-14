@@ -1,3 +1,5 @@
+namespace UnitTests;
+
 using API.DTOs;
 using API.Factories;
 using API.Models;
@@ -5,8 +7,6 @@ using API.Repositories;
 using API.Services;
 
 using Moq;
-
-namespace UnitTests;
 
 public class SupplierServiceTests
 {
@@ -16,7 +16,7 @@ public class SupplierServiceTests
     public void GetAll_ReturnsAll()
     {
         // given
-        ICollection<Supplier> suppliers = [SupplierFactory.SupplierMo, SupplierFactory.SupplierPieter];
+        ICollection<Supplier> suppliers = [SupplierFactory.ExampleSupplier1, SupplierFactory.ExampleSupplier2];
         _mock.Setup(s => s.FindAll()).Returns(suppliers);
         SupplierService service = new SupplierService(_mock.Object);
 
@@ -31,24 +31,6 @@ public class SupplierServiceTests
     }
 
     [Fact]
-    public void GetByID_Exists()
-    {
-        // given
-        int id = 2;
-        Supplier supplier = SupplierFactory.SupplierPieter;
-        _mock.Setup(s => s.FindFirst(s => s.ID == id)).Returns(supplier);
-        SupplierService service = new SupplierService(_mock.Object);
-
-        // when
-        SupplierResponse? result = service.GetByID(id);
-
-        // then
-        Assert.NotNull(result);
-        Assert.Equal(2, result.ID);
-
-    }
-
-    [Fact]
     public void GetAll_ReturnsEmpty()
     {
         // given 
@@ -59,9 +41,29 @@ public class SupplierServiceTests
         ICollection<SupplierResponse>? result = service.GetAll();
 
         // then
-        Assert.Equal(result, []);
+        Assert.Empty(result);
         Assert.NotNull(result);
     }
+
+
+    [Fact]
+    public void GetByID_Exists()
+    {
+        // given
+        int id = 2;
+        Supplier supplier = SupplierFactory.ExampleSupplier2;
+        _mock.Setup(s => s.FindFirst(s => s.ID == id)).Returns(supplier);
+        SupplierService service = new SupplierService(_mock.Object);
+
+        // when
+        SupplierResponse? result = service.GetByID(id);
+
+        // then
+        Assert.NotNull(result);
+        Assert.Equal(id, result.ID);
+
+    }
+
 
     [Fact]
     public void GetByID_DoesntExist()

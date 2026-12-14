@@ -64,4 +64,51 @@ public class ItemAssortmentEndpointTests : IClassFixture<FakeAPIFactory<Program>
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         Assert.NotEmpty(error);
     }
+
+    [Theory]
+    [InlineData(1)]
+    public async Task GetItemsWithAssortment_FoundAssortment_ReturnsOkWithItems(int id)
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.GetAsync($"{AssortmentURL}/{id}/items");
+        ICollection<ItemResponse>? result = await response.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
+
+        // Then
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.NotNull(result);
+        Assert.NotEmpty(result);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task GetItemsWithAssortment_AssortmentNotFound_ReturnsNotFoundWithError(int id)
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.GetAsync($"{AssortmentURL}/{id}/items");
+        string? error = await response.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.NotEmpty(error);
+    }
+
+    [Theory]
+    [InlineData(2)]
+    public async Task GetItemsWithAssortment_NoItems_ReturnsNoContent(int id)
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.GetAsync($"{AssortmentURL}/{id}/items");
+
+        // Then
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+    }
 }

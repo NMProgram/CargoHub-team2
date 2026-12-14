@@ -31,7 +31,7 @@ public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         // then
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.NotNull(supplier);
-        Assert.NotNull(supplier);
+        Assert.NotEmpty(supplier);
     }
 
     [Theory]
