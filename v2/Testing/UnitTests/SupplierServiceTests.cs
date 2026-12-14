@@ -31,6 +31,22 @@ public class SupplierServiceTests
     }
 
     [Fact]
+    public void GetAll_ReturnsEmpty()
+    {
+        // given 
+        _mock.Setup(s => s.FindAll()).Returns([]);
+        SupplierService service = new SupplierService(_mock.Object);
+
+        // when
+        ICollection<SupplierResponse>? result = service.GetAll();
+
+        // then
+        Assert.Equal(result, []);
+        Assert.NotNull(result);
+    }
+
+
+    [Fact]
     public void GetByID_Exists()
     {
         // given
@@ -48,20 +64,6 @@ public class SupplierServiceTests
 
     }
 
-    [Fact]
-    public void GetAll_ReturnsEmpty()
-    {
-        // given 
-        _mock.Setup(s => s.FindAll()).Returns([]);
-        SupplierService service = new SupplierService(_mock.Object);
-
-        // when
-        ICollection<SupplierResponse>? result = service.GetAll();
-
-        // then
-        Assert.Equal(result, []);
-        Assert.NotNull(result);
-    }
 
     [Fact]
     public void GetByID_DoesntExist()
