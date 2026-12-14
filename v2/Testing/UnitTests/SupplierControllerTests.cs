@@ -24,10 +24,10 @@ public class SupplierControllerTests
         SuppliersController ctr = new SuppliersController(_mock.Object);
 
         // when
-        ActionResult<ICollection<SupplierResponse>> response = ctr.GetAll();
+        IActionResult response = ctr.GetAll();
 
         // then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response);
         Assert.Equal(suppliers, httpResponse.Value);
     }
 
@@ -39,10 +39,10 @@ public class SupplierControllerTests
         SuppliersController ctr = new SuppliersController(_mock.Object);
 
         // when
-        ActionResult<ICollection<SupplierResponse>> response = ctr.GetAll();
+        IActionResult response = ctr.GetAll();
 
         // then
-        Assert.IsType<NoContentResult>(response.Result);
+        Assert.IsType<NoContentResult>(response);
     }
 
     [Fact]
