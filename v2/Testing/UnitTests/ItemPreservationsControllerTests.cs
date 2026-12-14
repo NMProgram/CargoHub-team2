@@ -79,4 +79,74 @@ public class ItemPreservationsControllerTests
         // Then
         Assert.IsType<NotFoundObjectResult>(result);
     }
+
+    [Fact]
+    public void GetItemsWithPreservation_PreservationWithItemsFound_ReturnsOk()
+    {
+        // Setup
+        ItemPreservationResponse preservation = ItemPreservationFactory.ToResponse(ItemPreservationFactory.Diepvries);
+        int id = preservation.ID;
+        _preservations.Setup(p => p.GetByID(id)).Returns(preservation);
+
+        ItemResponse[] items = [
+            ItemFactory.ToResponse(ItemFactory.KhaKaiSoep),
+            ItemFactory.ToResponse(ItemFactory.SummerSprinkles)
+        ];
+        _items.Setup(pres => pres.GetByPreservation(id)).Returns(items);
+
+        // Given
+        ItemPreservationsController ctr = new ItemPreservationsController(_preservations.Object, _items.Object);
+
+        // When
+        IActionResult result = ctr.GetItemsWithPreservation(id);
+
+        // Then
+        OkObjectResult response = Assert.IsType<OkObjectResult>(result);
+        Assert.Equal(items, response.Value);
+    }
+
+    [Fact]
+    public void GetItemsWithPreservation_PreservationNotFound_ReturnsNotFoundWithError()
+    {
+        // Setup
+        int id = It.IsAny<int>();
+        _preservations.Setup(p => p.GetByID(id)).Returns((ItemPreservationResponse?)null);
+
+        ItemResponse[] items = [
+            ItemFactory.ToResponse(ItemFactory.KhaKaiSoep),
+            ItemFactory.ToResponse(ItemFactory.SummerSprinkles)
+        ];
+        _items.Setup(i => i.GetByPreservation(id)).Returns(items);
+
+        // Given
+        ItemPreservationsController ctr = new ItemPreservationsController(_preservations.Object, _items.Object);
+
+        // When
+        IActionResult result = ctr.GetItemsWithPreservation(id);
+
+        // Then
+        NotFoundObjectResult response = Assert.IsType<NotFoundObjectResult>(result);
+        Assert.NotNull(response.Value);
+        _items.Verify(i => i.GetByPreservation(id), Times.Never());
+    }
+
+    [Fact]
+    public void GetItemsWithPreservation_PreservationWithNoItems_ReturnsNoContent()
+    {
+        // Setup
+        ItemPreservationResponse preservation = ItemPreservationFactory.ToResponse(ItemPreservationFactory.Houdbaar);
+        int id = preservation.ID;
+        _preservations.Setup(p => p.GetByID(id)).Returns(preservation);
+
+        _items.Setup(i => i.GetByPreservation(id)).Returns([]);
+
+        // Given
+        ItemPreservationsController ctr = new ItemPreservationsController(_preservations.Object, _items.Object);
+
+        // When
+        IActionResult result = ctr.GetItemsWithPreservation(id);
+
+        // Then
+        Assert.IsType<NoContentResult>(result);
+    }
 }

@@ -31,4 +31,17 @@ public class ItemPreservationsController : ControllerBase
         ItemPreservationResponse? preservation = _preservations.GetByID(id);
         return preservation is null ? NotFound($"No preservation method with ID {id} was found.") : Ok(preservation);
     }
+
+    [HttpGet("{id:int}/items")]
+    public IActionResult GetItemsWithPreservation(int id)
+    {
+        ItemPreservationResponse? preservation = _preservations.GetByID(id);
+        if (preservation is null)
+        {
+            return NotFound($"No preservation method with ID {id} was found.");
+        }
+
+        ICollection<ItemResponse> items = _items.GetByPreservation(id);
+        return items.Count == 0 ? NoContent() : Ok(items);
+    }
 }
