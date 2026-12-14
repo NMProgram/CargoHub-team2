@@ -64,4 +64,51 @@ public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Progra
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         Assert.NotEmpty(error);
     }
+
+    [Theory]
+    [InlineData(1)]
+    public async Task GetItemsWithPreservation_PreservationWithItems_ReturnsOk(int id)
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.GetAsync($"{PreservationURL}/{id}/items");
+        ICollection<ItemResponse>? items = await response.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
+
+        // Then
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.NotNull(items);
+        Assert.NotEmpty(items);
+    }
+
+    [Theory]
+    [InlineData(2)]
+    public async Task GetItemsWithPreservation_PreservationWithNoItems_ReturnsNoContent(int id)
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.GetAsync($"{PreservationURL}/{id}/items");
+
+        // Then
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task GetItemsWithPreservation_PreservationNotFound_ReturnsNotFoundWithError(int id)
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.GetAsync($"{PreservationURL}/{id}/items");
+        string? error = await response.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.NotEmpty(error);
+    }
 }

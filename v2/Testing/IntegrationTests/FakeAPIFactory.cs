@@ -92,6 +92,15 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             CreatedAt = offset,
             UpdatedAt = offset
         };
+
+        ItemPreservation preservationWithNoItems = new ItemPreservation
+        {
+            ID = 2,
+            Name = "Houdbaar",
+            CreatedAt = offset,
+            UpdatedAt = offset
+        };
+
         ItemAssortment assortment = new ItemAssortment
         {
             ID = 1,
@@ -188,7 +197,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         ctx.Locations.AddRange(location);
         ctx.ItemPackagings.AddRange(packaging, packagingWithNoItems);
         ctx.ItemAssortments.AddRange(assortment, assortmentWithNoItems);
-        ctx.ItemPreservations.AddRange(preservation);
+        ctx.ItemPreservations.AddRange(preservation, preservationWithNoItems);
         ctx.Addresses.AddRange(address);
         ctx.Contacts.AddRange(contact);
         ctx.Suppliers.AddRange(supplier);
