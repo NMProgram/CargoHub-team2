@@ -149,8 +149,7 @@ public class ItemServiceTests
     public void GetByPreservation_AnyItems_ReturnsItemsWithPreservation()
     {
         // Setup
-        ItemPreservation preservation = ItemPreservationFactory.Houdbaar;
-        int id = preservation.ID;
+        int id = It.IsAny<int>();
         Item[] items = [ItemFactory.KhaKaiSoep, ItemFactory.SummerSprinkles];
         _mock.Setup(r => r.FindMany(i => i.PreservationID == id, 
             i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns(items);
@@ -163,5 +162,23 @@ public class ItemServiceTests
 
         // Then
         Assert.Equal(items.Select(ItemFactory.ToResponse), results);
+    }
+
+    [Fact]
+    public void GetByPreservation_NoItems_ReturnsEmptyArray()
+    {
+        // Setup
+        int id = It.IsAny<int>();
+        _mock.Setup(r => r.FindMany(i => i.PreservationID == id, 
+            i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns([]);
+
+        // Given
+        ItemService service = new ItemService(_mock.Object);
+
+        // When
+        ICollection<ItemResponse> results = service.GetByPreservation(id);
+
+        // Then
+        Assert.Empty(results);
     }
 }
