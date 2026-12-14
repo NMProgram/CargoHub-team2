@@ -7,7 +7,7 @@ using API.Services;
 using Microsoft.AspNetCore.Mvc;
 
 [Route("api/preservations")]
-public class ItemPreservationsController : APIController
+public class ItemPreservationsController : ItemCategoryController
 {
     private readonly IItemPreservationService _preservations;
     private readonly IItemService _items;
@@ -30,16 +30,8 @@ public class ItemPreservationsController : APIController
         return ToResponse(preservation, $"No preservation method with ID {id} was found.");
     }
 
-    [HttpGet("{id:int}/items")]
-    public IActionResult GetItemsWithPreservation(int id)
+    protected override ICollection<ItemResponse> FetchItems(int preservationID)
     {
-        IActionResult preservationResponse = GetByID(id);
-        if (preservationResponse is NotFoundObjectResult)
-        {
-            return preservationResponse;
-        }
-
-        ICollection<ItemResponse> items = _items.GetByPreservation(id);
-        return ToResponse(items);
+        return _items.GetByPreservation(preservationID);
     }
 }

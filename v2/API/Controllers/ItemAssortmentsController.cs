@@ -7,7 +7,7 @@ using API.Services;
 using Microsoft.AspNetCore.Mvc;
 
 [Route("api/assortments")]
-public class ItemAssortmentsController : APIController
+public class ItemAssortmentsController : ItemCategoryController
 {
     private readonly IItemAssortmentService _assortments;
     private readonly IItemService _items;
@@ -30,16 +30,8 @@ public class ItemAssortmentsController : APIController
         return ToResponse(assortment, $"No assortment with ID {id} was found.");
     }
 
-    [HttpGet("{id:int}/items")]
-    public IActionResult GetItemsWithAssortment(int id)
+    protected override ICollection<ItemResponse> FetchItems(int id)
     {
-        IActionResult assortmentResponse = GetByID(id);
-        if (assortmentResponse is NotFoundObjectResult)
-        {
-            return assortmentResponse;
-        }
-
-        ICollection<ItemResponse> items = _items.GetByAssortment(id);
-        return ToResponse(items);
+        return _items.GetByAssortment(id);
     }
 }

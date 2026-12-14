@@ -7,7 +7,7 @@ using API.Monads;
 using Microsoft.AspNetCore.Mvc;
 
 [Route("api/packagings")]
-public class ItemPackagingsController : APIController
+public class ItemPackagingsController : ItemCategoryController
 {
     private readonly IItemPackagingService _packaging;
     private readonly IItemService _items;
@@ -30,16 +30,8 @@ public class ItemPackagingsController : APIController
         return ToResponse(result, $"No packaging with ID {id} was found.");
     }
 
-    [HttpGet("{id:int}/items")]
-    public IActionResult GetItemsWithPackaging(int id)
+    protected override ICollection<ItemResponse> FetchItems(int id)
     {
-        IActionResult packagingResponse = GetByID(id);
-        if (packagingResponse is NotFoundObjectResult)
-        {
-            return packagingResponse;
-        }
-
-        ICollection<ItemResponse> items = _items.GetByPackaging(id);
-        return ToResponse(items);
+        return _items.GetByPackaging(id);
     }
 }

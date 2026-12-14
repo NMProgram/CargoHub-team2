@@ -98,7 +98,7 @@ public class ItemPreservationsControllerTests
         ItemPreservationsController ctr = new ItemPreservationsController(_preservations.Object, _items.Object);
 
         // When
-        IActionResult result = ctr.GetItemsWithPreservation(id);
+        IActionResult result = ctr.GetItemsWithCategory(id);
 
         // Then
         OkObjectResult response = Assert.IsType<OkObjectResult>(result);
@@ -122,7 +122,7 @@ public class ItemPreservationsControllerTests
         ItemPreservationsController ctr = new ItemPreservationsController(_preservations.Object, _items.Object);
 
         // When
-        IActionResult result = ctr.GetItemsWithPreservation(id);
+        IActionResult result = ctr.GetItemsWithCategory(id);
 
         // Then
         NotFoundObjectResult response = Assert.IsType<NotFoundObjectResult>(result);
@@ -144,7 +144,7 @@ public class ItemPreservationsControllerTests
         ItemPreservationsController ctr = new ItemPreservationsController(_preservations.Object, _items.Object);
 
         // When
-        IActionResult result = ctr.GetItemsWithPreservation(id);
+        IActionResult result = ctr.GetItemsWithCategory(id);
 
         // Then
         Assert.IsType<NoContentResult>(result);
