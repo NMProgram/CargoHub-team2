@@ -8,4 +8,5 @@ public interface IItemService
     ItemResponse? GetByID(int id);
     ICollection<ItemResponse> GetByAssortment(int assortmentID);
     ICollection<ItemResponse> GetByPackaging(int packagingID);
+    ICollection<ItemResponse> GetByPreservation(int preservationID);
 }

@@ -36,4 +36,11 @@ public class ItemService : IItemService
         ICollection<Item> result = _repo.FindMany(item => item.PackagingID == packagingID, i => i.Assortment, i => i.Packaging, i => i.Preservation);
         return [.. result.Select(ItemFactory.ToResponse)];
     }
+
+    public ICollection<ItemResponse> GetByPreservation(int preservationID)
+    {
+        ICollection<Item> result = _repo.FindMany(item => item.PreservationID == preservationID,
+            i => i.Assortment, i => i.Packaging, i => i.Preservation);
+        return [.. result.Select(ItemFactory.ToResponse)];
+    }
 }

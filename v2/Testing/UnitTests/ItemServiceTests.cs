@@ -144,4 +144,24 @@ public class ItemServiceTests
         // Then
         Assert.Empty(found);
     }
+
+    [Fact]
+    public void GetByPreservation_AnyItems_ReturnsItemsWithPreservation()
+    {
+        // Setup
+        ItemPreservation preservation = ItemPreservationFactory.Houdbaar;
+        int id = preservation.ID;
+        Item[] items = [ItemFactory.KhaKaiSoep, ItemFactory.SummerSprinkles];
+        _mock.Setup(r => r.FindMany(i => i.PreservationID == id, 
+            i => i.Assortment, i => i.Packaging, i => i.Preservation)).Returns(items);
+
+        // Given
+        ItemService service = new ItemService(_mock.Object);
+
+        // When
+        ICollection<ItemResponse> results = service.GetByPreservation(id);
+
+        // Then
+        Assert.Equal(items.Select(ItemFactory.ToResponse), results);
+    }
 }
