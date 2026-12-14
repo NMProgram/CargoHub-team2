@@ -16,7 +16,7 @@ public class SupplierServiceTests
     public void GetAll_ReturnsAll()
     {
         // given
-        ICollection<Supplier> suppliers = [SupplierFactory.SupplierMo, SupplierFactory.SupplierPieter];
+        ICollection<Supplier> suppliers = [SupplierFactory.ExampleSupplier1, SupplierFactory.ExampleSupplier2];
         _mock.Setup(s => s.FindAll()).Returns(suppliers);
         SupplierService service = new SupplierService(_mock.Object);
 
@@ -51,7 +51,7 @@ public class SupplierServiceTests
     {
         // given
         int id = 2;
-        Supplier supplier = SupplierFactory.SupplierPieter;
+        Supplier supplier = SupplierFactory.ExampleSupplier2;
         _mock.Setup(s => s.FindFirst(s => s.ID == id)).Returns(supplier);
         SupplierService service = new SupplierService(_mock.Object);
 

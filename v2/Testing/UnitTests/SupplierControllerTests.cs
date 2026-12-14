@@ -19,7 +19,7 @@ public class SupplierControllerTests
     public void GetAllSuppliers_ReturnOK()
     {
         // given
-        ICollection<SupplierResponse> suppliers = [SupplierFactory.ToResponse(SupplierFactory.SupplierMo), SupplierFactory.ToResponse(SupplierFactory.SupplierPieter)];
+        ICollection<SupplierResponse> suppliers = [SupplierFactory.ToResponse(SupplierFactory.ExampleSupplier1), SupplierFactory.ToResponse(SupplierFactory.ExampleSupplier2)];
         _mock.Setup(s => s.GetAll()).Returns(suppliers);
         SuppliersController ctr = new SuppliersController(_mock.Object);
 
@@ -50,7 +50,7 @@ public class SupplierControllerTests
     {
         // given
         int id = It.IsAny<int>();
-        SupplierResponse supplier = SupplierFactory.ToResponse(SupplierFactory.SupplierMo);
+        SupplierResponse supplier = SupplierFactory.ToResponse(SupplierFactory.ExampleSupplier1);
         _mock.Setup(s => s.GetByID(id)).Returns(supplier);
         SuppliersController ctr = new SuppliersController(_mock.Object);
 
