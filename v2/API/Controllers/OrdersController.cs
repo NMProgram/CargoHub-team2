@@ -1,6 +1,7 @@
 namespace API.Controllers;
 
 using API.DTOs;
+using API.Monads;
 using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
@@ -22,7 +23,7 @@ public class OrdersController : APIController
 
     public override IActionResult GetByID(int id)
     {
-        OrderResponse? order = _service.GetByID(id);
+        Maybe<OrderResponse> order = _service.GetByID(id);
         return ToResponse(order, $"No order with ID {id} was found.");
     }
 }

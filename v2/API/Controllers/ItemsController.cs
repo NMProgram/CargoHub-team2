@@ -2,12 +2,11 @@ namespace API.Controllers;
 
 using API.DTOs;
 using API.Services;
+using API.Monads;
 
 using Microsoft.AspNetCore.Mvc;
 
-[ApiController]
-[Route("api/[controller]")]
-public class ItemsController : ControllerBase
+public class ItemsController : APIController
 {
     private readonly IItemService _service;
 
@@ -16,17 +15,15 @@ public class ItemsController : ControllerBase
         _service = service;
     }
 
-    [HttpGet]
-    public IActionResult GetAll()
+    public override IActionResult GetAll()
     {
         ICollection<ItemResponse> items = _service.GetAll();
-        return items.Count == 0 ? NoContent() : Ok(items);
+        return ToResponse(items);
     }
 
-    [HttpGet("{id:int}")]
-    public IActionResult GetByID(int id)
+    public override IActionResult GetByID(int id)
     {
-        ItemResponse? item = _service.GetByID(id);
-        return item is null ? NotFound($"No item with ID {id} was found.") : Ok(item);
+        Maybe<ItemResponse> item = _service.GetByID(id);
+        return ToResponse(item, $"No item with ID {id} was found.");
     }
 }

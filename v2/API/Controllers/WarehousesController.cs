@@ -1,6 +1,7 @@
 namespace API.Controllers;
 
 using API.DTOs;
+using API.Monads;
 using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
@@ -22,19 +23,19 @@ public class WarehousesController : APIController
 
     public override IActionResult GetByID(int id)
     {
-        WarehouseResponse? result = _service.GetByID(id);
+        Maybe<WarehouseResponse> result = _service.GetByID(id);
         return ToResponse(result, $"No warehouse with ID {id} was found");
     }
 
     [HttpGet("{id:int}/locations")]
     public IActionResult GetLocations(int id)
     {
-        WarehouseResponse? result = _service.GetByID(id);
-        if (result is null)
+        Maybe<WarehouseResponse> result = _service.GetByID(id);
+        if (!result.HasValue)
         {
             return ToResponse(result, $"No warehouse with ID {id} was found");
         }
 
-        return ToResponse(result.Locations);
+        return ToResponse(result.Value.Locations);
     }
 }

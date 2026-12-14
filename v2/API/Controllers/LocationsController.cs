@@ -2,6 +2,7 @@ namespace API.Controllers;
 
 using API.DTOs;
 using API.Services;
+using API.Monads;
 
 using Microsoft.AspNetCore.Mvc;
 
@@ -22,7 +23,7 @@ public class LocationsController : APIController
 
     public override IActionResult GetByID(int id)
     {
-        LocationResponse? location = _service.GetByID(id);
+        Maybe<LocationResponse> location = _service.GetByID(id);
         return ToResponse(location, $"No location with ID {id} was found.");
     }
 }
