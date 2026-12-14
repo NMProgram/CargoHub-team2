@@ -194,7 +194,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             Items = [item],
             CreatedAt = offset,
             UpdatedAt = offset,
-        }
+        };
 
         ctx.Clients.AddRange(client);
         ctx.Warehouses.AddRange(warehouse);
@@ -207,7 +207,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         ctx.Suppliers.AddRange(supplier);
         ctx.Items.AddRange(item);
         ctx.Orders.AddRange(order);
-        ctx.Orders.AddRange(shipment);
+        ctx.Shipments.AddRange(shipment);
         ctx.SaveChanges();
     }
 }
