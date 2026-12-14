@@ -33,5 +33,13 @@ public class SuppliersController : ControllerBase
 
     }
 
+    [HttpGet("{id:int}/items")]
+    public async Task<IActionResult> GetAllSupplierItems(int id)
+    {
+        ICollection<ItemResponse> suppliersitems = _service.GetAllSupplierItems(id);
+        if (suppliersitems.Count == 0) return NoContent();
+        return Ok(suppliersitems);
+    }
+
 
 }
