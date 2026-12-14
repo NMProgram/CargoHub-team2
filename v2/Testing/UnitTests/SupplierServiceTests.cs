@@ -41,7 +41,7 @@ public class SupplierServiceTests
         ICollection<SupplierResponse>? result = service.GetAll();
 
         // then
-        Assert.Equal(result, []);
+        Assert.Empty(result);
         Assert.NotNull(result);
     }
 
@@ -60,7 +60,7 @@ public class SupplierServiceTests
 
         // then
         Assert.NotNull(result);
-        Assert.Equal(2, result.ID);
+        Assert.Equal(id, result.ID);
 
     }
 
