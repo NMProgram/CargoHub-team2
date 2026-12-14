@@ -17,7 +17,7 @@ public class SuppliersController : ControllerBase
     }
 
     [HttpGet("{id:int}")]
-    public ActionResult<SupplierResponse> GetByID(int id)
+    public IActionResult GetByID(int id)
     {
         SupplierResponse? supplier = _service.GetByID(id);
         if (supplier == null) return NotFound($"No supplier with ID {id} was found.");

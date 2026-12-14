@@ -55,10 +55,10 @@ public class SupplierControllerTests
         SuppliersController ctr = new SuppliersController(_mock.Object);
 
         // when
-        ActionResult<SupplierResponse>? response = ctr.GetByID(id);
+        IActionResult response = ctr.GetByID(id);
 
         // then
-        OkObjectResult? httpResponse = Assert.IsType<OkObjectResult>(response.Result);
+        OkObjectResult? httpResponse = Assert.IsType<OkObjectResult>(response);
         SupplierResponse? result = Assert.IsType<SupplierResponse>(httpResponse.Value);
         Assert.Equal(supplier, result);
     }
@@ -71,10 +71,10 @@ public class SupplierControllerTests
         SuppliersController ctr = new SuppliersController(_mock.Object);
 
         // when
-        ActionResult<SupplierResponse>? response = ctr.GetByID(It.IsAny<int>());
+        IActionResult response = ctr.GetByID(It.IsAny<int>());
 
         // then
-        Assert.IsType<NotFoundObjectResult?>(response.Result);
+        Assert.IsType<NotFoundObjectResult?>(response);
 
     }
 
