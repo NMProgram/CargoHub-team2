@@ -5,9 +5,7 @@ using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
 
-[ApiController]
-[Route("api/[controller]")]
-public class OrdersController : ControllerBase
+public class OrdersController : APIController
 {
     private readonly IOrderService _service;
 
@@ -16,17 +14,15 @@ public class OrdersController : ControllerBase
         _service = service;
     }
 
-    [HttpGet]
-    public IActionResult GetAll()
+    public override IActionResult GetAll()
     {
         ICollection<OrderResponse> orders = _service.GetAll();
-        return orders.Count == 0 ? NoContent() : Ok(orders);
+        return ToResponse(orders);
     }
 
-    [HttpGet("{id:int}")]
-    public IActionResult GetByID(int id)
+    public override IActionResult GetByID(int id)
     {
         OrderResponse? order = _service.GetByID(id);
-        return order is null ? NotFound($"No order with ID {id} was found.") : Ok(order);
+        return ToResponse(order, $"No order with ID {id} was found.");
     }
 }
