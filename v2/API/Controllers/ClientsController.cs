@@ -1,13 +1,12 @@
 namespace API.Controllers;
 
 using API.DTOs;
+using API.Monads;
 using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
 
-[ApiController]
-[Route("api/[controller]")]
-public class ClientsController : ControllerBase
+public class ClientsController : APIController
 {
     private readonly IClientService _service;
 
@@ -16,17 +15,15 @@ public class ClientsController : ControllerBase
         _service = service;
     }
 
-    [HttpGet]
-    public ActionResult<ClientResponse> GetAll()
+    public override IActionResult GetAll()
     {
         ICollection<ClientResponse> clients = _service.GetAll();
-        return clients.Count == 0 ? NoContent() : Ok(clients);
+        return ToResponse(clients);
     }
 
-    [HttpGet("{id:int}")]
-    public ActionResult<ClientResponse> GetByID(int id)
+    public override IActionResult GetByID(int id)
     {
-        ClientResponse? client = _service.GetByID(id);
-        return client is null ? NotFound($"No client with ID {id} was found.") : Ok(client);
+        Maybe<ClientResponse> client = _service.GetByID(id);
+        return ToResponse(client, $"No client with ID {id} was found.");
     }
 }

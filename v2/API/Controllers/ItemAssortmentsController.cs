@@ -1,13 +1,13 @@
 namespace API.Controllers;
 
 using API.DTOs;
+using API.Monads;
 using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
 
-[ApiController]
 [Route("api/assortments")]
-public class ItemAssortmentsController : ControllerBase
+public class ItemAssortmentsController : ItemCategoryController
 {
     private readonly IItemAssortmentService _assortments;
     private readonly IItemService _items;
@@ -18,30 +18,20 @@ public class ItemAssortmentsController : ControllerBase
         _items = items;
     }
 
-    [HttpGet]
-    public IActionResult GetAll()
+    public override IActionResult GetAll()
     {
         ICollection<ItemAssortmentResponse> assortments = _assortments.GetAll();
-        return assortments.Count == 0 ? NoContent() : Ok(assortments);
+        return ToResponse(assortments);
     }
 
-    [HttpGet("{id:int}")]
-    public IActionResult GetByID(int id)
+    public override IActionResult GetByID(int id)
     {
-        ItemAssortmentResponse? assortment = _assortments.GetByID(id);
-        return assortment is null ? NotFound($"No assortment with ID {id} was found.") : Ok(assortment);
+        Maybe<ItemAssortmentResponse> assortment = _assortments.GetByID(id);
+        return ToResponse(assortment, $"No assortment with ID {id} was found.");
     }
 
-    [HttpGet("{id:int}/items")]
-    public IActionResult GetItemsWithAssortment(int id)
+    protected override ICollection<ItemResponse> FetchItems(int id)
     {
-        ItemAssortmentResponse? assortment = _assortments.GetByID(id);
-        if (assortment is null)
-        {
-            return NotFound($"No assortment with ID {id} was found.");
-        }
-
-        ICollection<ItemResponse> items = _items.GetByAssortment(id);
-        return items.Count == 0 ? NoContent() : Ok(items);
+        return _items.GetByAssortment(id);
     }
 }

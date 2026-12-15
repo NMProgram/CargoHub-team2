@@ -1,13 +1,12 @@
 namespace API.Controllers;
 
 using API.DTOs;
+using API.Monads;
 using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
 
-[ApiController]
-[Route("api/[controller]")]
-public class WarehousesController : ControllerBase
+public class WarehousesController : APIController
 {
     private readonly IWarehouseService _service;
 
@@ -16,34 +15,27 @@ public class WarehousesController : ControllerBase
         _service = service;
     }
 
-    [HttpGet]
-    public IActionResult GetAll()
+    public override IActionResult GetAll()
     {
         ICollection<WarehouseResponse> results = _service.GetAll();
-        return HandleCollection(results);
+        return ToResponse(results);
     }
 
-    [HttpGet("{id:int}")]
-    public IActionResult GetByID(int id)
+    public override IActionResult GetByID(int id)
     {
-        WarehouseResponse? result = _service.GetByID(id);
-        return result is null ? WarehouseNotFound(id) : Ok(result);
+        Maybe<WarehouseResponse> result = _service.GetByID(id);
+        return ToResponse(result, $"No warehouse with ID {id} was found");
     }
 
     [HttpGet("{id:int}/locations")]
     public IActionResult GetLocations(int id)
     {
-        WarehouseResponse? result = _service.GetByID(id);
-        if (result is null)
+        Maybe<WarehouseResponse> result = _service.GetByID(id);
+        if (!result.HasValue)
         {
-            return WarehouseNotFound(id);
+            return ToResponse(result, $"No warehouse with ID {id} was found");
         }
 
-        return HandleCollection(result.Locations);
+        return ToResponse(result.Value.Locations);
     }
-
-    private IActionResult HandleCollection<T>(ICollection<T> collection)
-        => collection.Count == 0 ? NoContent() : Ok(collection);
-
-    private NotFoundObjectResult WarehouseNotFound(int id) => NotFound($"No warehouse with ID {id} was found.");
 }

@@ -1,4 +1,4 @@
-namespace UnitTests;
+namespace UnitTests.Controllers;
 
 using API.Controllers;
 using API.DTOs;
@@ -25,10 +25,10 @@ public class ClientControllersTests
         ClientsController controller = new ClientsController(_mock.Object);
 
         // When
-        ActionResult<ClientResponse> results = controller.GetAll();
+        IActionResult results = controller.GetAll();
 
         // Then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(results.Result);
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(results);
         Assert.Equal(clients, httpResponse.Value);
     }
 
@@ -40,10 +40,10 @@ public class ClientControllersTests
         ClientsController controller = new ClientsController(_mock.Object);
 
         // When
-        ActionResult<ClientResponse> results = controller.GetAll();
+        IActionResult results = controller.GetAll();
 
         // Then
-        Assert.IsType<NoContentResult>(results.Result);
+        Assert.IsType<NoContentResult>(results);
     }
 
     [Fact]
@@ -55,10 +55,10 @@ public class ClientControllersTests
         ClientsController controller = new ClientsController(_mock.Object);
 
         // When
-        ActionResult<ClientResponse> response = controller.GetByID(client.ID);
+        IActionResult response = controller.GetByID(client.ID);
 
         // Then
-        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response.Result);
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(response);
         ClientResponse result = Assert.IsType<ClientResponse>(httpResponse.Value);
         Assert.Equal(client, result);
     }
@@ -72,9 +72,9 @@ public class ClientControllersTests
         ClientsController controller = new ClientsController(_mock.Object);
 
         // When
-        ActionResult<ClientResponse> response = controller.GetByID(999);
+        IActionResult response = controller.GetByID(999);
 
         // Then
-        Assert.IsType<NotFoundObjectResult>(response.Result);
+        Assert.IsType<NotFoundObjectResult>(response);
     }
 }
