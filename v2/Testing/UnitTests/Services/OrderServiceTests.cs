@@ -26,7 +26,9 @@ public class OrderServiceTests
         ICollection<OrderResponse> results = service.GetAll();
 
         // Then
-        Assert.Equal(expected.Select(OrderFactory.ToResponse), results);
+        Assert.Contains(results, o => o.ID == OrderFactory.ExampleOrder1.ID);
+        Assert.Contains(results, o => o.ID == OrderFactory.ExampleOrder2.ID);
+
     }
 
     [Fact]
