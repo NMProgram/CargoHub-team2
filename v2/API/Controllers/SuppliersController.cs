@@ -37,7 +37,7 @@ public class SuppliersController : ControllerBase
     public IActionResult GetAllSupplierItems(int id)
     {
         SupplierResponse? supplier = _service.GetByID(id);
-        if(supplier is null) return NotFound($"No supplier with ID {id} was found.");
+        if (supplier is null) return NotFound($"No supplier with ID {id} was found.");
 
         ICollection<ItemResponse> items = supplier.Items;
         if (items.Count == 0) return NoContent();
