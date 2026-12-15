@@ -77,4 +77,53 @@ public class OrderControllersTests
         // Then
         Assert.IsType<NotFoundObjectResult>(response);
     }
+
+    [Fact]
+    public void GetOrderItems_ReturnsOK()
+    {
+        // Given
+        ICollection<ItemResponse> items = [ItemFactory.ToResponse(ItemFactory.KhaKaiSoep), ItemFactory.ToResponse(ItemFactory.SummerSprinkles)];
+        OrderResponse order = OrderFactory.WithItems(items);
+        _mock.Setup(o => o.GetByID(order.ID)).Returns(order);
+        OrdersController ctr = new OrdersController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.GetOrderItems(order.ID);
+
+        // Then
+        OkObjectResult httpResponse = Assert.IsType<OkObjectResult>(result);
+        Assert.Equal(httpResponse.Value, items);
+
+    }
+
+    [Fact]
+    public void GetOrderItems_DoesntExist_ReturnsNotFound()
+    {
+        // given
+        int id = -1;
+        _mock.Setup(o => o.GetByID(id)).Returns((OrderResponse?)null);
+        OrdersController ctr = new OrdersController(_mock.Object);
+
+        // when
+        IActionResult result = ctr.GetOrderItems(id);
+
+        // then
+        Assert.IsType<NotFoundObjectResult>(result);
+    }
+
+    [Fact]
+    public void GetOrderItems_ReturnsEmpty()
+    {
+        // given
+        OrderResponse order = OrderFactory.WithItems([]);
+        _mock.Setup(o => o.GetByID(order.ID)).Returns(order);
+        OrdersController ctr = new OrdersController(_mock.Object);
+
+        // when
+        IActionResult result = ctr.GetOrderItems(order.ID);
+
+        // then
+        Assert.NotNull(result);
+        Assert.IsType<NoContentResult>(result);
+    }
 }
