@@ -48,4 +48,17 @@ public static class OrderFactory
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
     };
+    public static OrderResponse WithItems(ICollection<ItemResponse> items) => new OrderResponse
+    {
+        ID = 1,
+        ClientID = 1,
+        ShipToClientID = 1,
+        BillToClientID = 1,
+        IsShipped = false,
+        OrderDate = DateTimeOffset.UtcNow,
+        RequestDate = DateTimeOffset.UtcNow.AddDays(3),
+        CustomerPONumber = "01",
+        ShippingNotes = "Example notes for the shipment",
+        Items = items
+    };
 }
