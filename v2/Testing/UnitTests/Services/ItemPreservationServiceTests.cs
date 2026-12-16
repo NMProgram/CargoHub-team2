@@ -5,6 +5,8 @@ using API.Models;
 using API.Repositories;
 using API.Services;
 
+using Bogoware.Monads;
+
 using Moq;
 
 using static API.Factories.ItemPreservationFactory;
@@ -51,11 +53,11 @@ public class ItemPreservationServiceTests
         ItemPreservationService service = new ItemPreservationService(_mock.Object);
 
         // When
-        ItemPreservationResponse? result = service.GetByID(id);
+        Maybe<ItemPreservationResponse> result = service.GetByID(id);
 
         // Then
-        Assert.NotNull(result);
-        Assert.Equal(id, result.ID);
+        Assert.NotNull(result.Value);
+        Assert.Equal(id, result.Value.ID);
     }
 
     [Fact]
@@ -67,9 +69,9 @@ public class ItemPreservationServiceTests
         ItemPreservationService service = new ItemPreservationService(_mock.Object);
 
         // When
-        ItemPreservationResponse? result = service.GetByID(id);
+        Maybe<ItemPreservationResponse> result = service.GetByID(id);
 
         // Then
-        Assert.Null(result);
+        Assert.True(result.IsNone);
     }
 }

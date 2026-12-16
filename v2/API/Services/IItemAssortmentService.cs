@@ -2,8 +2,6 @@ namespace API.Services;
 
 using API.DTOs;
 
-public interface IItemAssortmentService
+public interface IItemAssortmentService : IAPIService<ItemAssortmentRequest, ItemAssortmentResponse>
 {
-    ICollection<ItemAssortmentResponse> GetAll();
-    ItemAssortmentResponse? GetByID(int id);
 }

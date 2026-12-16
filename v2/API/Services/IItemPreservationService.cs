@@ -2,8 +2,6 @@ namespace API.Services;
 
 using API.DTOs;
 
-public interface IItemPreservationService
+public interface IItemPreservationService : IAPIService<ItemPreservationRequest, ItemPreservationResponse>
 {
-    ICollection<ItemPreservationResponse> GetAll();
-    ItemPreservationResponse? GetByID(int id);
 }

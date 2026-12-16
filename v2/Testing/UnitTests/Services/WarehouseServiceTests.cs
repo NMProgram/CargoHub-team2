@@ -6,6 +6,8 @@ using API.Models;
 using API.Repositories;
 using API.Services;
 
+using Bogoware.Monads;
+
 using Moq;
 
 
@@ -55,11 +57,11 @@ public class WarehouseServiceTests
         WarehouseService service = new WarehouseService(_mock.Object);
 
         // When
-        WarehouseResponse? response = service.GetByID(id);
+        Maybe<WarehouseResponse> response = service.GetByID(id);
 
         // Then
-        Assert.NotNull(response);
-        Assert.Equal(id, response.ID);
+        Assert.NotNull(response.Value);
+        Assert.Equal(id, response.Value.ID);
     }
 
     [Fact]
@@ -71,10 +73,10 @@ public class WarehouseServiceTests
         WarehouseService service = new WarehouseService(_mock.Object);
 
         // When
-        WarehouseResponse? response = service.GetByID(id);
+        Maybe<WarehouseResponse> response = service.GetByID(id);
 
         // Then
-        Assert.Null(response);
+        Assert.True(response.IsNone);
     }
 
 }

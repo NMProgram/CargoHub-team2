@@ -2,8 +2,6 @@ namespace API.Services;
 
 using API.DTOs;
 
-public interface IItemPackagingService
+public interface IItemPackagingService : IAPIService<ItemPackagingRequest, ItemPackagingResponse>
 {
-    ICollection<ItemPackagingResponse> GetAll();
-    ItemPackagingResponse? GetByID(int id);
 }
