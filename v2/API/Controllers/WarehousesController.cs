@@ -1,41 +1,35 @@
 namespace API.Controllers;
 
 using API.DTOs;
-using API.Monads;
 using API.Services;
+
+using Bogoware.Monads;
 
 using Microsoft.AspNetCore.Mvc;
 
-public class WarehousesController : APIController
+public class WarehousesController : APIController<WarehouseRequest, WarehouseResponse>
 {
-    private readonly IWarehouseService _service;
-
-    public WarehousesController(IWarehouseService service)
+    public WarehousesController(IWarehouseService service) : base(service)
     {
-        _service = service;
-    }
-
-    public override IActionResult GetAll()
-    {
-        ICollection<WarehouseResponse> results = _service.GetAll();
-        return ToResponse(results);
-    }
-
-    public override IActionResult GetByID(int id)
-    {
-        Maybe<WarehouseResponse> result = _service.GetByID(id);
-        return ToResponse(result, $"No warehouse with ID {id} was found");
     }
 
     [HttpGet("{id:int}/locations")]
     public IActionResult GetLocations(int id)
     {
-        Maybe<WarehouseResponse> result = _service.GetByID(id);
-        if (!result.HasValue)
-        {
-            return ToResponse(result, $"No warehouse with ID {id} was found");
-        }
+        Maybe<WarehouseResponse> result = Service.GetByID(id);
+        return result.Match<IActionResult>(
+            some => some.Locations.Count == 0 ? NoContent() : Ok(some.Locations),
+            () => NotFound(GetNotFoundError(id))
+        );
+    }
 
-        return ToResponse(result.Value.Locations);
+    protected override int GetID(WarehouseResponse response)
+    {
+        return response.ID;
+    }
+
+    protected override string GetNotFoundError(int id)
+    {
+        return $"No warehouse with ID {id} was found.";
     }
 }

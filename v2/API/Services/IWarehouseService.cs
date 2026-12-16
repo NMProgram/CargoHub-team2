@@ -2,8 +2,6 @@ namespace API.Services;
 
 using API.DTOs;
 
-public interface IWarehouseService
+public interface IWarehouseService : IAPIService<WarehouseRequest, WarehouseResponse>
 {
-    ICollection<WarehouseResponse> GetAll();
-    WarehouseResponse? GetByID(int id);
 }

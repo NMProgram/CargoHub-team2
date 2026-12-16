@@ -5,6 +5,8 @@ using API.Factories;
 using API.Models;
 using API.Repositories;
 
+using Bogoware.Monads;
+
 public class ItemService : IItemService
 {
     private readonly IRepository<Item> _repo;
@@ -19,7 +21,7 @@ public class ItemService : IItemService
         return [.. _repo.FindAll(i => i.Assortment, i => i.Packaging, i => i.Preservation).Select(ItemFactory.ToResponse)];
     }
 
-    public ItemResponse? GetByID(int id)
+    public Maybe<ItemResponse> GetByID(int id)
     {
         Item? result = _repo.FindFirst(item => item.ID == id, i => i.Assortment, i => i.Packaging, i => i.Preservation);
         return result is not null ? ItemFactory.ToResponse(result) : null;
@@ -42,5 +44,20 @@ public class ItemService : IItemService
         ICollection<Item> result = _repo.FindMany(item => item.PreservationID == preservationID,
             i => i.Assortment, i => i.Packaging, i => i.Preservation);
         return [.. result.Select(ItemFactory.ToResponse)];
+    }
+
+    public Result<ItemResponse> Create(ItemRequest request)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Result<ItemResponse> UpdateByID(int id, ItemRequest request)
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool DeleteByID(int id)
+    {
+        throw new NotImplementedException();
     }
 }

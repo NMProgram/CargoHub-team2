@@ -13,3 +13,8 @@ public record OrderResponse
     public required string CustomerPONumber { get; init; }
     public string? ShippingNotes { get; init; }
 }
+
+public record OrderRequest
+{
+
+}
