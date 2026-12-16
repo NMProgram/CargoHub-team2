@@ -51,5 +51,6 @@ public class Program
     .AddScoped<IItemPreservationService, ItemPreservationService>()
     .AddScoped<IClientService, ClientService>()
     .AddScoped<IItemAssortmentService, ItemAssortmentService>()
+    .AddScoped<IShipmentService, ShipmentService>()
     .AddControllers();
 }

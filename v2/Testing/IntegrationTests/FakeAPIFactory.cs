@@ -216,6 +216,37 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = offset,
         };
 
+        ShipmentStatus status = new ShipmentStatus
+        {
+            ID = 1,
+            Name = "Pending"
+        };
+        ShippingMethod method = new ShippingMethod
+        {
+            ID = 1,
+            Name = "Ground"
+        };
+        PaymentType paymentType = new PaymentType
+        {
+            ID = 1,
+            Name = "Manual"
+        };
+
+        Shipment shipment = new Shipment
+        {
+            ID = 1,
+            TimeShipped = offset,
+            IsIncoming = false,
+            CarrierName = "PostNL",
+            Order = order,
+            Status = status,
+            Method = method,
+            PaymentType = paymentType,
+            Items = [item],
+            CreatedAt = offset,
+            UpdatedAt = offset,
+        };
+
         ctx.Clients.AddRange(client);
         ctx.Warehouses.AddRange(warehouse, warehouseNoLocations);
         ctx.Locations.AddRange(location);
@@ -227,6 +258,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         ctx.Suppliers.AddRange(supplier);
         ctx.Items.AddRange(item);
         ctx.Orders.AddRange(order);
+        ctx.Shipments.AddRange(shipment);
         ctx.SaveChanges();
     }
 }
