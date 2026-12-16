@@ -7,3 +7,7 @@ public record LocationResponse
     public required string Name { get; init; }
 }
 
+public record LocationRequest
+{
+
+}
