@@ -1,29 +1,21 @@
 namespace API.Controllers;
 
 using API.DTOs;
-using API.Monads;
 using API.Services;
 
-using Microsoft.AspNetCore.Mvc;
-
-public class SuppliersController : APIController
+public class SuppliersController : APIController<SupplierRequest, SupplierResponse>
 {
-    private readonly ISupplierService _service;
-
-    public SuppliersController(ISupplierService service)
+    public SuppliersController(ISupplierService service) : base(service)
     {
-        _service = service;
     }
 
-    public override IActionResult GetAll()
+    protected override int GetID(SupplierResponse response)
     {
-        ICollection<SupplierResponse> suppliers = _service.GetAll();
-        return ToResponse(suppliers);
+        return response.ID;
     }
 
-    public override IActionResult GetByID(int id)
+    protected override string GetNotFoundError(int id)
     {
-        Maybe<SupplierResponse> supplier = _service.GetByID(id);
-        return ToResponse(supplier, $"No supplier with ID {id} was found.");
+        return $"No supplier with ID {id} was found.";
     }
 }

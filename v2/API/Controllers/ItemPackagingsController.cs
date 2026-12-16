@@ -1,37 +1,40 @@
 namespace API.Controllers;
 
 using API.DTOs;
-using API.Monads;
 using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
 
 [Route("api/packagings")]
-public class ItemPackagingsController : ItemCategoryController
+public class ItemPackagingsController : APIController<ItemPackagingRequest, ItemPackagingResponse>
 {
-    private readonly IItemPackagingService _packaging;
     private readonly IItemService _items;
 
-    public ItemPackagingsController(IItemPackagingService packaging, IItemService items)
+    public ItemPackagingsController(IItemPackagingService packaging, IItemService items) : base(packaging)
     {
-        _packaging = packaging;
         _items = items;
     }
 
-    public override IActionResult GetAll()
+    [HttpGet("{id:int}/items")]
+    public IActionResult GetItemsWithPackaging(int id)
     {
-        ICollection<ItemPackagingResponse> results = _packaging.GetAll();
-        return ToResponse(results);
+        IActionResult result = GetByID(id);
+        if (result is NotFoundObjectResult)
+        {
+            return result;
+        }
+
+        ICollection<ItemResponse> items = _items.GetByPackaging(id);
+        return ToResponse(items);
     }
 
-    public override IActionResult GetByID(int id)
+    protected override int GetID(ItemPackagingResponse response)
     {
-        Maybe<ItemPackagingResponse> result = _packaging.GetByID(id);
-        return ToResponse(result, $"No packaging with ID {id} was found.");
+        throw new NotImplementedException();
     }
 
-    protected override ICollection<ItemResponse> FetchItems(int id)
+    protected override string GetNotFoundError(int id)
     {
-        return _items.GetByPackaging(id);
+        return $"No packaging with ID {id} was found.";
     }
 }

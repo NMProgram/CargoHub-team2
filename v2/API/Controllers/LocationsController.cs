@@ -1,29 +1,21 @@
 namespace API.Controllers;
 
 using API.DTOs;
-using API.Monads;
 using API.Services;
 
-using Microsoft.AspNetCore.Mvc;
-
-public class LocationsController : APIController
+public class LocationsController : APIController<LocationRequest, LocationResponse>
 {
-    private readonly ILocationService _service;
-
-    public LocationsController(ILocationService service)
+    public LocationsController(ILocationService service) : base(service)
     {
-        _service = service;
     }
 
-    public override IActionResult GetAll()
+    protected override int GetID(LocationResponse response)
     {
-        ICollection<LocationResponse> locations = _service.GetAll();
-        return ToResponse(locations);
+        return response.ID;
     }
 
-    public override IActionResult GetByID(int id)
+    protected override string GetNotFoundError(int id)
     {
-        Maybe<LocationResponse> location = _service.GetByID(id);
-        return ToResponse(location, $"No location with ID {id} was found.");
+        return $"No location with ID {id} was found.";
     }
 }
