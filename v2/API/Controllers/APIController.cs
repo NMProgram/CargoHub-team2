@@ -47,7 +47,7 @@ public abstract class APIController<TRequest, TResponse> : ControllerBase
         Maybe<TResponse> found = Service.GetByID(id);
         Result<TResponse> result = Service.UpdateByID(id, request);
         return result.Match<IActionResult>(
-            success => found.IsSome ? Ok(found.Value) : CreatedAtAction(nameof(GetByID), new { id = GetID(success) }, success),
+            success => found.IsSome ? Ok(success) : CreatedAtAction(nameof(GetByID), new { id = GetID(success) }, success),
             failure: BadRequest
         );
     }
