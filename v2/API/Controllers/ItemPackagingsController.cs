@@ -30,7 +30,7 @@ public class ItemPackagingsController : APIController<ItemPackagingRequest, Item
 
     protected override int GetID(ItemPackagingResponse response)
     {
-        throw new NotImplementedException();
+       return response.ID;
     }
 
     protected override string GetNotFoundError(int id)
