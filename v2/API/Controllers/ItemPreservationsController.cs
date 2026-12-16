@@ -35,6 +35,6 @@ public class ItemPreservationsController : APIController<ItemPreservationRequest
 
     protected override string GetNotFoundError(int id)
     {
-        return $"No item with ID {id} was found.";
+        return $"No preservation method with ID {id} was found.";
     }
 }
