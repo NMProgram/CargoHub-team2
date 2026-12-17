@@ -6,6 +6,7 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
+
 public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 {
     private const string OrdersURL = "http://localhost:5041/api/orders";
@@ -63,5 +64,25 @@ public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData(1)]
+    public async Task GetOrderItems_ReturnsOK(int id)
+    {
+        // given
+        HttpClient client = _factory.CreateClient();
+        
+        // when
+        HttpResponseMessage result = await client.GetAsync($"{OrdersURL}/{id}/items");
+        Console.WriteLine($"RESULT CONTENTTTTT: {result.Content}");
+        Console.WriteLine($"RESULT STATUSCODEEE: {result.StatusCode}");
+        ICollection<ItemResponse>? items = await result.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
+
+        // then
+        Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+        Assert.NotNull(items);
+        Assert.NotEmpty(items);
+
     }
 }
