@@ -17,13 +17,14 @@ public class OrderService : IOrderService
     public ICollection<OrderResponse> GetAll()
     {
 
-        return [.. _repo.FindAll().Select(OrderFactory.ToResponse)];
+        return [.. _repo.FindAll(o => o.Items).Select(OrderFactory.ToResponse)];
     }
 
     public OrderResponse? GetByID(int id)
     {
-        Order? result = _repo.FindFirst(order => order.ID == id);
+        Order? result = _repo.FindFirst(order => order.ID == id, o => o.Items);
         return result is not null ? OrderFactory.ToResponse(result) : null;
     }
+    // should not be nullable according to teacher, check this out
 
 }
