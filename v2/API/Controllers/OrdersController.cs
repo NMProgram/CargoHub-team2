@@ -27,7 +27,7 @@ public class OrdersController : APIController
         return ToResponse(order, $"No order with ID {id} was found.");
     }
 
-    [HttpGet("/{id:int}/items")]
+    [HttpGet("{id:int}/items")]
     public IActionResult GetOrderItems(int id)
     {
         Maybe<OrderResponse> order = _service.GetByID(id);
