@@ -1,7 +1,10 @@
 namespace API.Controllers;
 
+
 using API.DTOs;
 using API.Services;
+using Bogoware.Monads;
+using Microsoft.AspNetCore.Mvc;
 
 public class OrdersController : APIController<OrderRequest, OrderResponse>
 {
@@ -22,9 +25,8 @@ public class OrdersController : APIController<OrderRequest, OrderResponse>
     [HttpGet("{id:int}/items")]
     public IActionResult GetOrderItems(int id)
     {
-        Maybe<OrderResponse> order = _service.GetByID(id);
-        if(!order.HasValue) return ToResponse(order, $"No order with id {id} could be found.");
+        Maybe<OrderResponse> order = Service.GetByID(id);
+        return order.Match<IActionResult>(some => some.Items.Count == 0 ? NoContent() : Ok(some.Items), () => NotFound(GetNotFoundError(id)));
 
-        return ToResponse(order.Value.Items);
     }
 }
