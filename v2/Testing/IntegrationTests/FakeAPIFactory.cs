@@ -225,6 +225,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         ctx.Addresses.AddRange(address, address2);
         ctx.Contacts.AddRange(contact);
         ctx.Suppliers.AddRange(supplier);
+        order.Items.Add(item);  
         ctx.Items.AddRange(item);
         ctx.Orders.AddRange(order);
         ctx.SaveChanges();
