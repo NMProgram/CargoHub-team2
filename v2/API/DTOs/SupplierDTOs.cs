@@ -12,3 +12,8 @@ public class SupplierResponse
 
 
 }
+
+public record SupplierRequest
+{
+
+}

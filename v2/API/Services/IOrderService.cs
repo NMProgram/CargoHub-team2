@@ -2,8 +2,6 @@ namespace API.Services;
 
 using API.DTOs;
 
-public interface IOrderService
+public interface IOrderService : IAPIService<OrderRequest, OrderResponse>
 {
-    ICollection<OrderResponse> GetAll();
-    OrderResponse? GetByID(int id);
 }

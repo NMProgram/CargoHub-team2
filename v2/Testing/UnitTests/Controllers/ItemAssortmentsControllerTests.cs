@@ -97,7 +97,7 @@ public class ItemAssortmentsControllerTests
         ItemAssortmentsController ctr = new ItemAssortmentsController(_assortments.Object, _items.Object);
 
         // When
-        IActionResult result = ctr.GetItemsWithCategory(id);
+        IActionResult result = ctr.GetItemsWithAssortment(id);
 
         // Then
         OkObjectResult response = Assert.IsType<OkObjectResult>(result);
@@ -121,7 +121,7 @@ public class ItemAssortmentsControllerTests
         ItemAssortmentsController ctr = new ItemAssortmentsController(_assortments.Object, _items.Object);
 
         // When
-        IActionResult result = ctr.GetItemsWithCategory(id);
+        IActionResult result = ctr.GetItemsWithAssortment(id);
 
         // Then
         NotFoundObjectResult response = Assert.IsType<NotFoundObjectResult>(result);
@@ -143,7 +143,7 @@ public class ItemAssortmentsControllerTests
         ItemAssortmentsController ctr = new ItemAssortmentsController(_assortments.Object, _items.Object);
 
         // When
-        IActionResult result = ctr.GetItemsWithCategory(id);
+        IActionResult result = ctr.GetItemsWithAssortment(id);
 
         // Then
         Assert.IsType<NoContentResult>(result);

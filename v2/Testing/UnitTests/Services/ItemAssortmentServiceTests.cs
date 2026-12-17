@@ -6,6 +6,8 @@ using API.Models;
 using API.Repositories;
 using API.Services;
 
+using Bogoware.Monads;
+
 using Moq;
 
 public class ItemAssortmentServiceTests
@@ -50,11 +52,11 @@ public class ItemAssortmentServiceTests
         ItemAssortmentService service = new ItemAssortmentService(_mock.Object);
 
         // When
-        ItemAssortmentResponse? result = service.GetByID(id);
+        Maybe<ItemAssortmentResponse> result = service.GetByID(id);
 
         // Then
-        Assert.NotNull(result);
-        Assert.Equal(id, result.ID);
+        Assert.NotNull(result.Value);
+        Assert.Equal(id, result.Value.ID);
     }
 
     [Fact]
@@ -66,9 +68,9 @@ public class ItemAssortmentServiceTests
         ItemAssortmentService service = new ItemAssortmentService(_mock.Object);
 
         // When
-        ItemAssortmentResponse? result = service.GetByID(id);
+        Maybe<ItemAssortmentResponse> result = service.GetByID(id);
 
         // Then
-        Assert.Null(result);
+        Assert.True(result.IsNone);
     }
 }

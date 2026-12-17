@@ -15,3 +15,8 @@ public record ItemResponse
     public required ItemPackagingResponse Packaging { get; init; }
     public required ItemPreservationResponse Preservation { get; init; }
 }
+
+public record ItemRequest
+{
+
+}

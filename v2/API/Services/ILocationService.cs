@@ -2,8 +2,6 @@ namespace API.Services;
 
 using API.DTOs;
 
-public interface ILocationService
+public interface ILocationService : IAPIService<LocationRequest, LocationResponse>
 {
-    ICollection<LocationResponse> GetAll();
-    LocationResponse? GetByID(int id);
 }

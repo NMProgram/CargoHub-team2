@@ -1,29 +1,21 @@
 namespace API.Controllers;
 
 using API.DTOs;
-using API.Monads;
 using API.Services;
 
-using Microsoft.AspNetCore.Mvc;
-
-public class ClientsController : APIController
+public class ClientsController : APIController<ClientRequest, ClientResponse>
 {
-    private readonly IClientService _service;
-
-    public ClientsController(IClientService service)
+    public ClientsController(IClientService service) : base(service)
     {
-        _service = service;
     }
 
-    public override IActionResult GetAll()
+    protected override int GetID(ClientResponse response)
     {
-        ICollection<ClientResponse> clients = _service.GetAll();
-        return ToResponse(clients);
+        return response.ID;
     }
 
-    public override IActionResult GetByID(int id)
+    protected override string GetNotFoundError(int id)
     {
-        Maybe<ClientResponse> client = _service.GetByID(id);
-        return ToResponse(client, $"No client with ID {id} was found.");
+        return $"No client with ID {id} was found.";
     }
 }

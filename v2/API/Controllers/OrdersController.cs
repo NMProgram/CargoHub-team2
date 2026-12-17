@@ -1,30 +1,22 @@
 namespace API.Controllers;
 
 using API.DTOs;
-using API.Monads;
 using API.Services;
 
-using Microsoft.AspNetCore.Mvc;
-
-public class OrdersController : APIController
+public class OrdersController : APIController<OrderRequest, OrderResponse>
 {
-    private readonly IOrderService _service;
-
-    public OrdersController(IOrderService service)
+    public OrdersController(IOrderService service) : base(service)
     {
-        _service = service;
     }
 
-    public override IActionResult GetAll()
+    protected override int GetID(OrderResponse response)
     {
-        ICollection<OrderResponse> orders = _service.GetAll();
-        return ToResponse(orders);
+        return response.ID;
     }
 
-    public override IActionResult GetByID(int id)
+    protected override string GetNotFoundError(int id)
     {
-        Maybe<OrderResponse> order = _service.GetByID(id);
-        return ToResponse(order, $"No order with ID {id} was found.");
+        return $"No order with ID {id} was found.";
     }
 
     [HttpGet("{id:int}/items")]

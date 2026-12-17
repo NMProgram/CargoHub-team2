@@ -103,7 +103,7 @@ public class ItemPackagingsControllerTests
         ItemPackagingsController ctr = new ItemPackagingsController(_packagings.Object, _items.Object);
 
         // When
-        IActionResult result = ctr.GetItemsWithCategory(id);
+        IActionResult result = ctr.GetItemsWithPackaging(id);
 
         // Then
         OkObjectResult response = Assert.IsType<OkObjectResult>(result);
@@ -127,7 +127,7 @@ public class ItemPackagingsControllerTests
         ItemPackagingsController ctr = new ItemPackagingsController(_packagings.Object, _items.Object);
 
         // When
-        IActionResult result = ctr.GetItemsWithCategory(id);
+        IActionResult result = ctr.GetItemsWithPackaging(id);
 
         // Then
         NotFoundObjectResult response = Assert.IsType<NotFoundObjectResult>(result);
@@ -149,7 +149,7 @@ public class ItemPackagingsControllerTests
         ItemPackagingsController ctr = new ItemPackagingsController(_packagings.Object, _items.Object);
 
         // When
-        IActionResult result = ctr.GetItemsWithCategory(id);
+        IActionResult result = ctr.GetItemsWithPackaging(id);
 
         // Then
         NoContentResult response = Assert.IsType<NoContentResult>(result);

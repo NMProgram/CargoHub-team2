@@ -1,29 +1,22 @@
 namespace API.Controllers;
 
 using API.DTOs;
-using API.Monads;
 using API.Services;
 
-using Microsoft.AspNetCore.Mvc;
-
-public class ItemsController : APIController
+public class ItemsController : APIController<ItemRequest, ItemResponse>
 {
-    private readonly IItemService _service;
-
-    public ItemsController(IItemService service)
+    public ItemsController(IItemService service) : base(service)
     {
-        _service = service;
+
     }
 
-    public override IActionResult GetAll()
+    protected override int GetID(ItemResponse response)
     {
-        ICollection<ItemResponse> items = _service.GetAll();
-        return ToResponse(items);
+        return response.ID;
     }
 
-    public override IActionResult GetByID(int id)
+    protected override string GetNotFoundError(int id)
     {
-        Maybe<ItemResponse> item = _service.GetByID(id);
-        return ToResponse(item, $"No item with ID {id} was found.");
+        return $"No item with ID {id} was found.";
     }
 }
