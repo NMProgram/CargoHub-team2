@@ -17,7 +17,7 @@ public static class OrderFactory
         RequestDate = order.RequestDate,
         CustomerPONumber = order.CustomerPONumber,
         ShippingNotes = order.ShippingNotes,
-        Items = order.Items.Select(ItemFactory.ToResponse).ToList()
+        Items = order.Items.Select(ItemFactory.ToResponse).ToArray()
     };
 
     public static Order ExampleOrder1 => new Order
