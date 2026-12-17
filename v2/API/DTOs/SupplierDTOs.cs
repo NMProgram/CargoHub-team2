@@ -1,6 +1,5 @@
 namespace API.DTOs;
 
-using API.Models;
 public class SupplierResponse
 {
     public int ID { get; init; }
