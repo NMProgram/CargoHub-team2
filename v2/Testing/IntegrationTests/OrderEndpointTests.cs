@@ -72,7 +72,7 @@ public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     {
         // given
         HttpClient client = _factory.CreateClient();
-        
+
         // when
         HttpResponseMessage result = await client.GetAsync($"{OrdersURL}/{id}/items");
         Console.WriteLine($"RESULT CONTENTTTTT: {result.Content}");
