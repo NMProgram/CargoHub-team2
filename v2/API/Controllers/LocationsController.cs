@@ -3,30 +3,19 @@ namespace API.Controllers;
 using API.DTOs;
 using API.Services;
 
-using Microsoft.AspNetCore.Mvc;
-
-[ApiController]
-[Route("api/[controller]")]
-public class LocationsController : ControllerBase
+public class LocationsController : APIController<LocationRequest, LocationResponse>
 {
-    private readonly ILocationService _service;
-
-    public LocationsController(ILocationService service)
+    public LocationsController(ILocationService service) : base(service)
     {
-        _service = service;
     }
 
-    [HttpGet]
-    public IActionResult GetAll()
+    protected override int GetID(LocationResponse response)
     {
-        ICollection<LocationResponse> locations = _service.GetAll();
-        return locations.Count == 0 ? NoContent() : Ok(locations);
+        return response.ID;
     }
 
-    [HttpGet("{id:int}")]
-    public IActionResult GetByID(int id)
+    protected override string GetNotFoundError(int id)
     {
-        LocationResponse? location = _service.GetByID(id);
-        return location is null ? NotFound($"No location with ID {id} was found.") : Ok(location);
+        return $"No location with ID {id} was found.";
     }
 }

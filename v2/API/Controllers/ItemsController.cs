@@ -3,30 +3,20 @@ namespace API.Controllers;
 using API.DTOs;
 using API.Services;
 
-using Microsoft.AspNetCore.Mvc;
-
-[ApiController]
-[Route("api/[controller]")]
-public class ItemsController : ControllerBase
+public class ItemsController : APIController<ItemRequest, ItemResponse>
 {
-    private readonly IItemService _service;
-
-    public ItemsController(IItemService service)
+    public ItemsController(IItemService service) : base(service)
     {
-        _service = service;
+
     }
 
-    [HttpGet]
-    public IActionResult GetAll()
+    protected override int GetID(ItemResponse response)
     {
-        ICollection<ItemResponse> items = _service.GetAll();
-        return items.Count == 0 ? NoContent() : Ok(items);
+        return response.ID;
     }
 
-    [HttpGet("{id:int}")]
-    public IActionResult GetByID(int id)
+    protected override string GetNotFoundError(int id)
     {
-        ItemResponse? item = _service.GetByID(id);
-        return item is null ? NotFound($"No item with ID {id} was found.") : Ok(item);
+        return $"No item with ID {id} was found.";
     }
 }

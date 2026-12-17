@@ -1,10 +1,12 @@
-namespace UnitTests;
+namespace UnitTests.Services;
 
 using API.DTOs;
 using API.Factories;
 using API.Models;
 using API.Repositories;
 using API.Services;
+
+using Bogoware.Monads;
 
 using Moq;
 
@@ -55,11 +57,11 @@ public class LocationServiceTests
         LocationService service = new LocationService(_mock.Object);
 
         // When
-        LocationResponse? response = service.GetByID(id);
+        Maybe<LocationResponse> response = service.GetByID(id);
 
         // Then
-        Assert.NotNull(response);
-        Assert.Equal(id, response.ID);
+        Assert.NotNull(response.Value);
+        Assert.Equal(id, response.Value.ID);
     }
 
     [Fact]
@@ -71,10 +73,10 @@ public class LocationServiceTests
         LocationService service = new LocationService(_mock.Object);
 
         // When
-        LocationResponse? response = service.GetByID(id);
+        Maybe<LocationResponse> response = service.GetByID(id);
 
         // Then
-        Assert.Null(response);
+        Assert.Null(response.Value);
     }
 
 }

@@ -11,3 +11,8 @@ public record WarehouseResponse
 
     public required ICollection<LocationResponse> Locations { get; init; }
 }
+
+public record WarehouseRequest
+{
+
+}

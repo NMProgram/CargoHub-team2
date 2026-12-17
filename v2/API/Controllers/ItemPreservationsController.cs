@@ -5,43 +5,36 @@ using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
 
-[ApiController]
 [Route("api/preservations")]
-public class ItemPreservationsController : ControllerBase
+public class ItemPreservationsController : APIController<ItemPreservationRequest, ItemPreservationResponse>
 {
-    private readonly IItemPreservationService _preservations;
     private readonly IItemService _items;
 
-    public ItemPreservationsController(IItemPreservationService preservations, IItemService items)
+    public ItemPreservationsController(IItemPreservationService preservations, IItemService items) : base(preservations)
     {
-        _preservations = preservations;
         _items = items;
-    }
-
-    [HttpGet]
-    public IActionResult GetAll()
-    {
-        ICollection<ItemPreservationResponse> preservations = _preservations.GetAll();
-        return preservations.Count == 0 ? NoContent() : Ok(preservations);
-    }
-
-    [HttpGet("{id:int}")]
-    public IActionResult GetByID(int id)
-    {
-        ItemPreservationResponse? preservation = _preservations.GetByID(id);
-        return preservation is null ? NotFound($"No preservation method with ID {id} was found.") : Ok(preservation);
     }
 
     [HttpGet("{id:int}/items")]
     public IActionResult GetItemsWithPreservation(int id)
     {
-        ItemPreservationResponse? preservation = _preservations.GetByID(id);
-        if (preservation is null)
+        IActionResult result = GetByID(id);
+        if (result is NotFoundObjectResult)
         {
-            return NotFound($"No preservation method with ID {id} was found.");
+            return result;
         }
 
         ICollection<ItemResponse> items = _items.GetByPreservation(id);
-        return items.Count == 0 ? NoContent() : Ok(items);
+        return ToResponse(items);
+    }
+
+    protected override int GetID(ItemPreservationResponse response)
+    {
+        return response.ID;
+    }
+
+    protected override string GetNotFoundError(int id)
+    {
+        return $"No preservation method with ID {id} was found.";
     }
 }

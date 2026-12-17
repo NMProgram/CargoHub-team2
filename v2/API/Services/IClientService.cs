@@ -2,8 +2,6 @@ namespace API.Services;
 
 using API.DTOs;
 
-public interface IClientService
+public interface IClientService : IAPIService<ClientRequest, ClientResponse>
 {
-    ICollection<ClientResponse> GetAll();
-    ClientResponse? GetByID(int id);
 }

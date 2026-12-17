@@ -5,50 +5,36 @@ using API.Services;
 
 using Microsoft.AspNetCore.Mvc;
 
-[ApiController]
-[Route("/api/packagings")]
-public class ItemPackagingsController : ControllerBase
+[Route("api/packagings")]
+public class ItemPackagingsController : APIController<ItemPackagingRequest, ItemPackagingResponse>
 {
-    private readonly IItemPackagingService _packaging;
     private readonly IItemService _items;
 
-    public ItemPackagingsController(IItemPackagingService packaging, IItemService items)
+    public ItemPackagingsController(IItemPackagingService packaging, IItemService items) : base(packaging)
     {
-        _packaging = packaging;
         _items = items;
-    }
-
-    [HttpGet]
-    public IActionResult GetAll()
-    {
-        ICollection<ItemPackagingResponse> results = _packaging.GetAll();
-        return HandleCollection(results);
-    }
-
-    [HttpGet("{id:int}")]
-    public IActionResult GetByID(int id)
-    {
-        ItemPackagingResponse? result = _packaging.GetByID(id);
-        return result is null ? PackagingNotFound(id) : Ok(result);
     }
 
     [HttpGet("{id:int}/items")]
     public IActionResult GetItemsWithPackaging(int id)
     {
-        ItemPackagingResponse? packaging = _packaging.GetByID(id);
-        if (packaging is null)
+        IActionResult result = GetByID(id);
+        if (result is NotFoundObjectResult)
         {
-            return PackagingNotFound(id);
+            return result;
         }
 
         ICollection<ItemResponse> items = _items.GetByPackaging(id);
-        return HandleCollection(items);
+        return ToResponse(items);
     }
 
-    private NotFoundObjectResult PackagingNotFound(int id) => NotFound($"No packaging with ID {id} was found.");
-
-    private IActionResult HandleCollection<T>(ICollection<T> collection)
+    protected override int GetID(ItemPackagingResponse response)
     {
-        return collection.Count == 0 ? NoContent() : Ok(collection);
+        return response.ID;
+    }
+
+    protected override string GetNotFoundError(int id)
+    {
+        return $"No packaging with ID {id} was found.";
     }
 }

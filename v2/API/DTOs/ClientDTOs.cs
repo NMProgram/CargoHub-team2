@@ -7,3 +7,8 @@ public record ClientResponse
     public int ContactID { get; init; }
     public required string Name { get; init; }
 }
+
+public record ClientRequest
+{
+
+}

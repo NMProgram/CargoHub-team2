@@ -5,6 +5,8 @@ using API.Factories;
 using API.Models;
 using API.Repositories;
 
+using Bogoware.Monads;
+
 public class ItemPreservationService : IItemPreservationService
 {
     private readonly IRepository<ItemPreservation> _repo;
@@ -14,14 +16,29 @@ public class ItemPreservationService : IItemPreservationService
         _repo = repo;
     }
 
+    public Result<ItemPreservationResponse> Create(ItemPreservationRequest request)
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool DeleteByID(int id)
+    {
+        throw new NotImplementedException();
+    }
+
     public ICollection<ItemPreservationResponse> GetAll()
     {
         return [.. _repo.FindAll().Select(ItemPreservationFactory.ToResponse)];
     }
 
-    public ItemPreservationResponse? GetByID(int id)
+    public Maybe<ItemPreservationResponse> GetByID(int id)
     {
         ItemPreservation? preserve = _repo.FindFirst(preserve => preserve.ID == id);
         return preserve is null ? null : ItemPreservationFactory.ToResponse(preserve);
+    }
+
+    public Result<ItemPreservationResponse> UpdateByID(int id, ItemPreservationRequest request)
+    {
+        throw new NotImplementedException();
     }
 }

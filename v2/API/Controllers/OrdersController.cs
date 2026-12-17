@@ -3,30 +3,19 @@ namespace API.Controllers;
 using API.DTOs;
 using API.Services;
 
-using Microsoft.AspNetCore.Mvc;
-
-[ApiController]
-[Route("api/[controller]")]
-public class OrdersController : ControllerBase
+public class OrdersController : APIController<OrderRequest, OrderResponse>
 {
-    private readonly IOrderService _service;
-
-    public OrdersController(IOrderService service)
+    public OrdersController(IOrderService service) : base(service)
     {
-        _service = service;
     }
 
-    [HttpGet]
-    public IActionResult GetAll()
+    protected override int GetID(OrderResponse response)
     {
-        ICollection<OrderResponse> orders = _service.GetAll();
-        return orders.Count == 0 ? NoContent() : Ok(orders);
+        return response.ID;
     }
 
-    [HttpGet("{id:int}")]
-    public IActionResult GetByID(int id)
+    protected override string GetNotFoundError(int id)
     {
-        OrderResponse? order = _service.GetByID(id);
-        return order is null ? NotFound($"No order with ID {id} was found.") : Ok(order);
+        return $"No order with ID {id} was found.";
     }
 }

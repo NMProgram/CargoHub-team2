@@ -3,30 +3,19 @@ namespace API.Controllers;
 using API.DTOs;
 using API.Services;
 
-using Microsoft.AspNetCore.Mvc;
-
-[ApiController]
-[Route("api/[controller]")]
-public class ClientsController : ControllerBase
+public class ClientsController : APIController<ClientRequest, ClientResponse>
 {
-    private readonly IClientService _service;
-
-    public ClientsController(IClientService service)
+    public ClientsController(IClientService service) : base(service)
     {
-        _service = service;
     }
 
-    [HttpGet]
-    public ActionResult<ClientResponse> GetAll()
+    protected override int GetID(ClientResponse response)
     {
-        ICollection<ClientResponse> clients = _service.GetAll();
-        return clients.Count == 0 ? NoContent() : Ok(clients);
+        return response.ID;
     }
 
-    [HttpGet("{id:int}")]
-    public ActionResult<ClientResponse> GetByID(int id)
+    protected override string GetNotFoundError(int id)
     {
-        ClientResponse? client = _service.GetByID(id);
-        return client is null ? NotFound($"No client with ID {id} was found.") : Ok(client);
+        return $"No client with ID {id} was found.";
     }
 }

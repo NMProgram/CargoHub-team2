@@ -1,10 +1,12 @@
-namespace UnitTests;
+namespace UnitTests.Services;
 
 using API.DTOs;
 using API.Factories;
 using API.Models;
 using API.Repositories;
 using API.Services;
+
+using Bogoware.Monads;
 
 using Moq;
 
@@ -56,11 +58,11 @@ public class SupplierServiceTests
         SupplierService service = new SupplierService(_mock.Object);
 
         // when
-        SupplierResponse? result = service.GetByID(id);
+        Maybe<SupplierResponse> result = service.GetByID(id);
 
         // then
-        Assert.NotNull(result);
-        Assert.Equal(id, result.ID);
+        Assert.NotNull(result.Value);
+        Assert.Equal(id, result.Value.ID);
 
     }
 
@@ -74,10 +76,10 @@ public class SupplierServiceTests
         SupplierService service = new SupplierService(_mock.Object);
 
         // when
-        SupplierResponse? result = service.GetByID(id);
+        Maybe<SupplierResponse> result = service.GetByID(id);
 
         // then
-        Assert.Null(result);
+        Assert.True(result.IsNone);
     }
 
 }

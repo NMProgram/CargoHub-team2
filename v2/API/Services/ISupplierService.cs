@@ -2,9 +2,7 @@ namespace API.Services;
 
 using API.DTOs;
 
-public interface ISupplierService
+public interface ISupplierService : IAPIService<SupplierRequest, SupplierResponse>
 {
-    ICollection<SupplierResponse> GetAll();
-    SupplierResponse? GetByID(int id);
-
+    
 }

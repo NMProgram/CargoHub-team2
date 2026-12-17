@@ -1,10 +1,12 @@
-﻿namespace UnitTests;
+﻿namespace UnitTests.Services;
 
 using API.DTOs;
 using API.Factories;
 using API.Models;
 using API.Repositories;
 using API.Services;
+
+using Bogoware.Monads;
 
 using Moq;
 
@@ -51,11 +53,11 @@ public class ItemServiceTests
         ItemService service = new ItemService(_mock.Object);
 
         // When
-        ItemResponse? result = service.GetByID(id);
+        Maybe<ItemResponse> result = service.GetByID(id);
 
         // Then
-        Assert.NotNull(result);
-        Assert.Equal(id, result.ID);
+        Assert.NotNull(result.Value);
+        Assert.Equal(id, result.Value.ID);
     }
 
     [Fact]
@@ -67,10 +69,10 @@ public class ItemServiceTests
         ItemService service = new ItemService(_mock.Object);
 
         // When
-        ItemResponse? result = service.GetByID(id);
+        Maybe<ItemResponse> result = service.GetByID(id);
 
         // Then
-        Assert.Null(result);
+        Assert.True(result.IsNone);
     }
 
     [Fact]
