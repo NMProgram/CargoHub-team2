@@ -1,10 +1,11 @@
 namespace API.Controllers;
 
-using Microsoft.AspNetCore.Mvc;
 using API.DTOs;
 using API.Services;
 
 using Bogoware.Monads;
+
+using Microsoft.AspNetCore.Mvc;
 
 public class SuppliersController : APIController<SupplierRequest, SupplierResponse>
 {
