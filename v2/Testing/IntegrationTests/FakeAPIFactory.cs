@@ -216,6 +216,15 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = offset,
         };
 
+        OrderItem orderitem = new OrderItem
+        {
+            Amount = 5,
+            UnitPrice = 5.99,
+            Order = order,
+            Item = item
+
+        };
+
         ctx.Clients.AddRange(client);
         ctx.Warehouses.AddRange(warehouse, warehouseNoLocations);
         ctx.Locations.AddRange(location);
@@ -225,9 +234,11 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         ctx.Addresses.AddRange(address, address2);
         ctx.Contacts.AddRange(contact);
         ctx.Suppliers.AddRange(supplier);
-        order.Items.Add(item);
+
+        order.OrderItems.Add(orderitem);
         ctx.Items.AddRange(item);
         ctx.Orders.AddRange(order);
+
         ctx.SaveChanges();
     }
 }
