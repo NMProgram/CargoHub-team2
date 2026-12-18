@@ -1,6 +1,6 @@
 namespace API.DTOs;
 
-public class SupplierResponse
+public record SupplierResponse
 {
     public int ID { get; init; }
     public required AddressResponse Address { get; init; }
