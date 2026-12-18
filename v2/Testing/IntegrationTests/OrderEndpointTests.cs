@@ -96,7 +96,7 @@ public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
         // then
         Assert.Equal(HttpStatusCode.NotFound, result.StatusCode);
-        
+
     }
 
     [Theory]
@@ -128,6 +128,6 @@ public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
         // then
         Assert.Equal(HttpStatusCode.NotFound, result.StatusCode);
-        
+
     }
 }
