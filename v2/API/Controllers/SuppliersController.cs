@@ -27,6 +27,6 @@ public class SuppliersController : APIController<SupplierRequest, SupplierRespon
     public IActionResult GetAllSupplierItems(int id)
     {
         Maybe<SupplierResponse> supplier = Service.GetByID(id);
-        return supplier.Match<IActionResult>(some => some.Items.Count == 0 ? NoContent() : Ok(some.Items), () => NotFound(GetNotFoundError(id)));
+        return supplier.Match<IActionResult>(some => ToResponse(some.Items), () => NotFound(GetNotFoundError(id)));
     }
 }
