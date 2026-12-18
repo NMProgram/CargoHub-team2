@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 
 using Moq;
 
+
 public class SupplierControllerTests
 {
     private readonly Mock<ISupplierService> _mock = new Mock<ISupplierService>();
@@ -75,6 +76,58 @@ public class SupplierControllerTests
         // then
         Assert.IsType<NotFoundObjectResult?>(response);
 
+    }
+
+    [Fact]
+    public void GetAllSupplieritems_ReturnOK()
+    {
+        // given
+        int id = 1;
+        ItemResponse[] items = [ItemFactory.ToResponse(ItemFactory.SummerSprinkles), ItemFactory.ToResponse(ItemFactory.KhaKaiSoep)];
+        SupplierResponse supplier = SupplierFactory.WithItems(items);
+        _mock.Setup(s => s.GetByID(id)).Returns(supplier);
+
+        SuppliersController ctr = new SuppliersController(_mock.Object);
+
+        // when
+        IActionResult result = ctr.GetAllSupplierItems(id);
+
+        // then
+        OkObjectResult httpresponse = Assert.IsType<OkObjectResult>(result);
+        Assert.Equal(items, httpresponse.Value);
+
+    }
+
+    [Fact]
+    public void GetAllSupplieritems_ReturnNoContent()
+    {
+        // given
+        int id = 1;
+        SupplierResponse supplier = SupplierFactory.WithItems([]);
+        _mock.Setup(s => s.GetByID(id)).Returns(supplier);
+        SuppliersController ctr = new SuppliersController(_mock.Object);
+
+        // when
+        IActionResult response = ctr.GetAllSupplierItems(id);
+
+        // then
+        Assert.IsType<NoContentResult>(response);
+
+    }
+
+    [Fact]
+    public void GetAllSupplieritems_ReturnNotFound()
+    {
+        // given
+        int id = 1;
+        _mock.Setup(s => s.GetByID(id)).Returns((SupplierResponse?)null);
+        SuppliersController ctr = new SuppliersController(_mock.Object);
+
+        // when
+        IActionResult response = ctr.GetAllSupplierItems(id);
+
+        // then
+        Assert.IsType<NotFoundObjectResult>(response);
     }
 
 

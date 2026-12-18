@@ -45,7 +45,6 @@ public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpResponseMessage response = await client.GetAsync($"{SuppliersURL}/{id}");
         SupplierResponse? supplier = await response.Content.ReadFromJsonAsync<SupplierResponse>();
 
-
         // then
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.NotNull(supplier);
@@ -55,7 +54,6 @@ public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
     [Theory]
     [InlineData(999)]
-
     public async Task GetByID_NotExist(int id)
     {
         // given
@@ -63,6 +61,37 @@ public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
         // when
         HttpResponseMessage response = await client.GetAsync($"{SuppliersURL}/{id}");
+
+        // then
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData(1)]
+    public async Task GetSupplierItems_Exists(int id)
+    {
+        // given
+        HttpClient client = _factory.CreateClient();
+
+        // when
+        HttpResponseMessage response = await client.GetAsync($"{SuppliersURL}/{id}/items");
+        ICollection<ItemResponse>? items = await response.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
+
+        //then
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.NotNull(items);
+        Assert.NotEmpty(items);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task GetSupplierItems_SupplierNotFound(int id)
+    {
+        // given
+        HttpClient client = _factory.CreateClient();
+
+        // when
+        HttpResponseMessage response = await client.GetAsync($"{SuppliersURL}/{id}/items");
 
         // then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);

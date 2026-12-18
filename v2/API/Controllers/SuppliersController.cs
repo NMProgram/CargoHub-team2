@@ -3,6 +3,10 @@ namespace API.Controllers;
 using API.DTOs;
 using API.Services;
 
+using Bogoware.Monads;
+
+using Microsoft.AspNetCore.Mvc;
+
 public class SuppliersController : APIController<SupplierRequest, SupplierResponse>
 {
     public SuppliersController(ISupplierService service) : base(service)
@@ -17,5 +21,12 @@ public class SuppliersController : APIController<SupplierRequest, SupplierRespon
     protected override string GetNotFoundError(int id)
     {
         return $"No supplier with ID {id} was found.";
+    }
+
+    [HttpGet("{id:int}/items")]
+    public IActionResult GetAllSupplierItems(int id)
+    {
+        Maybe<SupplierResponse> supplier = Service.GetByID(id);
+        return supplier.Match<IActionResult>(some => ToResponse(some.Items), () => NotFound(GetNotFoundError(id)));
     }
 }

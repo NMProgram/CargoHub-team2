@@ -19,7 +19,7 @@ public class SupplierServiceTests
     {
         // given
         ICollection<Supplier> suppliers = [SupplierFactory.ExampleSupplier1, SupplierFactory.ExampleSupplier2];
-        _mock.Setup(s => s.FindAll()).Returns(suppliers);
+        _mock.Setup(s => s.FindAll(s => s.Items)).Returns(suppliers);
         SupplierService service = new SupplierService(_mock.Object);
 
         // when
@@ -36,7 +36,7 @@ public class SupplierServiceTests
     public void GetAll_ReturnsEmpty()
     {
         // given 
-        _mock.Setup(s => s.FindAll()).Returns([]);
+        _mock.Setup(s => s.FindAll(s => s.Items)).Returns([]);
         SupplierService service = new SupplierService(_mock.Object);
 
         // when
@@ -54,7 +54,7 @@ public class SupplierServiceTests
         // given
         int id = 2;
         Supplier supplier = SupplierFactory.ExampleSupplier2;
-        _mock.Setup(s => s.FindFirst(s => s.ID == id)).Returns(supplier);
+        _mock.Setup(s => s.FindFirst(supplier => supplier.ID == id, s => s.Items)).Returns(supplier);
         SupplierService service = new SupplierService(_mock.Object);
 
         // when
@@ -72,7 +72,7 @@ public class SupplierServiceTests
     {
         // given
         int id = 1;
-        _mock.Setup(s => s.FindFirst(s => s.ID == It.IsAny<int>())).Returns((Supplier?)null);
+        _mock.Setup(s => s.FindFirst(supplier => supplier.ID == id, s => s.Items)).Returns((Supplier?)null);
         SupplierService service = new SupplierService(_mock.Object);
 
         // when
@@ -81,4 +81,5 @@ public class SupplierServiceTests
         // then
         Assert.True(result.IsNone);
     }
+
 }
