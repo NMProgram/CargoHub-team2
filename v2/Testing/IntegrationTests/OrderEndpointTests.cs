@@ -68,7 +68,7 @@ public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
     [Theory]
     [InlineData(1)]
-    public async Task GetOrderItems_ReturnsOK(int id)
+    public async Task GetItems_ReturnsOK(int id)
     {
         // given
         HttpClient client = _factory.CreateClient();
@@ -82,5 +82,52 @@ public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         Assert.NotNull(items);
         Assert.NotEmpty(items);
 
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task GetItems_NotFound(int id)
+    {
+        // given
+        HttpClient client = _factory.CreateClient();
+
+        // when
+        HttpResponseMessage result = await client.GetAsync($"{OrdersURL}/{id}/items");
+
+        // then
+        Assert.Equal(HttpStatusCode.NotFound, result.StatusCode);
+        
+    }
+
+    [Theory]
+    [InlineData(1)]
+    public async Task GetOrderItems_ReturnsOK(int id)
+    {
+        // given
+        HttpClient client = _factory.CreateClient();
+
+        // when
+        HttpResponseMessage result = await client.GetAsync($"{OrdersURL}/{id}/orderitems");
+        ICollection<OrderItemResponse>? orderitems = await result.Content.ReadFromJsonAsync<ICollection<OrderItemResponse>>();
+
+        // then
+        Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+        Assert.NotNull(orderitems);
+        Assert.NotEmpty(orderitems);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task GetOrderItems_NotFound(int id)
+    {
+        // given
+        HttpClient client = _factory.CreateClient();
+
+        // when
+        HttpResponseMessage result = await client.GetAsync($"{OrdersURL}/{id}/orderitems");
+
+        // then
+        Assert.Equal(HttpStatusCode.NotFound, result.StatusCode);
+        
     }
 }
