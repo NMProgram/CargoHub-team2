@@ -1,5 +1,6 @@
 namespace API.Controllers;
 
+using System.Xml.Serialization;
 
 using API.DTOs;
 using API.Services;
@@ -25,10 +26,16 @@ public class OrdersController : APIController<OrderRequest, OrderResponse>
     }
 
     [HttpGet("{id:int}/items")]
+    public IActionResult GetItems(int id)
+    {
+        Maybe<OrderResponse> order = Service.GetByID(id);
+        return order.Match<IActionResult>(some => ToResponse(some.Items), () => NotFound(GetNotFoundError(id)));
+    }
+
+    [HttpGet("{id:int}/orderitems")]
     public IActionResult GetOrderItems(int id)
     {
         Maybe<OrderResponse> order = Service.GetByID(id);
-        return order.Match<IActionResult>(some => some.Items.Count == 0 ? NoContent() : Ok(some.Items), () => NotFound(GetNotFoundError(id)));
-
+        return order.Match<IActionResult>(some => ToResponse(some.OrderItems), () => NotFound(GetNotFoundError(id)));
     }
 }
