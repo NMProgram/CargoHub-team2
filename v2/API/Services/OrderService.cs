@@ -37,7 +37,6 @@ public class OrderService : IOrderService
         Order? result = _repo.FindFirst(order => order.ID == id, o => o.Items);
         return result is not null ? OrderFactory.ToResponse(result) : null;
     }
-    // should not be nullable according to teacher, check this out
 
     public Result<OrderResponse> UpdateByID(int id, OrderRequest request)
     {

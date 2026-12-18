@@ -75,8 +75,6 @@ public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
         // when
         HttpResponseMessage result = await client.GetAsync($"{OrdersURL}/{id}/items");
-        Console.WriteLine($"RESULT CONTENTTTTT: {result.Content}");
-        Console.WriteLine($"RESULT STATUSCODEEE: {result.StatusCode}");
         ICollection<ItemResponse>? items = await result.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
 
         // then
