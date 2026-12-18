@@ -1,7 +1,5 @@
 namespace API.DTOs;
 
-using API.Models;
-
 public record OrderItemResponse
 {
     public int OrderID {get; init;}
