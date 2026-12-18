@@ -123,7 +123,6 @@ public class OrderControllersTests
         IActionResult result = ctr.GetItems(order.ID);
 
         // then
-        Assert.NotNull(result);
         Assert.IsType<NoContentResult>(result);
     }
 
