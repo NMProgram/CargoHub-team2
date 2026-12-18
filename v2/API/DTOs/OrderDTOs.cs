@@ -13,6 +13,7 @@ public record OrderResponse
     public required string CustomerPONumber { get; init; }
     public string? ShippingNotes { get; init; }
     public ICollection<ItemResponse> Items { get; init; } = [];
+    public ICollection<OrderItemResponse> OrderItems {get; init;} = [];
 
 }
 
