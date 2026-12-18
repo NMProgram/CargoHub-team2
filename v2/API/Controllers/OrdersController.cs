@@ -1,7 +1,5 @@
 namespace API.Controllers;
 
-using System.Xml.Serialization;
-
 using API.DTOs;
 using API.Services;
 
