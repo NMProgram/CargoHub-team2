@@ -1,4 +1,4 @@
-namespace API.Services;
+namespace API.Errors;
 
 using Bogoware.Monads;
 

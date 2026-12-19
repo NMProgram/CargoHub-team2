@@ -1,5 +1,6 @@
 namespace API.Controllers;
 
+using API.Errors;
 using API.Services;
 
 using Bogoware.Monads;

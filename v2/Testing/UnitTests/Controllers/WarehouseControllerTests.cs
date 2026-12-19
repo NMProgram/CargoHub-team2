@@ -2,6 +2,7 @@ namespace UnitTests.Controllers;
 
 using API.Controllers;
 using API.DTOs;
+using API.Errors;
 using API.Factories;
 using API.Services;
 

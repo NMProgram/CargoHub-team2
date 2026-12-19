@@ -1,6 +1,7 @@
 namespace UnitTests.Services;
 
 using API.DTOs;
+using API.Errors;
 using API.Factories;
 using API.Models;
 using API.Repositories;

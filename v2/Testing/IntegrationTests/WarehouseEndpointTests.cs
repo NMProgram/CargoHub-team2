@@ -123,7 +123,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         await _factory.ResetDatabase();
         WarehouseRequest req = new WarehouseRequest
         {
-            Name = "Name2", 
+            Name = "Name2",
             Code = "XXX-XXX",
             AddressID = Guid.Parse("00000000-0000-0000-0000-000000000003"),
             ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001")
@@ -153,7 +153,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         await _factory.ResetDatabase();
         WarehouseRequest req = new WarehouseRequest
         {
-            Name = name, 
+            Name = name,
             Code = code,
             AddressID = addressID,
             ContactID = contactID
@@ -181,7 +181,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         await _factory.ResetDatabase();
         WarehouseRequest req = new WarehouseRequest
         {
-            Name = name, 
+            Name = name,
             Code = "XXX-XXX",
             AddressID = addressID,
             ContactID = contactID
