@@ -1,84 +1,84 @@
 [
     {
-        "ID": 1,
+        "ID": "00000000-0000-0000-0000-000000000001",
         "Name": "Aardappelen, groente en fruit",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-23T22:38:58Z"
     },
     {
-        "ID": 2,
+        "ID": "00000000-0000-0000-0000-000000000002",
         "Name": "Bier en wijn",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-05T19:25:32Z"
     },
     {
-        "ID": 3,
+        "ID": "00000000-0000-0000-0000-000000000003",
         "Name": "Brood en gebak",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-29T21:09:14Z"
     },
     {
-        "ID": 4,
-        "Name": "Conserven, soepen, sauzen, oliën",
+        "ID": "00000000-0000-0000-0000-000000000004",
+        "Name": "Conserven, soepen, sauzen, oli\u00ebn",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-06T07:51:45Z"
     },
     {
-        "ID": 5,
+        "ID": "00000000-0000-0000-0000-000000000005",
         "Name": "Diepvries",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-26T05:22:23Z"
     },
     {
-        "ID": 6,
+        "ID": "00000000-0000-0000-0000-000000000006",
         "Name": "Frisdrank en sappen",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-08T04:03:43Z"
     },
     {
-        "ID": 7,
+        "ID": "00000000-0000-0000-0000-000000000007",
         "Name": "Huishouden en dieren",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-20T19:57:35Z"
     },
     {
-        "ID": 8,
+        "ID": "00000000-0000-0000-0000-000000000008",
         "Name": "Koek, snoep, chocolade en chips",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-05T07:41:27Z"
     },
     {
-        "ID": 9,
+        "ID": "00000000-0000-0000-0000-000000000009",
         "Name": "Koffie en thee",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-30T10:06:56Z"
     },
     {
-        "ID": 10,
+        "ID": "00000000-0000-0000-0000-00000000000a",
         "Name": "Vega en plantaardig",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-29T06:03:58Z"
     },
     {
-        "ID": 11,
+        "ID": "00000000-0000-0000-0000-00000000000b",
         "Name": "Verse maaltijden en gemak",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-04T17:04:19Z"
     },
     {
-        "ID": 12,
+        "ID": "00000000-0000-0000-0000-00000000000c",
         "Name": "Vlees, vis en vega",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-22T19:17:56Z"
     },
     {
-        "ID": 13,
+        "ID": "00000000-0000-0000-0000-00000000000d",
         "Name": "Vleeswaren, kaas en tapas",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-08T00:47:36Z"
     },
     {
-        "ID": 14,
+        "ID": "00000000-0000-0000-0000-00000000000e",
         "Name": "Zuivel, boter en eieren",
         "CreatedAt": "2025-08-01T15:30:26Z",
         "UpdatedAt": "2025-08-13T04:21:58Z"
