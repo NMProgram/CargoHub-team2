@@ -21,7 +21,7 @@ public class OrderService : IOrderService
         throw new NotImplementedException();
     }
 
-    public bool DeleteByID(int id)
+    public bool DeleteByID(Guid id)
     {
         throw new NotImplementedException();
     }
@@ -32,13 +32,13 @@ public class OrderService : IOrderService
         return [.. _repo.FindAll().Select(OrderFactory.ToResponse)];
     }
 
-    public Maybe<OrderResponse> GetByID(int id)
+    public Maybe<OrderResponse> GetByID(Guid id)
     {
         Order? result = _repo.FindFirst(order => order.ID == id);
         return result is not null ? OrderFactory.ToResponse(result) : null;
     }
 
-    public Result<OrderResponse> UpdateByID(int id, OrderRequest request)
+    public Result<OrderResponse> UpdateByID(Guid id, OrderRequest request)
     {
         throw new NotImplementedException();
     }
