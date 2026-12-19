@@ -5,6 +5,8 @@ using API.DTOs;
 using API.Factories;
 using API.Services;
 
+using Bogoware.Monads;
+
 using Microsoft.AspNetCore.Mvc;
 
 using Moq;
@@ -133,5 +135,42 @@ public class WarehouseControllersTests
 
         // Then
         Assert.IsType<NoContentResult>(result);
+    }
+
+    [Fact]
+    public void Create_Success_ReturnsCreatedWithResponse()
+    {
+        // Setup
+        WarehouseResponse warehouse = WarehouseFactory.ToResponse(WarehouseFactory.ExampleWarehouse1);
+        _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Success(warehouse));
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Create(It.IsAny<WarehouseRequest>());
+
+        // Then
+        CreatedAtActionResult response = Assert.IsType<CreatedAtActionResult>(result);
+        Assert.Equal(warehouse, response.Value);
+    }
+
+    [Fact]
+    public void Create_Failed_ReturnsBadRequest()
+    {
+        // Setup
+        _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Failure<WarehouseResponse>("Error"));
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Create(It.IsAny<WarehouseRequest>());
+
+        // Then
+        BadRequestObjectResult response = Assert.IsType<BadRequestObjectResult>(result);
+        Assert.IsType<LogicError>(response.Value);
     }
 }
