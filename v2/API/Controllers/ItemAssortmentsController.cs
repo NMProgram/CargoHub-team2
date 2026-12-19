@@ -15,8 +15,8 @@ public class ItemAssortmentsController : APIController<ItemAssortmentRequest, It
         _items = items;
     }
 
-    [HttpGet("{id:int}/items")]
-    public IActionResult GetItemsWithAssortment(int id)
+    [HttpGet("{id:Guid}/items")]
+    public IActionResult GetItemsWithAssortment(Guid id)
     {
         IActionResult result = GetByID(id);
         if (result is NotFoundObjectResult)
@@ -28,12 +28,12 @@ public class ItemAssortmentsController : APIController<ItemAssortmentRequest, It
         return ToResponse(items);
     }
 
-    protected override int GetID(ItemAssortmentResponse response)
+    protected override Guid GetID(ItemAssortmentResponse response)
     {
         return response.ID;
     }
 
-    protected override string GetNotFoundError(int id)
+    protected override string GetNotFoundError(Guid id)
     {
         return $"No assortment with ID {id} was found.";
     }

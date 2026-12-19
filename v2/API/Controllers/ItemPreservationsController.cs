@@ -15,8 +15,8 @@ public class ItemPreservationsController : APIController<ItemPreservationRequest
         _items = items;
     }
 
-    [HttpGet("{id:int}/items")]
-    public IActionResult GetItemsWithPreservation(int id)
+    [HttpGet("{id:Guid}/items")]
+    public IActionResult GetItemsWithPreservation(Guid id)
     {
         IActionResult result = GetByID(id);
         if (result is NotFoundObjectResult)
@@ -28,12 +28,12 @@ public class ItemPreservationsController : APIController<ItemPreservationRequest
         return ToResponse(items);
     }
 
-    protected override int GetID(ItemPreservationResponse response)
+    protected override Guid GetID(ItemPreservationResponse response)
     {
         return response.ID;
     }
 
-    protected override string GetNotFoundError(int id)
+    protected override string GetNotFoundError(Guid id)
     {
         return $"No preservation method with ID {id} was found.";
     }

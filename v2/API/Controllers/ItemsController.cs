@@ -10,12 +10,12 @@ public class ItemsController : APIController<ItemRequest, ItemResponse>
 
     }
 
-    protected override int GetID(ItemResponse response)
+    protected override Guid GetID(ItemResponse response)
     {
         return response.ID;
     }
 
-    protected override string GetNotFoundError(int id)
+    protected override string GetNotFoundError(Guid id)
     {
         return $"No item with ID {id} was found.";
     }
