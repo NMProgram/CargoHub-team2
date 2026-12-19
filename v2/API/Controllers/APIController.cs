@@ -37,7 +37,7 @@ public abstract class APIController<TRequest, TResponse> : ControllerBase
         Result<TResponse> result = Service.Create(request);
         return result.Match<IActionResult>(
             success => CreatedAtAction(nameof(GetByID), new { id = GetID(success) }, success),
-            failure: BadRequest
+            failure: err => err is ConflictError conflict ? Conflict(conflict) : BadRequest(err)
         );
     }
 
@@ -48,7 +48,7 @@ public abstract class APIController<TRequest, TResponse> : ControllerBase
         Result<TResponse> result = Service.UpdateByID(id, request);
         return result.Match<IActionResult>(
             success => found.IsSome ? Ok(success) : CreatedAtAction(nameof(GetByID), new { id = GetID(success) }, success),
-            failure: BadRequest
+            failure: err => err is ConflictError conflict ? Conflict(conflict) : BadRequest(err)
         );
     }
 
