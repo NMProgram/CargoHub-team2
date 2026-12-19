@@ -157,7 +157,7 @@ public class WarehouseControllersTests
     }
 
     [Fact]
-    public void Create_Failed_ReturnsBadRequest()
+    public void Create_LogicalError_ReturnsBadRequest()
     {
         // Setup
         _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
@@ -172,5 +172,23 @@ public class WarehouseControllersTests
         // Then
         BadRequestObjectResult response = Assert.IsType<BadRequestObjectResult>(result);
         Assert.IsType<LogicError>(response.Value);
+    }
+
+    [Fact]
+    public void Create_ConflictError_ReturnsConflict()
+    {
+        // Setup
+        _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Failure<WarehouseResponse>(new ConflictError("Error")));
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Create(It.IsAny<WarehouseRequest>());
+
+        // Then
+        ConflictObjectResult response = Assert.IsType<ConflictObjectResult>(result);
+        Assert.IsType<ConflictError>(response.Value);
     }
 }
