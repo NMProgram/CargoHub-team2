@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace API.Migrations
 {
     [DbContext(typeof(CargoHubDbContext))]
-    [Migration("20261209121326_AddLocations")]
-    partial class AddLocations
+    [Migration("20261219052121_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -835,7 +835,7 @@ namespace API.Migrations
                         .IsRequired();
 
                     b.HasOne("API.Models.Order", "Order")
-                        .WithMany()
+                        .WithMany("OrderItems")
                         .HasForeignKey("OrderID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1033,6 +1033,8 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Order", b =>
                 {
+                    b.Navigation("OrderItems");
+
                     b.Navigation("Shipments");
                 });
 
