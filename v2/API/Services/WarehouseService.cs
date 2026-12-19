@@ -22,16 +22,28 @@ public class WarehouseService : IWarehouseService
 
     public Result<WarehouseResponse> Create(WarehouseRequest request)
     {
+        bool addressInUse = _warehouses.FindFirst(w => w.AddressID == request.AddressID) is not null;
+        if (addressInUse)
+        {
+            return Result.Failure<WarehouseResponse>(new ConflictError($"Address `{request.AddressID}` is already in use."));
+        }
+
+        bool nameExists = _warehouses.FindFirst(w => w.Name.ToLower() == request.Name.ToLower()) is not null;
+        if (nameExists)
+        {
+            return Result.Failure<WarehouseResponse>(new ConflictError($"A warehouse with the name `{request.Name}` already exists."));
+        }
+
         Address? address = _addresses.FindFirst(a => a.ID == request.AddressID);
         if (address is null)
         {
-            return Result.Failure<WarehouseResponse>($"No Address with ID {request.AddressID} exists.");
+            return Result.Failure<WarehouseResponse>($"No Address with ID `{request.AddressID}` exists.");
         }
 
         Contact? contact = _contacts.FindFirst(c => c.ID == request.ContactID);
         if (contact is null)
         {
-            return Result.Failure<WarehouseResponse>($"No Contact with ID {request.ContactID} exists.");
+            return Result.Failure<WarehouseResponse>($"No Contact with ID `{request.ContactID}` exists.");
         }
 
         Warehouse warehouse = new Warehouse
