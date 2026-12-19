@@ -11,7 +11,7 @@ public static class Seeder
         await using var scope = app.Services.CreateAsyncScope();
         var ctx = scope.ServiceProvider.GetRequiredService<CargoHubDbContext>();
         await ctx.Database.EnsureDeletedAsync();
-        await ctx.Database.EnsureCreatedAsync();
+        await ctx.Database.MigrateAsync();
 
         HandleSeeding(ctx.Addresses, "addresses");
         HandleSeeding(ctx.Contacts, "contacts");
@@ -51,6 +51,7 @@ public static class Seeder
     {
         await using var scope = app.Services.CreateAsyncScope();
         var ctx = scope.ServiceProvider.GetRequiredService<CargoHubDbContext>();
+        await ctx.Database.EnsureDeletedAsync();
         await ctx.Database.MigrateAsync();
     }
 

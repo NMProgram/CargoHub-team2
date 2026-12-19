@@ -34,8 +34,8 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
 
     [Theory]
-    [InlineData(1)]
-    public async Task GetByID_Found_ReturnsOKWithWarehouse(int id)
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetByID_Found_ReturnsOKWithWarehouse(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -52,8 +52,8 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
 
     [Theory]
-    [InlineData(-1)]
-    public async Task GetByID_NotFound_ReturnsNotFound(int id)
+    [InlineData("00000000-0000-0000-0000-000000000000")]
+    public async Task GetByID_NotFound_ReturnsNotFound(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -66,8 +66,8 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     }
 
     [Theory]
-    [InlineData(1)]
-    public async Task GetLocations_FoundWarehouseWithLocations_ReturnsLocations(int id)
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetLocations_FoundWarehouseWithLocations_ReturnsLocations(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -83,8 +83,8 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     }
 
     [Theory]
-    [InlineData(-1)]
-    public async Task GetLocations_WarehouseNotFound_ReturnsNotFoundWithError(int id)
+    [InlineData("00000000-0000-0000-0000-000000000000")]
+    public async Task GetLocations_WarehouseNotFound_ReturnsNotFoundWithError(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -99,8 +99,8 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     }
 
     [Theory]
-    [InlineData(2)]
-    public async Task GetLocations_NoLocations_ReturnsNoContent(int id)
+    [InlineData("00000000-0000-0000-0000-000000000002")]
+    public async Task GetLocations_NoLocations_ReturnsNoContent(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();

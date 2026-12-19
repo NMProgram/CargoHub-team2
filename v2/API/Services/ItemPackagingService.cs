@@ -21,7 +21,7 @@ public class ItemPackagingService : IItemPackagingService
         throw new NotImplementedException();
     }
 
-    public bool DeleteByID(int id)
+    public bool DeleteByID(Guid id)
     {
         throw new NotImplementedException();
     }
@@ -31,13 +31,13 @@ public class ItemPackagingService : IItemPackagingService
         return [.. _repo.FindAll().Select(ItemPackagingFactory.ToResponse)];
     }
 
-    public Maybe<ItemPackagingResponse> GetByID(int id)
+    public Maybe<ItemPackagingResponse> GetByID(Guid id)
     {
         ItemPackaging? packaging = _repo.FindFirst(p => p.ID == id);
         return packaging is null ? null : ItemPackagingFactory.ToResponse(packaging);
     }
 
-    public Result<ItemPackagingResponse> UpdateByID(int id, ItemPackagingRequest request)
+    public Result<ItemPackagingResponse> UpdateByID(Guid id, ItemPackagingRequest request)
     {
         throw new NotImplementedException();
     }

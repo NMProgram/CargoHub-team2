@@ -15,8 +15,8 @@ public class ItemPackagingsController : APIController<ItemPackagingRequest, Item
         _items = items;
     }
 
-    [HttpGet("{id:int}/items")]
-    public IActionResult GetItemsWithPackaging(int id)
+    [HttpGet("{id:Guid}/items")]
+    public IActionResult GetItemsWithPackaging(Guid id)
     {
         IActionResult result = GetByID(id);
         if (result is NotFoundObjectResult)
@@ -28,12 +28,12 @@ public class ItemPackagingsController : APIController<ItemPackagingRequest, Item
         return ToResponse(items);
     }
 
-    protected override int GetID(ItemPackagingResponse response)
+    protected override Guid GetID(ItemPackagingResponse response)
     {
         return response.ID;
     }
 
-    protected override string GetNotFoundError(int id)
+    protected override string GetNotFoundError(Guid id)
     {
         return $"No packaging with ID {id} was found.";
     }

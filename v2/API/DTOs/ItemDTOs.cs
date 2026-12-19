@@ -2,7 +2,7 @@ namespace API.DTOs;
 
 public record ItemResponse
 {
-    public required int ID { get; init; }
+    public required Guid ID { get; init; }
     public required string Description { get; init; }
     public required string Barcode { get; init; }
     public required string ModelNumber { get; init; }

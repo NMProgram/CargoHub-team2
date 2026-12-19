@@ -33,8 +33,8 @@ public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     }
 
     [Theory]
-    [InlineData(1)]
-    public async Task GetByID_Found_ReturnsOKWithPackaging(int id)
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetByID_Found_ReturnsOKWithPackaging(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -50,8 +50,8 @@ public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     }
 
     [Theory]
-    [InlineData(-1)]
-    public async Task GetByID_NotFound_ReturnsOKWithPackaging(int id)
+    [InlineData("00000000-0000-0000-0000-000000000000")]
+    public async Task GetByID_NotFound_ReturnsOKWithPackaging(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -64,8 +64,8 @@ public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     }
 
     [Theory]
-    [InlineData(1)]
-    public async Task GetItemsWithPackaging_FoundPackagingWithItems_ReturnsOKWithItems(int id)
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetItemsWithPackaging_FoundPackagingWithItems_ReturnsOKWithItems(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -82,8 +82,8 @@ public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     }
 
     [Theory]
-    [InlineData(-1)]
-    public async Task GetItemsWithPackaging_PackagingNotFound_ReturnsNotFoundWithError(int id)
+    [InlineData("00000000-0000-0000-0000-000000000000")]
+    public async Task GetItemsWithPackaging_PackagingNotFound_ReturnsNotFoundWithError(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -98,8 +98,8 @@ public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     }
 
     [Theory]
-    [InlineData(2)]
-    public async Task GetItemsWithPackaging_PackagingWithNoItems_ReturnsNoContent(int id)
+    [InlineData("00000000-0000-0000-0000-000000000002")]
+    public async Task GetItemsWithPackaging_PackagingWithNoItems_ReturnsNoContent(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();

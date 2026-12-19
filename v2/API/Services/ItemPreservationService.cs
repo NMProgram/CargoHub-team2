@@ -21,7 +21,7 @@ public class ItemPreservationService : IItemPreservationService
         throw new NotImplementedException();
     }
 
-    public bool DeleteByID(int id)
+    public bool DeleteByID(Guid id)
     {
         throw new NotImplementedException();
     }
@@ -31,13 +31,13 @@ public class ItemPreservationService : IItemPreservationService
         return [.. _repo.FindAll().Select(ItemPreservationFactory.ToResponse)];
     }
 
-    public Maybe<ItemPreservationResponse> GetByID(int id)
+    public Maybe<ItemPreservationResponse> GetByID(Guid id)
     {
         ItemPreservation? preserve = _repo.FindFirst(preserve => preserve.ID == id);
         return preserve is null ? null : ItemPreservationFactory.ToResponse(preserve);
     }
 
-    public Result<ItemPreservationResponse> UpdateByID(int id, ItemPreservationRequest request)
+    public Result<ItemPreservationResponse> UpdateByID(Guid id, ItemPreservationRequest request)
     {
         throw new NotImplementedException();
     }

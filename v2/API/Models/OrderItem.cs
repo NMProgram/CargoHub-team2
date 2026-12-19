@@ -2,8 +2,8 @@ namespace API.Models;
 
 public class OrderItem
 {
-    public int OrderID { get; init; }
-    public int ItemID { get; init; }
+    public Guid OrderID { get; init; }
+    public Guid ItemID { get; init; }
     public int Amount { get; init; }
     public double UnitPrice { get; init; }
 

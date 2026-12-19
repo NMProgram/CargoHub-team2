@@ -51,7 +51,7 @@ public class WarehouseServiceTests
     public void GetByID_Warehouse_ReturnsWarehouseWithID()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         Warehouse expected = new Warehouse { ID = id, Code = "ABC-XYZ", Name = "Jumbo Den Haag", Address = AddressFactory.ExampleAddress1, Contact = ContactFactory.ExampleContact1 };
         _mock.Setup(r => r.FindFirst(warehouse => warehouse.ID == id, w => w.Address, w => w.Contact, w => w.Locations)).Returns(expected);
         WarehouseService service = new WarehouseService(_mock.Object);
@@ -68,7 +68,7 @@ public class WarehouseServiceTests
     public void GetByID_NoWarehouse_ReturnsNull()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         _mock.Setup(r => r.FindFirst(warehouse => warehouse.ID == id, w => w.Address, w => w.Contact, w => w.Locations)).Returns((Warehouse?)null);
         WarehouseService service = new WarehouseService(_mock.Object);
 

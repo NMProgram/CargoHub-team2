@@ -21,7 +21,7 @@ public class LocationService : ILocationService
         throw new NotImplementedException();
     }
 
-    public bool DeleteByID(int id)
+    public bool DeleteByID(Guid id)
     {
         throw new NotImplementedException();
     }
@@ -32,13 +32,13 @@ public class LocationService : ILocationService
         return [.. _repo.FindAll().Select(LocationFactory.ToResponse)];
     }
 
-    public Maybe<LocationResponse> GetByID(int id)
+    public Maybe<LocationResponse> GetByID(Guid id)
     {
         Location? result = _repo.FindFirst(location => location.ID == id);
         return result is not null ? LocationFactory.ToResponse(result) : null;
     }
 
-    public Result<LocationResponse> UpdateByID(int id, LocationRequest request)
+    public Result<LocationResponse> UpdateByID(Guid id, LocationRequest request)
     {
         throw new NotImplementedException();
     }
