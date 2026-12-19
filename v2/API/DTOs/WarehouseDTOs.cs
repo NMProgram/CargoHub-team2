@@ -24,8 +24,8 @@ public record WarehouseRequest
     [MinLength(3)]
     public required string Name { get; init; }
 
-    public required int AddressID { get; init; }
+    public required Guid AddressID { get; init; }
 
-    public required int ContactID { get; init; }
+    public required Guid ContactID { get; init; }
 }
 

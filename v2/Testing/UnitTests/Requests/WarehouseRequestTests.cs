@@ -10,8 +10,8 @@ public class WarehouseRequestTests
     {
         Name = "Jumbo LLC",
         Code = "AHC-YFS",
-        AddressID = 1,
-        ContactID = 1,
+        AddressID = Guid.NewGuid(),
+        ContactID = Guid.NewGuid(),
     };
 
     public static IList<ValidationResult> Validate<TRequest>(TRequest request)
