@@ -1,14 +1,10 @@
 namespace IntegrationTests;
 
-using System.ComponentModel.DataAnnotations;
 using System.Net;
 using System.Net.Http.Json;
 
 using API;
-using API.Data;
 using API.DTOs;
-
-using Microsoft.Extensions.DependencyInjection;
 
 public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 {
