@@ -50,9 +50,9 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         DateTimeOffset offset = new DateTime(2025, 8, 20, 0, 0, 0, kind: DateTimeKind.Utc);
         Warehouse warehouse = new Warehouse
         {
-            ID = 1,
-            AddressID = 1,
-            ContactID = 1,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
+            AddressID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
+            ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
             Code = "ABC-DEF",
             Name = "Jumbo Rotterdam",
             CreatedAt = DateTimeOffset.UnixEpoch,
@@ -61,9 +61,9 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         Warehouse warehouseNoLocations = new Warehouse
         {
-            ID = 2,
-            AddressID = 2,
-            ContactID = 1,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000002"),
+            AddressID = Guid.Parse("00000000-0000-0000-0000-000000000002"),
+            ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
             Code = "ABC-DEF",
             Name = "Jumbo Rotterdam",
             CreatedAt = DateTimeOffset.UnixEpoch,
@@ -72,8 +72,8 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         Location location = new Location
         {
-            ID = 1,
-            WarehouseID = 1,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
+            WarehouseID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
             Code = "VGH-AMB-B12-R6-B7",
             Name = "Zone B, Aisle 2, Rack 4",
             CreatedAt = DateTimeOffset.UnixEpoch,
@@ -82,7 +82,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         ItemPackaging packaging = new ItemPackaging
         {
-            ID = 1,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
             Name = "Single",
             CreatedAt = offset,
             UpdatedAt = offset
@@ -90,7 +90,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         ItemPackaging packagingWithNoItems = new ItemPackaging
         {
-            ID = 2,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000002"),
             Name = "Multipack",
             CreatedAt = offset,
             UpdatedAt = offset
@@ -98,7 +98,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         ItemPreservation preservation = new ItemPreservation
         {
-            ID = 1,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
             Name = "Diepvries",
             CreatedAt = offset,
             UpdatedAt = offset
@@ -106,7 +106,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         ItemPreservation preservationWithNoItems = new ItemPreservation
         {
-            ID = 2,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000002"),
             Name = "Houdbaar",
             CreatedAt = offset,
             UpdatedAt = offset
@@ -114,7 +114,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         ItemAssortment assortment = new ItemAssortment
         {
-            ID = 1,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
             Name = "Aardappelen, groente en fruit",
             CreatedAt = offset,
             UpdatedAt = offset
@@ -122,7 +122,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         ItemAssortment assortmentWithNoItems = new ItemAssortment
         {
-            ID = 2,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000002"),
             Name = "Bier en wijn",
             CreatedAt = offset,
             UpdatedAt = offset
@@ -130,7 +130,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         Address address = new Address
         {
-            ID = 1,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
             StreetAddress = "Leusderweg 152",
             City = "Amersfoort",
             ZipCode = "9704WL",
@@ -142,7 +142,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         Address address2 = new Address
         {
-            ID = 2,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000002"),
             StreetAddress = "Wiekslag 261",
             City = "Amersfoort",
             ZipCode = "8911EW",
@@ -154,7 +154,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         Contact contact = new Contact
         {
-            ID = 1,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
             Name = "Thomas Spruyt",
             PhoneNumber = "(0252) 880957",
             EmailAddress = "heerkenssofia@koninklijke.com",
@@ -163,7 +163,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         };
         Supplier supplier = new Supplier
         {
-            ID = 1,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
             Address = address,
             Contact = contact,
             Name = "FrieslandCampina Nederland B.V.",
@@ -174,7 +174,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         Item item = new Item
         {
-            ID = 1,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
             Packaging = packaging,
             Preservation = preservation,
             Assortment = assortment,
@@ -192,9 +192,9 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         Client client = new Client
         {
-            ID = 1,
-            AddressID = 1,
-            ContactID = 1,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
+            AddressID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
+            ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
             Name = "Jumbo Jobstraat",
             CreatedAt = offset,
             UpdatedAt = offset,
@@ -202,7 +202,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         Order order = new Order
         {
-            ID = 1,
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
             IsShipped = false,
             OrderDate = offset,
             RequestDate = offset,
