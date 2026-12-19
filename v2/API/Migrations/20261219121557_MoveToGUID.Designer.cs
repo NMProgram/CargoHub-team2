@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace API.Migrations
 {
     [DbContext(typeof(CargoHubDbContext))]
-    [Migration("20261219052121_Initial")]
-    partial class Initial
+    [Migration("20261219121557_MoveToGUID")]
+    partial class MoveToGUID
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,11 +27,9 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Address", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("City")
                         .IsRequired()
@@ -66,17 +64,15 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Client", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("uuid");
 
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                    b.Property<Guid>("AddressID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("AddressID")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("ContactID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ContactID")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -100,11 +96,9 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Contact", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -130,11 +124,11 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Inventory", b =>
                 {
-                    b.Property<int>("ItemID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ItemID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("LocationID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("LocationID")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -163,14 +157,12 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Item", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("uuid");
 
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
-
-                    b.Property<int>("AssortmentID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("AssortmentID")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Barcode")
                         .IsRequired()
@@ -193,14 +185,14 @@ namespace API.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("PackagingID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("PackagingID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("PreservationID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("PreservationID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("SupplierID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("SupplierID")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("SupplierSKU")
                         .IsRequired()
@@ -227,11 +219,9 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.ItemAssortment", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -250,11 +240,9 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.ItemPackaging", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -273,11 +261,9 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.ItemPreservation", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -296,11 +282,9 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Location", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Code")
                         .IsRequired()
@@ -316,8 +300,8 @@ namespace API.Migrations
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("WarehouseID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("WarehouseID")
+                        .HasColumnType("uuid");
 
                     b.HasKey("ID");
 
@@ -328,17 +312,15 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Order", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("uuid");
 
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                    b.Property<Guid>("BillToClientID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("BillToClientID")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("ClientID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ClientID")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -356,8 +338,8 @@ namespace API.Migrations
                     b.Property<DateTimeOffset>("RequestDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("ShipToClientID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ShipToClientID")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("ShippingNotes")
                         .HasColumnType("text");
@@ -365,8 +347,8 @@ namespace API.Migrations
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("WarehouseID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("WarehouseID")
+                        .HasColumnType("uuid");
 
                     b.HasKey("ID");
 
@@ -383,11 +365,11 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.OrderItem", b =>
                 {
-                    b.Property<int>("OrderID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("OrderID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("ItemID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ItemID")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("Amount")
                         .HasColumnType("integer");
@@ -404,11 +386,9 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.PaymentType", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -421,11 +401,9 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Role", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -444,11 +422,9 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Shipment", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("CarrierName")
                         .IsRequired()
@@ -460,17 +436,17 @@ namespace API.Migrations
                     b.Property<bool>("IsIncoming")
                         .HasColumnType("boolean");
 
-                    b.Property<int>("MethodID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("MethodID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("OrderID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("OrderID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("PaymentTypeID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("PaymentTypeID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("StatusID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("StatusID")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("TimeShipped")
                         .HasColumnType("timestamp with time zone");
@@ -493,11 +469,11 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.ShipmentItem", b =>
                 {
-                    b.Property<int>("ShipmentID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ShipmentID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("ItemID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ItemID")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("Amount")
                         .HasColumnType("integer");
@@ -511,11 +487,9 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.ShipmentStatus", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -528,11 +502,9 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.ShippingMethod", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -545,17 +517,15 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Supplier", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("uuid");
 
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                    b.Property<Guid>("AddressID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("AddressID")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("ContactID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ContactID")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -583,23 +553,21 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Transfer", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("FromLocationID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("FromLocationID")
+                        .HasColumnType("uuid");
 
                     b.Property<bool>("IsScheduled")
                         .HasColumnType("boolean");
 
-                    b.Property<int>("ToLocationID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ToLocationID")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -615,11 +583,11 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.TransferItem", b =>
                 {
-                    b.Property<int>("TransferID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("TransferID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("ItemID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ItemID")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("Amount")
                         .HasColumnType("integer");
@@ -633,11 +601,9 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.User", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("APIKey")
                         .IsRequired()
@@ -656,11 +622,11 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.UserRole", b =>
                 {
-                    b.Property<int>("RoleID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("RoleID")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("UserID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("UserID")
+                        .HasColumnType("uuid");
 
                     b.HasKey("RoleID", "UserID");
 
@@ -671,21 +637,19 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Warehouse", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("uuid");
 
-                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
-
-                    b.Property<int>("AddressID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("AddressID")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("ContactID")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ContactID")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -835,7 +799,7 @@ namespace API.Migrations
                         .IsRequired();
 
                     b.HasOne("API.Models.Order", "Order")
-                        .WithMany("OrderItems")
+                        .WithMany()
                         .HasForeignKey("OrderID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1033,8 +997,6 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Models.Order", b =>
                 {
-                    b.Navigation("OrderItems");
-
                     b.Navigation("Shipments");
                 });
 
