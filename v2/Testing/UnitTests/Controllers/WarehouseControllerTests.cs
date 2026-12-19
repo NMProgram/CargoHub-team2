@@ -74,7 +74,7 @@ public class WarehouseControllersTests
         WarehousesController controller = new WarehousesController(_mock.Object);
 
         // When
-        IActionResult response = controller.GetByID(999);
+        IActionResult response = controller.GetByID(Guid.NewGuid());
 
         // Then
         Assert.IsType<NotFoundObjectResult>(response);
@@ -106,7 +106,7 @@ public class WarehouseControllersTests
     public void GetAllLocations_WarehouseNotFound_ReturnsNotFoundWithError()
     {
         // Setup
-        int id = -1;
+        Guid id = Guid.NewGuid();
         _mock.Setup(w => w.GetByID(id)).Returns((WarehouseResponse?)null);
 
         // Given

@@ -34,8 +34,8 @@ public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
 
     [Theory]
-    [InlineData(1)]
-    public async Task GetByID_Found_ReturnsOKWithOrder(int id)
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetByID_Found_ReturnsOKWithOrder(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -52,8 +52,8 @@ public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
 
     [Theory]
-    [InlineData(-1)]
-    public async Task GetByID_NotFound_ReturnsNotFound(int id)
+    [InlineData("00000000-0000-0000-0000-000000000000")]
+    public async Task GetByID_NotFound_ReturnsNotFound(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();

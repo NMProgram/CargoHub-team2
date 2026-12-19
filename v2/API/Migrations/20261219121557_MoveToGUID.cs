@@ -6,10 +6,8 @@ using System;
 
 using Microsoft.EntityFrameworkCore.Migrations;
 
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-
 /// <inheritdoc />
-public partial class Initial : Migration
+public partial class MoveToGUID : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -18,8 +16,7 @@ public partial class Initial : Migration
             name: "Addresses",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
                 StreetAddress = table.Column<string>(type: "text", nullable: false),
                 City = table.Column<string>(type: "text", nullable: false),
                 ZipCode = table.Column<string>(type: "text", nullable: false),
@@ -37,8 +34,7 @@ public partial class Initial : Migration
             name: "Contacts",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: false),
                 PhoneNumber = table.Column<string>(type: "text", nullable: false),
                 EmailAddress = table.Column<string>(type: "text", nullable: true),
@@ -54,8 +50,7 @@ public partial class Initial : Migration
             name: "ItemAssortments",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: false),
                 CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                 UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
@@ -69,8 +64,7 @@ public partial class Initial : Migration
             name: "ItemPackagings",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: false),
                 CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                 UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
@@ -84,8 +78,7 @@ public partial class Initial : Migration
             name: "ItemPreservations",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: false),
                 CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                 UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
@@ -99,8 +92,7 @@ public partial class Initial : Migration
             name: "PaymentTypes",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: false)
             },
             constraints: table =>
@@ -112,8 +104,7 @@ public partial class Initial : Migration
             name: "Roles",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: false),
                 CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                 UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
@@ -127,8 +118,7 @@ public partial class Initial : Migration
             name: "ShipmentStatuses",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: false)
             },
             constraints: table =>
@@ -140,8 +130,7 @@ public partial class Initial : Migration
             name: "ShippingMethods",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: false)
             },
             constraints: table =>
@@ -153,8 +142,7 @@ public partial class Initial : Migration
             name: "Users",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
                 APIKey = table.Column<string>(type: "text", nullable: false),
                 CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                 UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
@@ -168,10 +156,9 @@ public partial class Initial : Migration
             name: "Clients",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
-                AddressID = table.Column<int>(type: "integer", nullable: false),
-                ContactID = table.Column<int>(type: "integer", nullable: false),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
+                AddressID = table.Column<Guid>(type: "uuid", nullable: false),
+                ContactID = table.Column<Guid>(type: "uuid", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: false),
                 CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                 UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
@@ -197,10 +184,9 @@ public partial class Initial : Migration
             name: "Suppliers",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
-                AddressID = table.Column<int>(type: "integer", nullable: false),
-                ContactID = table.Column<int>(type: "integer", nullable: false),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
+                AddressID = table.Column<Guid>(type: "uuid", nullable: false),
+                ContactID = table.Column<Guid>(type: "uuid", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: false),
                 Reference = table.Column<string>(type: "text", nullable: false),
                 CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
@@ -227,10 +213,9 @@ public partial class Initial : Migration
             name: "Warehouses",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
-                AddressID = table.Column<int>(type: "integer", nullable: false),
-                ContactID = table.Column<int>(type: "integer", nullable: false),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
+                AddressID = table.Column<Guid>(type: "uuid", nullable: false),
+                ContactID = table.Column<Guid>(type: "uuid", nullable: false),
                 Code = table.Column<string>(type: "text", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: false),
                 CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
@@ -257,8 +242,8 @@ public partial class Initial : Migration
             name: "UserRoles",
             columns: table => new
             {
-                UserID = table.Column<int>(type: "integer", nullable: false),
-                RoleID = table.Column<int>(type: "integer", nullable: false)
+                UserID = table.Column<Guid>(type: "uuid", nullable: false),
+                RoleID = table.Column<Guid>(type: "uuid", nullable: false)
             },
             constraints: table =>
             {
@@ -281,12 +266,11 @@ public partial class Initial : Migration
             name: "Items",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
-                PackagingID = table.Column<int>(type: "integer", nullable: false),
-                PreservationID = table.Column<int>(type: "integer", nullable: false),
-                AssortmentID = table.Column<int>(type: "integer", nullable: false),
-                SupplierID = table.Column<int>(type: "integer", nullable: false),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
+                PackagingID = table.Column<Guid>(type: "uuid", nullable: false),
+                PreservationID = table.Column<Guid>(type: "uuid", nullable: false),
+                AssortmentID = table.Column<Guid>(type: "uuid", nullable: false),
+                SupplierID = table.Column<Guid>(type: "uuid", nullable: false),
                 Description = table.Column<string>(type: "text", nullable: false),
                 Barcode = table.Column<string>(type: "text", nullable: false),
                 ModelNumber = table.Column<string>(type: "text", nullable: false),
@@ -330,9 +314,8 @@ public partial class Initial : Migration
             name: "Locations",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
-                WarehouseID = table.Column<int>(type: "integer", nullable: false),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
+                WarehouseID = table.Column<Guid>(type: "uuid", nullable: false),
                 Code = table.Column<string>(type: "text", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: false),
                 CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
@@ -353,12 +336,11 @@ public partial class Initial : Migration
             name: "Orders",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
-                ClientID = table.Column<int>(type: "integer", nullable: false),
-                ShipToClientID = table.Column<int>(type: "integer", nullable: false),
-                BillToClientID = table.Column<int>(type: "integer", nullable: false),
-                WarehouseID = table.Column<int>(type: "integer", nullable: false),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
+                ClientID = table.Column<Guid>(type: "uuid", nullable: false),
+                ShipToClientID = table.Column<Guid>(type: "uuid", nullable: false),
+                BillToClientID = table.Column<Guid>(type: "uuid", nullable: false),
+                WarehouseID = table.Column<Guid>(type: "uuid", nullable: false),
                 IsShipped = table.Column<bool>(type: "boolean", nullable: false),
                 OrderDate = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                 RequestDate = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
@@ -400,8 +382,8 @@ public partial class Initial : Migration
             name: "Inventories",
             columns: table => new
             {
-                ItemID = table.Column<int>(type: "integer", nullable: false),
-                LocationID = table.Column<int>(type: "integer", nullable: false),
+                ItemID = table.Column<Guid>(type: "uuid", nullable: false),
+                LocationID = table.Column<Guid>(type: "uuid", nullable: false),
                 QuantityOnHand = table.Column<int>(type: "integer", nullable: false),
                 QuantityExpected = table.Column<int>(type: "integer", nullable: false),
                 QuantityOrdered = table.Column<int>(type: "integer", nullable: false),
@@ -430,10 +412,9 @@ public partial class Initial : Migration
             name: "Transfers",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
-                FromLocationID = table.Column<int>(type: "integer", nullable: false),
-                ToLocationID = table.Column<int>(type: "integer", nullable: false),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
+                FromLocationID = table.Column<Guid>(type: "uuid", nullable: false),
+                ToLocationID = table.Column<Guid>(type: "uuid", nullable: false),
                 IsScheduled = table.Column<bool>(type: "boolean", nullable: false),
                 CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                 UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
@@ -459,8 +440,8 @@ public partial class Initial : Migration
             name: "OrderItems",
             columns: table => new
             {
-                OrderID = table.Column<int>(type: "integer", nullable: false),
-                ItemID = table.Column<int>(type: "integer", nullable: false),
+                OrderID = table.Column<Guid>(type: "uuid", nullable: false),
+                ItemID = table.Column<Guid>(type: "uuid", nullable: false),
                 Amount = table.Column<int>(type: "integer", nullable: false),
                 UnitPrice = table.Column<double>(type: "double precision", nullable: false)
             },
@@ -485,12 +466,11 @@ public partial class Initial : Migration
             name: "Shipments",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn),
-                OrderID = table.Column<int>(type: "integer", nullable: false),
-                StatusID = table.Column<int>(type: "integer", nullable: false),
-                MethodID = table.Column<int>(type: "integer", nullable: false),
-                PaymentTypeID = table.Column<int>(type: "integer", nullable: false),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
+                OrderID = table.Column<Guid>(type: "uuid", nullable: false),
+                StatusID = table.Column<Guid>(type: "uuid", nullable: false),
+                MethodID = table.Column<Guid>(type: "uuid", nullable: false),
+                PaymentTypeID = table.Column<Guid>(type: "uuid", nullable: false),
                 TimeShipped = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                 IsIncoming = table.Column<bool>(type: "boolean", nullable: false),
                 CarrierName = table.Column<string>(type: "text", nullable: false),
@@ -530,8 +510,8 @@ public partial class Initial : Migration
             name: "TransferItems",
             columns: table => new
             {
-                TransferID = table.Column<int>(type: "integer", nullable: false),
-                ItemID = table.Column<int>(type: "integer", nullable: false),
+                TransferID = table.Column<Guid>(type: "uuid", nullable: false),
+                ItemID = table.Column<Guid>(type: "uuid", nullable: false),
                 Amount = table.Column<int>(type: "integer", nullable: false)
             },
             constraints: table =>
@@ -555,8 +535,8 @@ public partial class Initial : Migration
             name: "ShipmentItems",
             columns: table => new
             {
-                ShipmentID = table.Column<int>(type: "integer", nullable: false),
-                ItemID = table.Column<int>(type: "integer", nullable: false),
+                ShipmentID = table.Column<Guid>(type: "uuid", nullable: false),
+                ItemID = table.Column<Guid>(type: "uuid", nullable: false),
                 Amount = table.Column<int>(type: "integer", nullable: false)
             },
             constraints: table =>

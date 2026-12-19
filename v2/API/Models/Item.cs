@@ -2,11 +2,11 @@ namespace API.Models;
 
 public class Item
 {
-    public int ID { get; init; }
-    public int PackagingID { get; init; }
-    public int PreservationID { get; init; }
-    public int AssortmentID { get; init; }
-    public int SupplierID { get; init; }
+    public Guid ID { get; init; }
+    public Guid PackagingID { get; init; }
+    public Guid PreservationID { get; init; }
+    public Guid AssortmentID { get; init; }
+    public Guid SupplierID { get; init; }
     public string Description { get; init; } = string.Empty;
     public string Barcode { get; init; } = string.Empty;
     public string ModelNumber { get; init; } = string.Empty;

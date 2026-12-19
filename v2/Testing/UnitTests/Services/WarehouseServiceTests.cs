@@ -52,7 +52,7 @@ public class WarehouseServiceTests
     public void GetByID_Warehouse_ReturnsWarehouseWithID()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         Warehouse expected = new Warehouse { ID = id, Code = "ABC-XYZ", Name = "Jumbo Den Haag", Address = AddressFactory.ExampleAddress1, Contact = ContactFactory.ExampleContact1 };
         _warehouses.Setup(r => r.FindFirst(warehouse => warehouse.ID == id, w => w.Address, w => w.Contact, w => w.Locations)).Returns(expected);
         WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
@@ -69,7 +69,7 @@ public class WarehouseServiceTests
     public void GetByID_NoWarehouse_ReturnsNull()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         _warehouses.Setup(r => r.FindFirst(warehouse => warehouse.ID == id, w => w.Address, w => w.Contact, w => w.Locations)).Returns((Warehouse?)null);
         WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
 
@@ -88,8 +88,8 @@ public class WarehouseServiceTests
         {
             Name = "Name",
             Code = "XXX-XXX",
-            AddressID = 1,
-            ContactID = 1
+            AddressID = Guid.NewGuid(),
+            ContactID = Guid.NewGuid()
         };
 
         // Given
@@ -112,8 +112,8 @@ public class WarehouseServiceTests
         {
             Name = "Name",
             Code = "XXX-XXX",
-            AddressID = 1,
-            ContactID = 1
+            AddressID = Guid.NewGuid(),
+            ContactID = Guid.NewGuid()
         };
 
         _addresses.Setup(r => r.FindFirst(a => a.ID == request.AddressID))
@@ -140,8 +140,8 @@ public class WarehouseServiceTests
         {
             Name = "Name",
             Code = "XXX-XXX",
-            AddressID = 1,
-            ContactID = 1
+            AddressID = Guid.NewGuid(),
+            ContactID = Guid.NewGuid()
         };
 
         _addresses.Setup(r => r.FindFirst(a => a.ID == request.AddressID))

@@ -49,7 +49,7 @@ public class WarehouseService : IWarehouseService
         return WarehouseFactory.ToResponse(warehouse);
     }
 
-    public bool DeleteByID(int id)
+    public bool DeleteByID(Guid id)
     {
         throw new NotImplementedException();
     }
@@ -60,13 +60,13 @@ public class WarehouseService : IWarehouseService
         return [.. _warehouses.FindAll(w => w.Address, w => w.Contact, w => w.Locations).Select(WarehouseFactory.ToResponse)];
     }
 
-    public Maybe<WarehouseResponse> GetByID(int id)
+    public Maybe<WarehouseResponse> GetByID(Guid id)
     {
         Warehouse? result = _warehouses.FindFirst(warehouse => warehouse.ID == id, w => w.Address, w => w.Contact, w => w.Locations);
         return result is not null ? WarehouseFactory.ToResponse(result) : null;
     }
 
-    public Result<WarehouseResponse> UpdateByID(int id, WarehouseRequest request)
+    public Result<WarehouseResponse> UpdateByID(Guid id, WarehouseRequest request)
     {
         throw new NotImplementedException();
     }

@@ -9,12 +9,12 @@ public class OrdersController : APIController<OrderRequest, OrderResponse>
     {
     }
 
-    protected override int GetID(OrderResponse response)
+    protected override Guid GetID(OrderResponse response)
     {
         return response.ID;
     }
 
-    protected override string GetNotFoundError(int id)
+    protected override string GetNotFoundError(Guid id)
     {
         return $"No order with ID {id} was found.";
     }

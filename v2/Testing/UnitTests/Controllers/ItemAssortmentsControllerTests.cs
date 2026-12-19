@@ -51,7 +51,7 @@ public class ItemAssortmentsControllerTests
     public void GetByID_Found_ReturnsOkWithAssortment()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         ItemAssortmentResponse exp = ItemAssortmentFactory.ToResponse(ItemAssortmentFactory.GroenteEnFruit);
         _assortments.Setup(ass => ass.GetByID(id)).Returns(exp);
         ItemAssortmentsController ctr = new ItemAssortmentsController(_assortments.Object, _items.Object);
@@ -68,7 +68,7 @@ public class ItemAssortmentsControllerTests
     public void GetByID_NotFound_ReturnsNotFoundWithError()
     {
         // Given
-        int id = -1;
+        Guid id = Guid.NewGuid();
         _assortments.Setup(ass => ass.GetByID(id)).Returns((ItemAssortmentResponse?)null);
         ItemAssortmentsController ctr = new ItemAssortmentsController(_assortments.Object, _items.Object);
 
@@ -84,7 +84,7 @@ public class ItemAssortmentsControllerTests
     {
         // Setup
         ItemAssortmentResponse assortment = ItemAssortmentFactory.ToResponse(ItemAssortmentFactory.BierEnWijn);
-        int id = assortment.ID;
+        Guid id = assortment.ID;
         _assortments.Setup(a => a.GetByID(id)).Returns(assortment);
 
         ItemResponse[] items = [
@@ -108,7 +108,7 @@ public class ItemAssortmentsControllerTests
     public void GetItemsWithAssortment_NoAssortment_ReturnsNotFoundWithError()
     {
         // Setup
-        int id = -1;
+        Guid id = Guid.NewGuid();
         _assortments.Setup(a => a.GetByID(id)).Returns((ItemAssortmentResponse?)null);
 
         ItemResponse[] items = [
@@ -134,7 +134,7 @@ public class ItemAssortmentsControllerTests
     {
         // Setup
         ItemAssortmentResponse assortment = ItemAssortmentFactory.ToResponse(ItemAssortmentFactory.BierEnWijn);
-        int id = assortment.ID;
+        Guid id = assortment.ID;
         _assortments.Setup(a => a.GetByID(id)).Returns(assortment);
 
         _items.Setup(i => i.GetByAssortment(id)).Returns([]);

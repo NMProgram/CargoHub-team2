@@ -21,10 +21,10 @@ public static class OrderFactory
 
     public static Order ExampleOrder1 => new Order
     {
-        ID = 1,
-        ClientID = 1,
-        ShipToClientID = 1,
-        BillToClientID = 1,
+        ID = Guid.NewGuid(),
+        ClientID = Guid.NewGuid(),
+        ShipToClientID = Guid.NewGuid(),
+        BillToClientID = Guid.NewGuid(),
         IsShipped = false,
         OrderDate = DateTimeOffset.UtcNow,
         RequestDate = DateTimeOffset.UtcNow.AddDays(3),
@@ -36,10 +36,10 @@ public static class OrderFactory
 
     public static Order ExampleOrder2 => new Order
     {
-        ID = 2,
-        ClientID = 2,
-        ShipToClientID = 2,
-        BillToClientID = 2,
+        ID = Guid.NewGuid(),
+        ClientID = Guid.NewGuid(),
+        ShipToClientID = Guid.NewGuid(),
+        BillToClientID = Guid.NewGuid(),
         IsShipped = false,
         OrderDate = DateTimeOffset.UtcNow,
         RequestDate = DateTimeOffset.UtcNow.AddDays(4),

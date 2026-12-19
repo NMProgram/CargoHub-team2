@@ -2,9 +2,9 @@ namespace API.Models;
 
 public class Supplier
 {
-    public int ID { get; init; }
-    public int AddressID { get; init; }
-    public int ContactID { get; init; }
+    public Guid ID { get; init; }
+    public Guid AddressID { get; init; }
+    public Guid ContactID { get; init; }
     public required string Name { get; init; }
     public required string Reference { get; init; }
     public DateTimeOffset CreatedAt { get; init; }

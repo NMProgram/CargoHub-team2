@@ -15,7 +15,7 @@ public static class LocationFactory
 
     public static Location ExampleLocation1 => new Location
     {
-        ID = 1,
+        ID = Guid.NewGuid(),
         Code = "VGH-AMB-B12-R6-B7",
         Name = "Zone B, Aisle 2, Rack 4",
         CreatedAt = DateTimeOffset.UnixEpoch,
@@ -24,7 +24,7 @@ public static class LocationFactory
 
     public static Location ExampleLocation2 => new Location
     {
-        ID = 1,
+        ID = Guid.NewGuid(),
         Code = "VGH-AMB-B12-R6-B7",
         Name = "Zone B, Aisle 2, Rack 4",
         CreatedAt = DateTimeOffset.UnixEpoch,

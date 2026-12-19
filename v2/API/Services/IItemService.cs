@@ -4,7 +4,7 @@ using API.DTOs;
 
 public interface IItemService : IAPIService<ItemRequest, ItemResponse>
 {
-    ICollection<ItemResponse> GetByAssortment(int assortmentID);
-    ICollection<ItemResponse> GetByPackaging(int packagingID);
-    ICollection<ItemResponse> GetByPreservation(int preservationID);
+    ICollection<ItemResponse> GetByAssortment(Guid assortmentID);
+    ICollection<ItemResponse> GetByPackaging(Guid packagingID);
+    ICollection<ItemResponse> GetByPreservation(Guid preservationID);
 }

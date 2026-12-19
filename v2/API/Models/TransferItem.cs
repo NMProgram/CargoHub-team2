@@ -2,8 +2,8 @@ namespace API.Models;
 
 public class TransferItem
 {
-    public int TransferID { get; init; }
-    public int ItemID { get; init; }
+    public Guid TransferID { get; init; }
+    public Guid ItemID { get; init; }
     public int Amount { get; init; }
 
     public Transfer Transfer { get; init; } = null!;

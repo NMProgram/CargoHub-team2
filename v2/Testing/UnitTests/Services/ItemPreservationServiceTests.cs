@@ -48,7 +48,7 @@ public class ItemPreservationServiceTests
     public void GetByID_Found_ReturnsPreservationWithID()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         _mock.Setup(r => r.FindFirst(pres => pres.ID == id)).Returns(new ItemPreservation { ID = id });
         ItemPreservationService service = new ItemPreservationService(_mock.Object);
 
@@ -64,7 +64,7 @@ public class ItemPreservationServiceTests
     public void GetByID_NotFound_ReturnsNull()
     {
         // Given
-        int id = -1;
+        Guid id = Guid.NewGuid();
         _mock.Setup(r => r.FindFirst(pres => pres.ID == id)).Returns((ItemPreservation?)null);
         ItemPreservationService service = new ItemPreservationService(_mock.Object);
 
