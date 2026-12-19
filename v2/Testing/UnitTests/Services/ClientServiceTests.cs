@@ -51,7 +51,7 @@ public class ClientServiceTests
     public void GetByID_Client_ReturnsClientWithID()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         Client expected = new Client { ID = id, Name = "Jumbo Jacobstraat" };
         _mock.Setup(r => r.FindFirst(client => client.ID == id)).Returns(expected);
         ClientService service = new ClientService(_mock.Object);
@@ -68,7 +68,7 @@ public class ClientServiceTests
     public void GetByID_NoClient_ReturnsNull()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         _mock.Setup(r => r.FindFirst(client => client.ID == id)).Returns((Client?)null);
         ClientService service = new ClientService(_mock.Object);
 

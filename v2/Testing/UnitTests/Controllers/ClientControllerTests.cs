@@ -72,7 +72,7 @@ public class ClientControllersTests
         ClientsController controller = new ClientsController(_mock.Object);
 
         // When
-        IActionResult response = controller.GetByID(999);
+        IActionResult response = controller.GetByID(Guid.NewGuid());
 
         // Then
         Assert.IsType<NotFoundObjectResult>(response);
