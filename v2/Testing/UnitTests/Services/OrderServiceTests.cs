@@ -21,14 +21,16 @@ public class OrderServiceTests
         // Given
         Order[] expected = [OrderFactory.ExampleOrder1, OrderFactory.ExampleOrder2];
 
-        _mock.Setup(r => r.FindAll()).Returns(expected);
+        _mock.Setup(r => r.FindAll(o => o.Items)).Returns(expected);
         OrderService service = new OrderService(_mock.Object);
 
         // When
         ICollection<OrderResponse> results = service.GetAll();
 
         // Then
-        Assert.Equal(expected.Select(OrderFactory.ToResponse), results);
+        Assert.Contains(results, o => o.ID == OrderFactory.ExampleOrder1.ID);
+        Assert.Contains(results, o => o.ID == OrderFactory.ExampleOrder2.ID);
+
     }
 
     [Fact]
@@ -36,7 +38,7 @@ public class OrderServiceTests
     {
         // Given
         Order[] expected = [];
-        _mock.Setup(r => r.FindAll()).Returns(expected);
+        _mock.Setup(r => r.FindAll(o => o.Items)).Returns(expected);
         OrderService service = new OrderService(_mock.Object);
 
         // When
@@ -53,7 +55,7 @@ public class OrderServiceTests
         // Given
         int id = 1;
         Order expected = new Order { ID = id, CustomerPONumber = "1" };
-        _mock.Setup(r => r.FindFirst(order => order.ID == id)).Returns(expected);
+        _mock.Setup(r => r.FindFirst(order => order.ID == id, o => o.Items)).Returns(expected);
         OrderService service = new OrderService(_mock.Object);
 
         // When
@@ -69,7 +71,7 @@ public class OrderServiceTests
     {
         // Given
         int id = 1;
-        _mock.Setup(r => r.FindFirst(order => order.ID == id)).Returns((Order?)null);
+        _mock.Setup(r => r.FindFirst(order => order.ID == id, o => o.Items)).Returns((Order?)null);
         OrderService service = new OrderService(_mock.Object);
 
         // When

@@ -16,7 +16,9 @@ public static class OrderFactory
         OrderDate = order.OrderDate,
         RequestDate = order.RequestDate,
         CustomerPONumber = order.CustomerPONumber,
-        ShippingNotes = order.ShippingNotes
+        ShippingNotes = order.ShippingNotes,
+        Items = order.Items.Select(ItemFactory.ToResponse).ToArray(),
+        OrderItems = order.OrderItems.Select(OrderItemFactory.ToResponse).ToArray()
     };
 
     public static Order ExampleOrder1 => new Order
@@ -47,5 +49,31 @@ public static class OrderFactory
         ShippingNotes = "Some shipping notes",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
+    };
+    public static OrderResponse WithItems(ICollection<ItemResponse> items) => new OrderResponse
+    {
+        ID = 1,
+        ClientID = 1,
+        ShipToClientID = 1,
+        BillToClientID = 1,
+        IsShipped = false,
+        OrderDate = DateTimeOffset.UtcNow,
+        RequestDate = DateTimeOffset.UtcNow.AddDays(3),
+        CustomerPONumber = "01",
+        ShippingNotes = "Example notes for the shipment",
+        Items = items
+    };
+    public static OrderResponse WithOrderItems(ICollection<OrderItemResponse> orderitems) => new OrderResponse
+    {
+        ID = 1,
+        ClientID = 1,
+        ShipToClientID = 1,
+        BillToClientID = 1,
+        IsShipped = false,
+        OrderDate = DateTimeOffset.UtcNow,
+        RequestDate = DateTimeOffset.UtcNow.AddDays(3),
+        CustomerPONumber = "01",
+        ShippingNotes = "Example notes for the shipment",
+        OrderItems = orderitems
     };
 }

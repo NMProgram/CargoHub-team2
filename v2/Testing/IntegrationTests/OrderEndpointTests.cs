@@ -6,6 +6,7 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
+
 public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 {
     private const string OrdersURL = "http://localhost:5041/api/orders";
@@ -63,5 +64,70 @@ public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData(1)]
+    public async Task GetItems_ReturnsOK(int id)
+    {
+        // given
+        HttpClient client = _factory.CreateClient();
+
+        // when
+        HttpResponseMessage result = await client.GetAsync($"{OrdersURL}/{id}/items");
+        ICollection<ItemResponse>? items = await result.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
+
+        // then
+        Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+        Assert.NotNull(items);
+        Assert.NotEmpty(items);
+
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task GetItems_NotFound(int id)
+    {
+        // given
+        HttpClient client = _factory.CreateClient();
+
+        // when
+        HttpResponseMessage result = await client.GetAsync($"{OrdersURL}/{id}/items");
+
+        // then
+        Assert.Equal(HttpStatusCode.NotFound, result.StatusCode);
+
+    }
+
+    [Theory]
+    [InlineData(1)]
+    public async Task GetOrderItems_ReturnsOK(int id)
+    {
+        // given
+        HttpClient client = _factory.CreateClient();
+
+        // when
+        HttpResponseMessage result = await client.GetAsync($"{OrdersURL}/{id}/orderitems");
+        ICollection<OrderItemResponse>? orderitems = await result.Content.ReadFromJsonAsync<ICollection<OrderItemResponse>>();
+
+        // then
+        Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+        Assert.NotNull(orderitems);
+        Assert.NotEmpty(orderitems);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task GetOrderItems_NotFound(int id)
+    {
+        // given
+        HttpClient client = _factory.CreateClient();
+
+        // when
+        HttpResponseMessage result = await client.GetAsync($"{OrdersURL}/{id}/orderitems");
+
+        // then
+        Assert.Equal(HttpStatusCode.NotFound, result.StatusCode);
+
     }
 }
