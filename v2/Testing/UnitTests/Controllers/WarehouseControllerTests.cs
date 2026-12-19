@@ -2,8 +2,11 @@ namespace UnitTests.Controllers;
 
 using API.Controllers;
 using API.DTOs;
+using API.Errors;
 using API.Factories;
 using API.Services;
+
+using Bogoware.Monads;
 
 using Microsoft.AspNetCore.Mvc;
 
@@ -133,5 +136,60 @@ public class WarehouseControllersTests
 
         // Then
         Assert.IsType<NoContentResult>(result);
+    }
+
+    [Fact]
+    public void Create_Success_ReturnsCreatedWithResponse()
+    {
+        // Setup
+        WarehouseResponse warehouse = WarehouseFactory.ToResponse(WarehouseFactory.ExampleWarehouse1);
+        _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Success(warehouse));
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Create(It.IsAny<WarehouseRequest>());
+
+        // Then
+        CreatedAtActionResult response = Assert.IsType<CreatedAtActionResult>(result);
+        Assert.Equal(warehouse, response.Value);
+    }
+
+    [Fact]
+    public void Create_LogicalError_ReturnsBadRequest()
+    {
+        // Setup
+        _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Failure<WarehouseResponse>("Error"));
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Create(It.IsAny<WarehouseRequest>());
+
+        // Then
+        BadRequestObjectResult response = Assert.IsType<BadRequestObjectResult>(result);
+        Assert.IsType<LogicError>(response.Value);
+    }
+
+    [Fact]
+    public void Create_ConflictError_ReturnsConflict()
+    {
+        // Setup
+        _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Failure<WarehouseResponse>(new ConflictError("Error")));
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Create(It.IsAny<WarehouseRequest>());
+
+        // Then
+        ConflictObjectResult response = Assert.IsType<ConflictObjectResult>(result);
+        Assert.IsType<ConflictError>(response.Value);
     }
 }

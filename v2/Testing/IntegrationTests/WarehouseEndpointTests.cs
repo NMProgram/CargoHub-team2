@@ -111,4 +111,88 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         // Then
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
     }
+
+    [Fact]
+    public async Task Create_Success_ReturnsCreated()
+    {
+        // Setup
+        await _factory.ResetDatabase();
+        WarehouseRequest req = new WarehouseRequest
+        {
+            Name = "Name2",
+            Code = "XXX-XXX",
+            AddressID = Guid.Parse("00000000-0000-0000-0000-000000000003"),
+            ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001")
+        };
+
+
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.PostAsJsonAsync(WarehousesURL, req);
+        WarehouseResponse? added = await response.Content.ReadFromJsonAsync<WarehouseResponse>();
+
+        // Then
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        Assert.NotNull(added);
+        Assert.Equal(req.Name, added.Name);
+    }
+
+    [Theory]
+    [InlineData("Named", "InvalidCode", "00000000-0000-0000-0000-000000000003", "00000000-0000-0000-0000-000000000001")] // invalid code
+    [InlineData("Named", "XXX-XXX", "00000000-0000-0000-0000-000000000003", "00000000-0000-0000-0000-000000000000")] // invalid contact
+    [InlineData("Named", "XXX-XXX", "00000000-0000-0000-0000-000000000000", "00000000-0000-0000-0000-000000000001")] // invalid address
+    public async Task Create_LogicError_ReturnsBadRequest(string name, string code, Guid addressID, Guid contactID)
+    {
+        // Setup
+        await _factory.ResetDatabase();
+        WarehouseRequest req = new WarehouseRequest
+        {
+            Name = name,
+            Code = code,
+            AddressID = addressID,
+            ContactID = contactID
+        };
+
+
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.PostAsJsonAsync(WarehousesURL, req);
+        string? error = await response.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.NotNull(error);
+    }
+
+    [Theory]
+    [InlineData("Jumbo Rotterdam", "00000000-0000-0000-0000-000000000003", "00000000-0000-0000-0000-000000000001")] // duplicate name
+    [InlineData("Named", "00000000-0000-0000-0000-000000000001", "00000000-0000-0000-0000-000000000001")] // duplicate address
+    public async Task Create_ConflictError_ReturnsConflict(string name, Guid addressID, Guid contactID)
+    {
+        // Setup
+        await _factory.ResetDatabase();
+        WarehouseRequest req = new WarehouseRequest
+        {
+            Name = name,
+            Code = "XXX-XXX",
+            AddressID = addressID,
+            ContactID = contactID
+        };
+
+
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.PostAsJsonAsync(WarehousesURL, req);
+        string? error = await response.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.NotNull(error);
+    }
 }
