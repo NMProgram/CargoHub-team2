@@ -22,7 +22,7 @@ public static class ItemFactory
 
     public static Item SummerSprinkles => new Item
     {
-        ID = 1,
+        ID = Guid.NewGuid(),
         Description = "Jumbo Summer Sprinkles IJsjes 6 Stuks",
         Barcode = "4313291212776",
         ModelNumber = "VS-10414",
@@ -39,7 +39,7 @@ public static class ItemFactory
 
     public static Item KhaKaiSoep => new Item
     {
-        ID = 2,
+        ID = Guid.NewGuid(),
         Description = "Jumbo Tom Kha Kai Soep Verspakket 4-6 Personen",
         Barcode = "7411249035211",
         ModelNumber = "AO-12529",
