@@ -128,6 +128,7 @@ public class WarehouseServiceTests
 
         // Then
         Assert.True(response.IsFailure);
+        _addresses.Verify();
         _contacts.Verify(r => r.FindFirst(c => c.ID == request.ContactID), Times.Once());
         _warehouses.Verify(r => r.SaveChanges(), Times.Never());
     }
@@ -161,6 +162,66 @@ public class WarehouseServiceTests
         // Then
         Assert.True(response.IsSuccess);
         _warehouses.Verify();
+        _addresses.Verify();
+        _contacts.Verify();
         _warehouses.Verify(r => r.SaveChanges(), Times.Once());
+    }
+
+    [Fact]
+    public void Create_AddressInUse_ReturnsFailure()
+    {
+        // Setup
+        WarehouseRequest request = new WarehouseRequest
+        {
+            Name = "Name",
+            Code = "XXX-XXX",
+            AddressID = Guid.NewGuid(),
+            ContactID = Guid.NewGuid()
+        };
+
+        _warehouses.Setup(r => r.FindFirst(w => w.AddressID == request.AddressID))
+            .Returns(WarehouseFactory.ExampleWarehouse1)
+            .Verifiable();
+
+        // Given
+        WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
+
+        // When
+        Result<WarehouseResponse> response = service.Create(request);
+
+        // Then
+        Assert.True(response.IsFailure);
+        Assert.IsType<ConflictError>(response.Error);
+        _warehouses.Verify();
+        _warehouses.Verify(r => r.SaveChanges(), Times.Never());
+    }
+
+    [Fact]
+    public void Create_DuplicateName_ReturnsFailure()
+    {
+        // Setup
+        WarehouseRequest request = new WarehouseRequest
+        {
+            Name = "Name",
+            Code = "XXX-XXX",
+            AddressID = Guid.NewGuid(),
+            ContactID = Guid.NewGuid()
+        };
+
+        _warehouses.Setup(r => r.FindFirst(w => w.Name.ToLower() == request.Name.ToLower()))
+            .Returns(WarehouseFactory.ExampleWarehouse1)
+            .Verifiable();
+
+        // Given
+        WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
+
+        // When
+        Result<WarehouseResponse> response = service.Create(request);
+
+        // Then
+        Assert.True(response.IsFailure);
+        Assert.IsType<ConflictError>(response.Error);
+        _warehouses.Verify();
+        _warehouses.Verify(r => r.SaveChanges(), Times.Never());
     }
 }
