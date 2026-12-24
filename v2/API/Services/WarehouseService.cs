@@ -67,7 +67,7 @@ public class WarehouseService : IWarehouseService
         Warehouse? found = _warehouses.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations);
         if (found is null)
         {
-            return Result.Failure<WarehouseResponse>($"No warehouse with ID {id} was found.");
+            return Result.Failure<WarehouseResponse>(new NotFoundError($"No warehouse with ID {id} was found."));
         }
 
         Warehouse OnSuccess(Address address, Contact contact)
