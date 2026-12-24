@@ -195,4 +195,114 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.NotNull(error);
     }
+
+    [Fact]
+    public async Task Update_Success_ReturnsCreated()
+    {
+        // Setup
+        Guid id = Guid.Parse("00000000-0000-0000-0000-000000000005");
+        await _factory.ResetDatabase();
+        WarehouseRequest req = new WarehouseRequest
+        {
+            Name = "Name",
+            Code = "XXX-XXX",
+            AddressID = Guid.Parse("00000000-0000-0000-0000-000000000003"),
+            ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001")
+        };
+
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.PutAsJsonAsync($"{WarehousesURL}/{id}", req);
+        WarehouseResponse? updated = await response.Content.ReadFromJsonAsync<WarehouseResponse>();
+
+        // Then
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        Assert.NotNull(updated);
+        Assert.Equal(req.Name, updated.Name);
+    }
+
+    [Fact]
+    public async Task Update_ExistingSuccessful_ReturnsUpdatedWarehouse()
+    {
+        // Setup
+        Guid id = Guid.Parse("00000000-0000-0000-0000-000000000001");
+        await _factory.ResetDatabase();
+        WarehouseRequest req = new WarehouseRequest
+        {
+            Name = "Name",
+            Code = "XXX-XXX",
+            AddressID = Guid.Parse("00000000-0000-0000-0000-000000000003"),
+            ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001")
+        };
+
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage oldResponse = await client.GetAsync($"{WarehousesURL}/{id}");
+        WarehouseResponse? oldWarehouse = await oldResponse.Content.ReadFromJsonAsync<WarehouseResponse>();
+
+        HttpResponseMessage response = await client.PutAsJsonAsync($"{WarehousesURL}/{id}", req);
+        WarehouseResponse? updated = await response.Content.ReadFromJsonAsync<WarehouseResponse>();
+
+        // Then
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.NotNull(updated);
+        Assert.NotEqual(oldWarehouse, updated);
+        Assert.Equal(req.Name, updated.Name);
+    }
+
+    [Fact]
+    public async Task Update_InvalidName_ReturnsBadRequest()
+    {
+        // Setup
+        Guid id = Guid.Parse("00000000-0000-0000-0000-000000000001");
+        await _factory.ResetDatabase();
+        WarehouseRequest req = new WarehouseRequest
+        {
+            Name = "",
+            Code = "XXX-XXX",
+            AddressID = Guid.Parse("00000000-0000-0000-0000-000000000003"),
+            ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001")
+        };
+
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.PutAsJsonAsync($"{WarehousesURL}/{id}", req);
+        string? err = await response.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.NotEmpty(err);
+    }
+
+    [Fact]
+    public async Task Update_ConflictingAddress_ReturnsConflict()
+    {
+        // Setup
+        Guid id = Guid.Parse("00000000-0000-0000-0000-000000000001");
+        await _factory.ResetDatabase();
+        WarehouseRequest req = new WarehouseRequest
+        {
+            Name = "Name",
+            Code = "XXX-XXX",
+            AddressID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
+            ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001")
+        };
+
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.PutAsJsonAsync($"{WarehousesURL}/{id}", req);
+        string? err = await response.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.NotEmpty(err);
+    }
 }
