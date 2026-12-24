@@ -1,5 +1,7 @@
 namespace API.Services;
 
+using System.Diagnostics;
+
 using API.DTOs;
 using API.Errors;
 using API.Factories;
@@ -23,43 +25,24 @@ public class WarehouseService : IWarehouseService
 
     public Result<WarehouseResponse> Create(WarehouseRequest request)
     {
-        bool addressInUse = _warehouses.FindFirst(w => w.AddressID == request.AddressID) is not null;
-        if (addressInUse)
+        Warehouse OnSuccess(Address address, Contact contact)
         {
-            return Result.Failure<WarehouseResponse>(new ConflictError($"Address `{request.AddressID}` is already in use."));
+            Warehouse warehouse = new Warehouse
+            {
+                Name = request.Name,
+                Code = request.Code,
+                Address = address,
+                Contact = contact
+            };
+
+            _warehouses.Add(warehouse);
+
+            _warehouses.SaveChanges();
+
+            return warehouse;
         }
 
-        bool nameExists = _warehouses.FindFirst(w => w.Name.ToLower() == request.Name.ToLower()) is not null;
-        if (nameExists)
-        {
-            return Result.Failure<WarehouseResponse>(new ConflictError($"A warehouse with the name `{request.Name}` already exists."));
-        }
-
-        Address? address = _addresses.FindFirst(a => a.ID == request.AddressID);
-        if (address is null)
-        {
-            return Result.Failure<WarehouseResponse>($"No Address with ID `{request.AddressID}` exists.");
-        }
-
-        Contact? contact = _contacts.FindFirst(c => c.ID == request.ContactID);
-        if (contact is null)
-        {
-            return Result.Failure<WarehouseResponse>($"No Contact with ID `{request.ContactID}` exists.");
-        }
-
-        Warehouse warehouse = new Warehouse
-        {
-            Name = request.Name,
-            Code = request.Code,
-            Address = address,
-            Contact = contact
-        };
-
-        _warehouses.Add(warehouse);
-
-        _warehouses.SaveChanges();
-
-        return WarehouseFactory.ToResponse(warehouse);
+        return Validate(request, OnSuccess);
     }
 
     public bool DeleteByID(Guid id)
@@ -81,6 +64,53 @@ public class WarehouseService : IWarehouseService
 
     public Result<WarehouseResponse> UpdateByID(Guid id, WarehouseRequest request)
     {
-        throw new NotImplementedException();
+        Warehouse? found = _warehouses.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations);
+        if (found is null)
+        {
+            return Result.Failure<WarehouseResponse>($"No warehouse with ID {id} was found.");
+        }
+
+        Warehouse OnSuccess(Address address, Contact contact)
+        {
+            found.Name = request.Name;
+            found.Code = request.Code;
+            found.Address = address;
+            found.Contact = contact;
+
+            _warehouses.SaveChanges();
+
+            return found;
+        }
+
+        return Validate(request, OnSuccess);
+    }
+
+    private Result<WarehouseResponse> Validate(WarehouseRequest req, Func<Address, Contact, Warehouse> onSuccess)
+    {
+        Warehouse? addressUsedBy = _warehouses.FindFirst(w => w.AddressID == req.AddressID);
+        if (addressUsedBy is not null)
+        {
+            return Result.Failure<WarehouseResponse>(new ConflictError($"Address `{req.AddressID}` is already used by warehouse `{addressUsedBy.Name}`."));
+        }
+
+        bool nameExists = _warehouses.FindFirst(w => w.Name.ToLower() == req.Name.ToLower()) is not null;
+        if (nameExists)
+        {
+            return Result.Failure<WarehouseResponse>(new ConflictError($"A warehouse with the name `{req.Name}` already exists."));
+        }
+
+        Address? address = _addresses.FindFirst(a => a.ID == req.AddressID);
+        if (address is null)
+        {
+            return Result.Failure<WarehouseResponse>($"No Address with ID `{req.AddressID}` exists.");
+        }
+
+        Contact? contact = _contacts.FindFirst(c => c.ID == req.ContactID);
+        if (contact is null)
+        {
+            return Result.Failure<WarehouseResponse>($"No Contact with ID `{req.ContactID}` exists.");
+        }
+
+        return Result.Success(WarehouseFactory.ToResponse(onSuccess(address, contact)));
     }
 }
