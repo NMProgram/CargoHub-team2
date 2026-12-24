@@ -223,7 +223,7 @@ public class WarehouseServiceTests
 
         // Then
         Assert.False(result.IsSuccess);
-        Assert.IsType<LogicError>(result.Error);
+        Assert.IsType<NotFoundError>(result.Error);
         _warehouses.Verify();
         _warehouses.Verify(r => r.SaveChanges(), Times.Never());
     }
