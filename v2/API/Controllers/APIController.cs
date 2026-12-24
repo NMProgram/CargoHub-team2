@@ -51,7 +51,7 @@ public abstract class APIController<TRequest, TResponse> : ControllerBase
             ConflictError => Conflict(err),
             _ => BadRequest(err),
         };
-    
+
         Result<TResponse> result = Service.UpdateByID(id, request);
         return result.Match(success => Ok(success), failure: HandleError);
     }
