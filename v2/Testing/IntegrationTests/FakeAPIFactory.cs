@@ -21,7 +21,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
     public async Task InitializeAsync()
     {
         await _postgres.StartAsync();
-        await SetupDatabase(Services);
+        await ResetDatabase();
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -35,9 +35,9 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         await _postgres.DisposeAsync();
     }
 
-    private static async Task SetupDatabase(IServiceProvider services)
+    public async Task ResetDatabase()
     {
-        using IServiceScope scope = services.CreateScope();
+        using IServiceScope scope = Services.CreateScope();
         CargoHubDbContext context = scope.ServiceProvider.GetRequiredService<CargoHubDbContext>();
         await context.Database.EnsureDeletedAsync();
         await context.Database.MigrateAsync();
@@ -151,6 +151,18 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = offset
         };
 
+        Address address3 = new Address
+        {
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000003"),
+            StreetAddress = "Wiekslag 261",
+            City = "Amersfoort",
+            ZipCode = "8911EW",
+            Province = "Flevoland",
+            Country = "Netherlands",
+            CreatedAt = offset,
+            UpdatedAt = offset
+        };
+
         Contact contact = new Contact
         {
             ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
@@ -221,7 +233,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         ctx.ItemPackagings.AddRange(packaging, packagingWithNoItems);
         ctx.ItemAssortments.AddRange(assortment, assortmentWithNoItems);
         ctx.ItemPreservations.AddRange(preservation, preservationWithNoItems);
-        ctx.Addresses.AddRange(address, address2);
+        ctx.Addresses.AddRange(address, address2, address3);
         ctx.Contacts.AddRange(contact);
         ctx.Suppliers.AddRange(supplier);
         ctx.Items.AddRange(item);
