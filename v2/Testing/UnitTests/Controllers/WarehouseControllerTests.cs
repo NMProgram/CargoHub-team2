@@ -192,4 +192,140 @@ public class WarehouseControllersTests
         ConflictObjectResult response = Assert.IsType<ConflictObjectResult>(result);
         Assert.IsType<ConflictError>(response.Value);
     }
+
+    [Fact]
+    public void Update_ValidExistingWarehouse_ReturnsOK()
+    {
+        // Setup
+        WarehouseResponse exp = WarehouseFactory.ToResponse(WarehouseFactory.ExampleWarehouse2);
+
+        _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Success(exp));
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Update(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>());
+
+        // Then
+        OkObjectResult response = Assert.IsType<OkObjectResult>(result);
+        Assert.Equal(exp, response.Value);
+    }
+
+    [Fact]
+    public void Update_ValidNewWarehouse_ReturnsCreated()
+    {
+        // Setup
+        WarehouseResponse exp = WarehouseFactory.ToResponse(WarehouseFactory.ExampleWarehouse2);
+        Error err = new NotFoundError("Error");
+
+        _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Failure<WarehouseResponse>(err));
+        
+        _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Success(exp));
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Update(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>());
+
+        // Then
+        var response = Assert.IsType<CreatedAtActionResult>(result);
+        Assert.Equal(exp, response.Value);
+    }
+
+    [Fact]
+    public void Update_InvalidNewWarehouse_ReturnsBadRequest()
+    {
+        // Setup
+        WarehouseResponse exp = WarehouseFactory.ToResponse(WarehouseFactory.ExampleWarehouse2);
+        Error updateErr = new NotFoundError("Error");
+        Error createErr = new LogicError("Logical error");
+
+        _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Failure<WarehouseResponse>(updateErr));
+        
+        _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Failure<WarehouseResponse>(createErr));
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Update(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>());
+
+        // Then
+        var response = Assert.IsType<BadRequestObjectResult>(result);
+        Assert.IsType<LogicError>(response.Value);
+    }
+
+    [Fact]
+    public void Update_InvalidStateOfNewWarehouse_ReturnsConflict()
+    {
+        // Setup
+        WarehouseResponse exp = WarehouseFactory.ToResponse(WarehouseFactory.ExampleWarehouse2);
+        Error updateErr = new NotFoundError("Error");
+        Error createErr = new ConflictError("Logical error");
+
+        _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Failure<WarehouseResponse>(updateErr));
+        
+        _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Failure<WarehouseResponse>(createErr));
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Update(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>());
+
+        // Then
+        var response = Assert.IsType<ConflictObjectResult>(result);
+        Assert.IsType<ConflictError>(response.Value);
+    }
+
+    [Fact]
+    public void Update_InvalidStateOfExistingWarehouse_ReturnsConflict()
+    {
+        // Setup
+        WarehouseResponse exp = WarehouseFactory.ToResponse(WarehouseFactory.ExampleWarehouse2);
+        Error err = new ConflictError("Error");
+
+        _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Failure<WarehouseResponse>(err));
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Update(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>());
+
+        // Then
+        var response = Assert.IsType<ConflictObjectResult>(result);
+        Assert.IsType<ConflictError>(response.Value);
+    }
+
+    [Fact]
+    public void Update_InvalidExistingWarehouse_ReturnsBadRequest()
+    {
+        // Setup
+        WarehouseResponse exp = WarehouseFactory.ToResponse(WarehouseFactory.ExampleWarehouse2);
+        Error err = new LogicError("Error");
+
+        _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>()))
+            .Returns(Result.Failure<WarehouseResponse>(err));
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Update(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>());
+
+        // Then
+        var response = Assert.IsType<BadRequestObjectResult>(result);
+        Assert.IsType<LogicError>(response.Value);
+    }
 }
