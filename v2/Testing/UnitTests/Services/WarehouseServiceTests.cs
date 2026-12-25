@@ -386,7 +386,7 @@ public class WarehouseServiceTests
 
         _warehouses.Setup(r => r.FindFirst(w => w.ID == id))
             .Returns(exp);
-        
+
         _warehouses.Setup(r => r.SaveChanges())
             .Returns(totalDeleted)
             .Verifiable();
