@@ -134,4 +134,26 @@ public class LocationServiceTests
         Assert.IsType<NotFoundError>(response.Error);
         _locations.Verify(l => l.SaveChanges(), Times.Never());
     }
+
+    [Fact]
+    public void Create_DuplicateCode_ReturnsFailure()
+    {
+        // Setup
+        Warehouse warehouse = WarehouseFactory.ExampleWarehouse1;
+        LocationRequest req = BaseRequest(warehouse.ID);
+
+        _locations.Setup(r => r.FindFirst(l => l.Code == req.Code))
+            .Returns(LocationFactory.ExampleLocation1);
+        
+        // Given
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
+
+        // When
+        Result<LocationResponse> response = service.Create(req);
+
+        // Then
+        Assert.False(response.IsSuccess);
+        Assert.IsType<ConflictError>(response.Error);
+        _locations.Verify(l => l.SaveChanges(), Times.Never());
+    }
 }

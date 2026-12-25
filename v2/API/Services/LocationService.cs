@@ -10,7 +10,6 @@ using Bogoware.Monads;
 
 public class LocationService : ILocationService
 {
-
     private readonly IRepository<Location> _locations;
     private readonly IRepository<Warehouse> _warehouses;
 
@@ -22,10 +21,16 @@ public class LocationService : ILocationService
 
     public Result<LocationResponse> Create(LocationRequest request)
     {
+        Location? withCode = _locations.FindFirst(l => l.Code == request.Code);
+        if (withCode is not null)
+        {
+            return Result.Failure<LocationResponse>(new ConflictError($"Location with ID `{withCode.ID}` already uses code `{request.Code}`."));
+        }
+
         Warehouse? found = _warehouses.FindFirst(w => w.ID == request.WarehouseID);
         if (found is null)
         {
-            return Result.Failure<LocationResponse>(new NotFoundError($"No warehouse with ID {request.WarehouseID} was found."));
+            return Result.Failure<LocationResponse>(new NotFoundError($"No warehouse with ID `{request.WarehouseID}` was found."));
         }
 
         Location location = new Location
