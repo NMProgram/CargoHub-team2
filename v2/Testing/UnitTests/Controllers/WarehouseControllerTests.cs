@@ -328,4 +328,43 @@ public class WarehouseControllersTests
         var response = Assert.IsType<BadRequestObjectResult>(result);
         Assert.IsType<LogicError>(response.Value);
     }
+
+    [Fact]
+    public void Delete_Removed_ReturnsNoContent()
+    {
+        // Setup
+        _mock.Setup(s => s.DeleteByID(It.IsAny<Guid>()))
+            .Returns(true)
+            .Verifiable();
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.DeleteByID(It.IsAny<Guid>());
+
+        // Then
+        Assert.IsType<NoContentResult>(result);
+        _mock.Verify();
+    }
+
+    [Fact]
+    public void Delete_NotRemoved_ReturnsNotFound()
+    {
+        // Setup
+        _mock.Setup(s => s.DeleteByID(It.IsAny<Guid>()))
+            .Returns(false)
+            .Verifiable();
+
+        // Given
+        WarehousesController ctr = new WarehousesController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.DeleteByID(It.IsAny<Guid>());
+
+        // Then
+        var response = Assert.IsType<NotFoundObjectResult>(result);
+        Assert.IsType<NotFoundError>(response.Value);
+        _mock.Verify();
+    }
 }
