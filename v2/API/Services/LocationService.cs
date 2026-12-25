@@ -1,6 +1,7 @@
 namespace API.Services;
 
 using API.DTOs;
+using API.Errors;
 using API.Factories;
 using API.Models;
 using API.Repositories;
@@ -21,7 +22,26 @@ public class LocationService : ILocationService
 
     public Result<LocationResponse> Create(LocationRequest request)
     {
-        throw new NotImplementedException();
+        Warehouse? found = _warehouses.FindFirst(w => w.ID == request.WarehouseID);
+        if (found is null)
+        {
+            return Result.Failure<LocationResponse>(new NotFoundError($"No warehouse with ID {request.WarehouseID} was found."));
+        }
+
+        Location location = new Location
+        {
+            Warehouse = found,
+            Code = request.Code,
+            Name = request.Name,
+            CreatedAt = DateTimeOffset.UtcNow,
+            UpdatedAt = DateTimeOffset.UtcNow
+        };
+
+        _locations.Add(location);
+
+        _locations.SaveChanges();
+
+        return LocationFactory.ToResponse(location);
     }
 
     public bool DeleteByID(Guid id)

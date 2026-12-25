@@ -1,6 +1,7 @@
 namespace UnitTests.Services;
 
 using API.DTOs;
+using API.Errors;
 using API.Factories;
 using API.Models;
 using API.Repositories;
@@ -79,5 +80,61 @@ public class LocationServiceTests
 
         // Then
         Assert.Null(response.Value);
+    }
+
+    [Fact]
+    public void Create_ValidLocation_AddsAndReturnsSuccessWithLocation()
+    {
+        // Setup
+        Warehouse warehouse = WarehouseFactory.ExampleWarehouse1;
+        LocationRequest req = new LocationRequest
+        {
+            WarehouseID = warehouse.ID,
+            Code = "XXX-XXX-X00-X00-X00",
+            Name = "Zone X Aisle 00 Rack 00 Bin 00"
+        };
+
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == req.WarehouseID))
+            .Returns(warehouse)
+            .Verifiable();
+        
+        // Given
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
+
+        // When
+        Result<LocationResponse> response = service.Create(req);
+
+        // Then
+        Assert.True(response.IsSuccess);
+        Assert.NotNull(response.Value);
+        _locations.Verify(l => l.Add(It.IsAny<Location>()), Times.Once());
+        _locations.Verify(l => l.SaveChanges(), Times.Once());
+        _warehouses.Verify();
+    }
+
+    [Fact]
+    public void Create_WarehouseNotFound_ReturnsFailure()
+    {
+        // Setup
+        LocationRequest req = new LocationRequest
+        {
+            WarehouseID = Guid.NewGuid(),
+            Code = "XXX-XXX-X00-X00-X00",
+            Name = "Zone X Aisle 00 Rack 00 Bin 00"
+        };
+
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == req.WarehouseID))
+            .Returns(default(Warehouse));
+        
+        // Given
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
+
+        // When
+        Result<LocationResponse> response = service.Create(req);
+
+        // Then
+        Assert.False(response.IsSuccess);
+        Assert.IsType<NotFoundError>(response.Error);
+        _locations.Verify(l => l.SaveChanges(), Times.Never());
     }
 }
