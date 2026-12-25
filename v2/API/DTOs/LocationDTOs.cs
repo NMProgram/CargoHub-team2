@@ -15,7 +15,7 @@ public record LocationRequest
     public required Guid WarehouseID { get; init; }
 
     [Required]
-    [RegularExpression(@"^[A-Z]{3}-[A-Z]{3}-[A-Z]\d+-[A-Z]\d+-[A-Z]\d+$", ErrorMessage = "Location Codes must match the pattern XXX-XXX-X0+-X0+.")]
+    [RegularExpression(@"^[A-Z]{3}-[A-Z]{3}-[A-Z]\d+-[A-Z]\d+-[A-Z]\d+$", ErrorMessage = "Location Codes must match the pattern XXX-XXX-X0+-X0+-X0+.")]
     public required string Code { get; init; }
 
     [Required]
