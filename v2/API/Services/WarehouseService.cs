@@ -45,7 +45,15 @@ public class WarehouseService : IWarehouseService
 
     public bool DeleteByID(Guid id)
     {
-        throw new NotImplementedException();
+        Warehouse? found = _warehouses.FindFirst(w => w.ID == id);
+        if (found is null)
+        {
+            return false;
+        }
+
+        _warehouses.Delete(found);
+
+        return _warehouses.SaveChanges() >= 1;
     }
 
     public ICollection<WarehouseResponse> GetAll()

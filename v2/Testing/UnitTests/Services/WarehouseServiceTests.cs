@@ -374,4 +374,51 @@ public class WarehouseServiceTests
         Assert.Equal(req.AddressID, result.Value.Address.ID);
         Assert.Equal(req.ContactID, result.Value.Contact.ID);
     }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void Delete_Found_DeletesWarehouseAndReturnsTrue(int totalDeleted)
+    {
+        // Setup
+        Guid id = Guid.NewGuid();
+        Warehouse exp = WarehouseFactory.ExampleWarehouse1;
+
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == id))
+            .Returns(exp);
+        
+        _warehouses.Setup(r => r.SaveChanges())
+            .Returns(totalDeleted)
+            .Verifiable();
+
+        // Given
+        WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
+
+        // When
+        bool deleted = service.DeleteByID(id);
+
+        // Then
+        Assert.True(deleted);
+        _warehouses.Verify();
+        _warehouses.Verify(r => r.Delete(exp), Times.Once());
+    }
+
+    [Fact]
+    public void Delete_NotFound_ReturnsFalse()
+    {
+        // Setup
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == It.IsAny<Guid>()))
+            .Returns(default(Warehouse));
+
+        // Given
+        WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
+
+        // When
+        bool deleted = service.DeleteByID(It.IsAny<Guid>());
+
+        // Then
+        Assert.False(deleted);
+        _warehouses.Verify(r => r.Delete(It.IsAny<Warehouse>()), Times.Never());
+        _warehouses.Verify(r => r.SaveChanges(), Times.Never());
+    }
 }
