@@ -19,6 +19,6 @@ public record LocationRequest
     public required string Code { get; init; }
 
     [Required]
-    [RegularExpression(@"^Zone [A-Z] Aisle \d+ Rack \d+ Bin \d+.*", ErrorMessage = "Location Names must match the pattern Zone X Aisle 0+ Rack 0+ Bin 0+.")]
+    [RegularExpression(@"^Zone [A-Z] Aisle \d+ Rack \d+ Bin \d+$", ErrorMessage = "Location Names must match the pattern Zone X Aisle 0+ Rack 0+ Bin 0+.")]
     public required string Name { get; init; }
 }

@@ -105,6 +105,7 @@ public class LocationRequestTests
     [InlineData("Zone E Aisle 2 Rack 2 Bin2")]
     [InlineData("Zone E Aisle 2 Rack 2 Bi 2")]
     [InlineData("Zone E Aisle 2 Rack 2 Bin")]
+    [InlineData("Zone E Aisle 2 Rack 2 Bin 2 X")]
     public void Validate_InvalidNameFormat_ReturnsError(string name)
     {
         // Given
