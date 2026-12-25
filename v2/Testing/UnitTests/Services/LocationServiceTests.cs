@@ -18,6 +18,13 @@ public class LocationServiceTests
 
     private readonly Mock<IRepository<Warehouse>> _warehouses = new Mock<IRepository<Warehouse>>();
 
+    private static LocationRequest BaseRequest(Guid warehouseID) => new LocationRequest
+    {
+        WarehouseID = warehouseID,
+        Code = "XXX-XXX-X00-X00-X00",
+        Name = "Zone X Aisle 00 Rack 00 Bin 00"
+    };
+
     [Fact]
     public void GetAll_Locations_ReturnsAllLocations()
     {
@@ -87,12 +94,7 @@ public class LocationServiceTests
     {
         // Setup
         Warehouse warehouse = WarehouseFactory.ExampleWarehouse1;
-        LocationRequest req = new LocationRequest
-        {
-            WarehouseID = warehouse.ID,
-            Code = "XXX-XXX-X00-X00-X00",
-            Name = "Zone X Aisle 00 Rack 00 Bin 00"
-        };
+        LocationRequest req = BaseRequest(warehouse.ID);
 
         _warehouses.Setup(r => r.FindFirst(w => w.ID == req.WarehouseID))
             .Returns(warehouse)
@@ -116,12 +118,7 @@ public class LocationServiceTests
     public void Create_WarehouseNotFound_ReturnsFailure()
     {
         // Setup
-        LocationRequest req = new LocationRequest
-        {
-            WarehouseID = Guid.NewGuid(),
-            Code = "XXX-XXX-X00-X00-X00",
-            Name = "Zone X Aisle 00 Rack 00 Bin 00"
-        };
+        LocationRequest req = BaseRequest(warehouseID: Guid.NewGuid());
 
         _warehouses.Setup(r => r.FindFirst(w => w.ID == req.WarehouseID))
             .Returns(default(Warehouse));
