@@ -10,10 +10,13 @@ using Bogoware.Monads;
 public class LocationService : ILocationService
 {
 
-    private readonly IRepository<Location> _repo;
-    public LocationService(IRepository<Location> repo)
+    private readonly IRepository<Location> _locations;
+    private readonly IRepository<Warehouse> _warehouses;
+
+    public LocationService(IRepository<Location> locations, IRepository<Warehouse> warehouses)
     {
-        _repo = repo;
+        _locations = locations;
+        _warehouses = warehouses;
     }
 
     public Result<LocationResponse> Create(LocationRequest request)
@@ -29,12 +32,12 @@ public class LocationService : ILocationService
     public ICollection<LocationResponse> GetAll()
     {
 
-        return [.. _repo.FindAll().Select(LocationFactory.ToResponse)];
+        return [.. _locations.FindAll().Select(LocationFactory.ToResponse)];
     }
 
     public Maybe<LocationResponse> GetByID(Guid id)
     {
-        Location? result = _repo.FindFirst(location => location.ID == id);
+        Location? result = _locations.FindFirst(location => location.ID == id);
         return result is not null ? LocationFactory.ToResponse(result) : null;
     }
 

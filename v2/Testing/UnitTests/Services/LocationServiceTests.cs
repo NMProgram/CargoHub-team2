@@ -13,7 +13,9 @@ using Moq;
 
 public class LocationServiceTests
 {
-    private readonly Mock<IRepository<Location>> _mock = new Mock<IRepository<Location>>();
+    private readonly Mock<IRepository<Location>> _locations = new Mock<IRepository<Location>>();
+
+    private readonly Mock<IRepository<Warehouse>> _warehouses = new Mock<IRepository<Warehouse>>();
 
     [Fact]
     public void GetAll_Locations_ReturnsAllLocations()
@@ -21,8 +23,8 @@ public class LocationServiceTests
         // Given
         Location[] expected = [LocationFactory.ExampleLocation1, LocationFactory.ExampleLocation2];
 
-        _mock.Setup(r => r.FindAll()).Returns(expected);
-        LocationService service = new LocationService(_mock.Object);
+        _locations.Setup(r => r.FindAll()).Returns(expected);
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
 
         // When
         ICollection<LocationResponse> results = service.GetAll();
@@ -36,8 +38,8 @@ public class LocationServiceTests
     {
         // Given
         Location[] expected = [];
-        _mock.Setup(r => r.FindAll()).Returns(expected);
-        LocationService service = new LocationService(_mock.Object);
+        _locations.Setup(r => r.FindAll()).Returns(expected);
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
 
         // When
         ICollection<LocationResponse> response = service.GetAll();
@@ -53,8 +55,8 @@ public class LocationServiceTests
         // Given
         Guid id = Guid.NewGuid();
         Location expected = new Location { ID = id, Code = "ABC-123", Name = "Zone A, Aisle 9" };
-        _mock.Setup(r => r.FindFirst(location => location.ID == id)).Returns(expected);
-        LocationService service = new LocationService(_mock.Object);
+        _locations.Setup(r => r.FindFirst(location => location.ID == id)).Returns(expected);
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
 
         // When
         Maybe<LocationResponse> response = service.GetByID(id);
@@ -69,8 +71,8 @@ public class LocationServiceTests
     {
         // Given
         Guid id = Guid.NewGuid();
-        _mock.Setup(r => r.FindFirst(location => location.ID == id)).Returns((Location?)null);
-        LocationService service = new LocationService(_mock.Object);
+        _locations.Setup(r => r.FindFirst(location => location.ID == id)).Returns((Location?)null);
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
 
         // When
         Maybe<LocationResponse> response = service.GetByID(id);
@@ -78,5 +80,4 @@ public class LocationServiceTests
         // Then
         Assert.Null(response.Value);
     }
-
 }
