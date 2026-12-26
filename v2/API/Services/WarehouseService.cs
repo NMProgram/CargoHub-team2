@@ -30,7 +30,9 @@ public class WarehouseService : IWarehouseService
                 Name = request.Name,
                 Code = request.Code,
                 Address = address,
-                Contact = contact
+                Contact = contact,
+                CreatedAt = DateTimeOffset.UtcNow,
+                UpdatedAt = DateTimeOffset.UtcNow
             };
 
             _warehouses.Add(warehouse);
@@ -82,6 +84,7 @@ public class WarehouseService : IWarehouseService
             found.Code = request.Code;
             found.Address = address;
             found.Contact = contact;
+            found.UpdatedAt = DateTimeOffset.UtcNow;
 
             _warehouses.SaveChanges();
 

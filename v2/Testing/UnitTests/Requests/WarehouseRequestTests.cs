@@ -4,6 +4,8 @@ using System.ComponentModel.DataAnnotations;
 
 using API.DTOs;
 
+using static TestUtils;
+
 public class WarehouseRequestTests
 {
     private static WarehouseRequest ValidRequest => new WarehouseRequest
@@ -13,20 +15,6 @@ public class WarehouseRequestTests
         AddressID = Guid.NewGuid(),
         ContactID = Guid.NewGuid(),
     };
-
-    public static IList<ValidationResult> Validate<TRequest>(TRequest request)
-    where TRequest : notnull
-    {
-        IList<ValidationResult> results = [];
-        ValidationContext context = new ValidationContext(instance: request, serviceProvider: null, items: null);
-        Validator.TryValidateObject(request, context, results, validateAllProperties: true);
-        if (request is IValidatableObject validatable)
-        {
-            validatable.Validate(context);
-        }
-
-        return results;
-    }
 
     [Fact]
     public void Validate_ValidRequest_ReturnsNoErrors()
