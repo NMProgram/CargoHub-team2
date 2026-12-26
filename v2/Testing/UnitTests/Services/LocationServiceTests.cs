@@ -99,7 +99,7 @@ public class LocationServiceTests
         _warehouses.Setup(r => r.FindFirst(w => w.ID == req.WarehouseID))
             .Returns(warehouse)
             .Verifiable();
-        
+
         // Given
         LocationService service = new LocationService(_locations.Object, _warehouses.Object);
 
@@ -122,7 +122,7 @@ public class LocationServiceTests
 
         _warehouses.Setup(r => r.FindFirst(w => w.ID == req.WarehouseID))
             .Returns(default(Warehouse));
-        
+
         // Given
         LocationService service = new LocationService(_locations.Object, _warehouses.Object);
 
@@ -144,7 +144,7 @@ public class LocationServiceTests
 
         _locations.Setup(r => r.FindFirst(l => l.Code == req.Code))
             .Returns(LocationFactory.ExampleLocation1);
-        
+
         // Given
         LocationService service = new LocationService(_locations.Object, _warehouses.Object);
 

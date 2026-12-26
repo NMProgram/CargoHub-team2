@@ -2,9 +2,9 @@ namespace UnitTests.Requests;
 
 using System.ComponentModel.DataAnnotations;
 
-using static TestUtils;
-
 using API.DTOs;
+
+using static TestUtils;
 
 public class WarehouseRequestTests
 {
