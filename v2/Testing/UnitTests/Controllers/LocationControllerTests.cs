@@ -217,4 +217,43 @@ public class LocationControllersTests
         Assert.Equal(putErr, result.Value);
         _mock.Verify();
     }
+
+    [Fact]
+    public void Delete_Success_ReturnsNoContent()
+    {
+        // Setup
+        _mock.Setup(s => s.DeleteByID(It.IsAny<Guid>()))
+            .Returns(true)
+            .Verifiable();
+
+        // Given
+        LocationsController controller = new LocationsController(_mock.Object);
+
+        // When
+        IActionResult response = controller.DeleteByID(It.IsAny<Guid>());
+
+        // Then
+        Assert.IsType<NoContentResult>(response);
+        _mock.Verify();
+    }
+
+    [Fact]
+    public void Delete_Fail_ReturnsNotFound()
+    {
+        // Setup
+        _mock.Setup(s => s.DeleteByID(It.IsAny<Guid>()))
+            .Returns(false)
+            .Verifiable();
+
+        // Given
+        LocationsController controller = new LocationsController(_mock.Object);
+
+        // When
+        IActionResult response = controller.DeleteByID(It.IsAny<Guid>());
+
+        // Then
+        var result = Assert.IsType<NotFoundObjectResult>(response);
+        Assert.IsType<NotFoundError>(result.Value);
+        _mock.Verify();
+    }
 }
