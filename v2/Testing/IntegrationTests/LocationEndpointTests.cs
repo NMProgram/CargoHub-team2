@@ -267,4 +267,44 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         Assert.Equal(HttpStatusCode.Conflict, fail.StatusCode);
         Assert.NotNull(err);
     }
+
+    [Theory]
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task Delete_Found_DeletesLocationAndReturnsNoContent(Guid id)
+    {
+        // Given
+        await _factory.ResetDatabase();
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage exists = await client.GetAsync($"{LocationsURL}/{id}");
+        HttpResponseMessage delete = await client.DeleteAsync($"{LocationsURL}/{id}");
+        HttpResponseMessage noLongerExists = await client.GetAsync($"{LocationsURL}/{id}");
+        string? err = await noLongerExists.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.OK, exists.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, delete.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, noLongerExists.StatusCode);
+        Assert.NotEmpty(err);
+    }
+
+    [Theory]
+    [InlineData("00000000-0000-0000-0000-000000000000")]
+    public async Task Delete_NotFound_DeletesLocationAndReturnsNoContent(Guid id)
+    {
+        // Given
+        await _factory.ResetDatabase();
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage doesNotExist = await client.GetAsync($"{LocationsURL}/{id}");
+        HttpResponseMessage fail = await client.DeleteAsync($"{LocationsURL}/{id}");
+        string? err = await fail.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.NotFound, doesNotExist.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, fail.StatusCode);
+        Assert.NotEmpty(err);
+    }
 }
