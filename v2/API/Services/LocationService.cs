@@ -42,7 +42,15 @@ public class LocationService : ILocationService
 
     public bool DeleteByID(Guid id)
     {
-        throw new NotImplementedException();
+        Location? found = _locations.FindFirst(l => l.ID == id);
+        if (found is null)
+        {
+            return false;
+        }
+
+        _locations.Delete(found);
+        _locations.SaveChanges();
+        return true;
     }
 
     public ICollection<LocationResponse> GetAll()

@@ -267,4 +267,49 @@ public class LocationServiceTests
         _locations.Verify();
         _locations.Verify(l => l.SaveChanges(), Times.Never());
     }
+
+    [Fact]
+    public void DeleteByID_Found_SavesAndReturnsTrue()
+    {
+        // Setup
+        Location exp = LocationFactory.ExampleLocation1;
+        Guid id = exp.ID;
+        _locations.Setup(r => r.FindFirst(l => l.ID == id))
+            .Returns(exp)
+            .Verifiable();
+
+        // Given
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
+
+        // When
+        bool deleted = service.DeleteByID(id);
+
+        // Then
+        Assert.True(deleted);
+        _locations.Verify();
+        _locations.Verify(l => l.Delete(exp), Times.Once());
+        _locations.Verify(l => l.SaveChanges(), Times.Once());
+    }
+
+    [Fact]
+    public void DeleteByID_NotFound_DoesNotSaveAndReturnsFalse()
+    {
+        // Setup
+        Guid id = Guid.NewGuid();
+        _locations.Setup(r => r.FindFirst(l => l.ID == id))
+            .Returns(default(Location))
+            .Verifiable();
+
+        // Given
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
+
+        // When
+        bool deleted = service.DeleteByID(id);
+
+        // Then
+        Assert.False(deleted);
+        _locations.Verify();
+        _locations.Verify(l => l.Delete(It.IsAny<Location>()), Times.Never());
+        _locations.Verify(l => l.SaveChanges(), Times.Never());
+    }
 }
