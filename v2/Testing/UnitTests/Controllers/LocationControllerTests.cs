@@ -157,7 +157,7 @@ public class LocationControllersTests
         _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<LocationRequest>()))
             .Returns(Result.Failure<LocationResponse>(putErr))
             .Verifiable();
-        
+
         _mock.Setup(s => s.Create(It.IsAny<LocationRequest>()))
             .Returns(Result.Failure<LocationResponse>(postErr))
             .Verifiable();

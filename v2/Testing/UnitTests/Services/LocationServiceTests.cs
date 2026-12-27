@@ -169,7 +169,7 @@ public class LocationServiceTests
 
         _locations.Setup(r => r.FindFirst(l => l.ID == id))
             .Returns(exp);
-        
+
         _warehouses.Setup(r => r.FindFirst(w => w.ID == req.WarehouseID))
             .Returns(WarehouseFactory.ExampleWarehouse1);
 

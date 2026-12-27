@@ -95,7 +95,7 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
     [Theory]
     [InlineData("00000000-0000-0000-0000-000000000000")]
-    public async Task Create_WarehouseNotFound_ReturnsBadRequest(Guid warehouseID)
+    public async Task Create_WarehouseNotFound_ReturnsNotFound(Guid warehouseID)
     {
         // Given
         await _factory.ResetDatabase();
@@ -112,7 +112,7 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         Assert.NotEmpty(err);
     }
 
@@ -160,5 +160,111 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         // Then
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.NotEmpty(err);
+    }
+
+    [Theory]
+    [InlineData("00000000-0000-0000-0000-000000009999", "00000000-0000-0000-0000-000000000001")]
+    public async Task Update_NewLocation_ReturnsCreated(Guid id, Guid warehouseID)
+    {
+        // Given
+        await _factory.ResetDatabase();
+        HttpClient client = _factory.CreateClient();
+        LocationRequest req = new LocationRequest
+        {
+            WarehouseID = warehouseID,
+            Name = "Zone X Aisle 0 Rack 0 Bin 0",
+            Code = "XXX-XXX-X0-X0-X0"
+        };
+
+        // When
+        HttpResponseMessage response = await client.PutAsJsonAsync($"{LocationsURL}/{id}", req);
+        HttpResponseMessage found = await client.GetAsync(response.Headers.Location);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, found.StatusCode);
+
+        LocationResponse? newLocation = await found.Content.ReadFromJsonAsync<LocationResponse>();
+
+        Assert.NotNull(newLocation);
+        Assert.Equal(req.Code, newLocation.Code);
+    }
+
+    [Theory]
+    [InlineData("00000000-0000-0000-0000-000000000001", "00000000-0000-0000-0000-000000000001")]
+    public async Task Update_OldValidLocation_ReturnsOK(Guid id, Guid warehouseID)
+    {
+        // Given
+        await _factory.ResetDatabase();
+        HttpClient client = _factory.CreateClient();
+        LocationRequest req = new LocationRequest
+        {
+            WarehouseID = warehouseID,
+            Name = "Zone X Aisle 0 Rack 0 Bin 0",
+            Code = "XXX-XXX-X0-X0-X0"
+        };
+
+        // When
+        HttpResponseMessage original = await client.GetAsync($"{LocationsURL}/{id}");
+
+        HttpResponseMessage response = await client.PutAsJsonAsync($"{LocationsURL}/{id}", req);
+
+        HttpResponseMessage updated = await client.GetAsync($"{LocationsURL}/{id}");
+
+        LocationResponse? oldLocation = await original.Content.ReadFromJsonAsync<LocationResponse>();
+
+        LocationResponse? newLocation = await updated.Content.ReadFromJsonAsync<LocationResponse>();
+
+        // Then
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.NotNull(newLocation);
+        Assert.NotNull(oldLocation);
+        Assert.NotEqual(oldLocation.Code, newLocation.Code);
+    }
+
+    [Theory]
+    [InlineData("00000000-0000-0000-0000-000000000001", "00000000-0000-0000-0000-000000000001")]
+    public async Task Update_WithInvalidName_ReturnsBadRequest(Guid id, Guid warehouseID)
+    {
+        // Given
+        await _factory.ResetDatabase();
+        HttpClient client = _factory.CreateClient();
+        LocationRequest req = new LocationRequest
+        {
+            WarehouseID = warehouseID,
+            Name = "Some name",
+            Code = "XAX-XAX-X0-A0-X0"
+        };
+
+        // When
+        HttpResponseMessage fail = await client.PutAsJsonAsync($"{LocationsURL}/{id}", req);
+        string? err = await fail.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.BadRequest, fail.StatusCode);
+        Assert.NotNull(err);
+    }
+
+    [Theory]
+    [InlineData("00000000-0000-0000-0000-000000000001", "00000000-0000-0000-0000-000000000001")]
+    public async Task Update_WithDuplicateCode_ReturnsConflict(Guid id, Guid warehouseID)
+    {
+        // Given
+        await _factory.ResetDatabase();
+        HttpClient client = _factory.CreateClient();
+        LocationRequest req = new LocationRequest
+        {
+            WarehouseID = warehouseID,
+            Name = "Zone X Aisle 0 Rack 0 Bin 0",
+            Code = "VGH-AMB-B12-R6-B7"
+        };
+
+        // When
+        HttpResponseMessage fail = await client.PutAsJsonAsync($"{LocationsURL}/{id}", req);
+        string? err = await fail.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.Conflict, fail.StatusCode);
+        Assert.NotNull(err);
     }
 }
