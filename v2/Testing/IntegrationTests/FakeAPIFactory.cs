@@ -21,6 +21,8 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
     public async Task InitializeAsync()
     {
         await _postgres.StartAsync();
+        Environment.SetEnvironmentVariable("JWT_KEY", "KEY_MUST_REALLY_BE_32_CHARS_LONG");
+        Environment.SetEnvironmentVariable("JWT_EXPIRE_MINS", "2");
         await ResetDatabase();
     }
 
