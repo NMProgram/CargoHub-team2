@@ -1,12 +1,17 @@
 namespace API;
 
+using System.Text;
+
 using API.Exceptions;
 using API.Repositories;
 using API.Services;
+using API.Services.Security;
 
 using Data;
 
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 public class Program
 {
@@ -24,6 +29,8 @@ public class Program
 
         app.UseExceptionHandler();
 
+        app.UseAuthentication();
+
         app.Run();
     }
 
@@ -35,6 +42,8 @@ public class Program
 
         SetupServices(builder);
 
+        SetupAuth(builder);
+
         return builder.Build();
     }
 
@@ -44,6 +53,22 @@ public class Program
             ?? throw new InvalidOperationException("Connection string was not set.");
 
         builder.Services.AddDbContext<CargoHubDbContext>(options => options.UseNpgsql(conString));
+    }
+
+    static void SetupAuth(WebApplicationBuilder builder)
+    {
+        string key = builder.Configuration["JWT_KEY"]
+            ?? throw new KeyNotFoundException("JWT_KEY environment variable was not set.");
+
+        builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key))
+                };
+            });
     }
 
     static void SetupServices(WebApplicationBuilder builder) => builder.Services
@@ -57,6 +82,9 @@ public class Program
     .AddScoped<IItemPreservationService, ItemPreservationService>()
     .AddScoped<IClientService, ClientService>()
     .AddScoped<IItemAssortmentService, ItemAssortmentService>()
+    .AddScoped<IAuthService, AuthService>()
+    .AddScoped<IHashService, BCryptHashService>()
+    .AddScoped<ITokenService, JwtTokenService>()
     .AddExceptionHandler<ExceptionHandler>()
     .AddProblemDetails()
     .AddControllers();
