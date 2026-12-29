@@ -2,8 +2,12 @@ namespace UnitTests.Controllers;
 
 using API.Controllers;
 using API.DTOs;
+using API.Errors;
 using API.Factories;
+using API.Models;
 using API.Services;
+
+using Bogoware.Monads;
 
 using Microsoft.AspNetCore.Mvc;
 
@@ -76,5 +80,70 @@ public class LocationControllersTests
 
         // Then
         Assert.IsType<NotFoundObjectResult>(response);
+    }
+
+    [Fact]
+    public void Create_ValidLocation_ReturnsCreated()
+    {
+        // Setup
+        Location exp = LocationFactory.ExampleLocation1;
+
+        _mock.Setup(s => s.Create(It.IsAny<LocationRequest>()))
+            .Returns(Result.Success(LocationFactory.ToResponse(exp)))
+            .Verifiable();
+
+        // Given
+        LocationsController controller = new LocationsController(_mock.Object);
+
+        // When
+        IActionResult response = controller.Create(It.IsAny<LocationRequest>());
+
+        // Then
+        Assert.IsType<CreatedAtActionResult>(response);
+        _mock.Verify();
+    }
+
+    [Fact]
+    public void Create_ConflictError_ReturnsConflict()
+    {
+        // Setup
+        Error err = new ConflictError("Error");
+
+        _mock.Setup(s => s.Create(It.IsAny<LocationRequest>()))
+            .Returns(Result.Failure<LocationResponse>(err))
+            .Verifiable();
+
+        // Given
+        LocationsController controller = new LocationsController(_mock.Object);
+
+        // When
+        IActionResult response = controller.Create(It.IsAny<LocationRequest>());
+
+        // Then
+        var result = Assert.IsType<ConflictObjectResult>(response);
+        Assert.Equal(err, result.Value);
+        _mock.Verify();
+    }
+
+    [Fact]
+    public void Create_NotFoundError_ReturnsBadRequest()
+    {
+        // Setup
+        Error err = new NotFoundError("Error");
+
+        _mock.Setup(s => s.Create(It.IsAny<LocationRequest>()))
+            .Returns(Result.Failure<LocationResponse>(err))
+            .Verifiable();
+
+        // Given
+        LocationsController controller = new LocationsController(_mock.Object);
+
+        // When
+        IActionResult response = controller.Create(It.IsAny<LocationRequest>());
+
+        // Then
+        var result = Assert.IsType<BadRequestObjectResult>(response);
+        Assert.Equal(err, result.Value);
+        _mock.Verify();
     }
 }
