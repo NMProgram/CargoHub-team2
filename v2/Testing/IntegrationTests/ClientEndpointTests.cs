@@ -6,15 +6,11 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
-public class ClientEndpointTests : IClassFixture<FakeAPIFactory<Program>>
+public class ClientEndpointTests : APIEndpointTests
 {
-    private const string ClientsURL = "http://localhost:5041/api/clients";
-    private readonly FakeAPIFactory<Program> _factory;
+    protected override string Resource => "clients";
 
-    public ClientEndpointTests(FakeAPIFactory<Program> factory)
-    {
-        _factory = factory;
-    }
+    public ClientEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
     public async Task GetAll_ReturnsOKWithClients()
@@ -23,7 +19,7 @@ public class ClientEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient factoryClient = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await factoryClient.GetAsync($"{ClientsURL}");
+        HttpResponseMessage response = await factoryClient.GetAsync(BaseURL);
         ICollection<ClientResponse>? client = await response.Content.ReadFromJsonAsync<ICollection<ClientResponse>>();
 
         // Then
@@ -41,7 +37,7 @@ public class ClientEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient factoryClient = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await factoryClient.GetAsync($"{ClientsURL}/{id}");
+        HttpResponseMessage response = await factoryClient.GetAsync(BaseURI(id));
         ClientResponse? client = await response.Content.ReadFromJsonAsync<ClientResponse>();
 
         // Then
@@ -59,7 +55,7 @@ public class ClientEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient factoryClient = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await factoryClient.GetAsync($"{ClientsURL}/{id}");
+        HttpResponseMessage response = await factoryClient.GetAsync(BaseURI(id));
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);

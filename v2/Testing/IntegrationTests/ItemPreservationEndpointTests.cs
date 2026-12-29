@@ -6,15 +6,10 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
-public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
+public class ItemPreservationEndpointTests : APIEndpointTests
 {
-    private const string PreservationURL = "http://localhost:5041/api/preservations";
-    private readonly FakeAPIFactory<Program> _factory;
-
-    public ItemPreservationEndpointTests(FakeAPIFactory<Program> factory)
-    {
-        _factory = factory;
-    }
+    protected override string Resource => "preservations";
+    public ItemPreservationEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
     public async Task GetAll_ReturnsOkWithPreservations()
@@ -23,7 +18,7 @@ public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Progra
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync(PreservationURL);
+        HttpResponseMessage response = await client.GetAsync(BaseURL);
         ICollection<ItemPreservationResponse>? contents = await response.Content.ReadFromJsonAsync<ICollection<ItemPreservationResponse>>();
 
         // Then
@@ -40,7 +35,7 @@ public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Progra
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{PreservationURL}/{id}");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
         ItemPreservationResponse? contents = await response.Content.ReadFromJsonAsync<ItemPreservationResponse>();
 
         // Then
@@ -57,7 +52,7 @@ public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Progra
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{PreservationURL}/{id}");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
         string error = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -73,7 +68,7 @@ public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Progra
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{PreservationURL}/{id}/items");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(id, "items"));
         ICollection<ItemResponse>? items = await response.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
 
         // Then
@@ -90,7 +85,7 @@ public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Progra
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{PreservationURL}/{id}/items");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(id, "items"));
 
         // Then
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
@@ -104,7 +99,7 @@ public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Progra
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{PreservationURL}/{id}/items");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(id, "items"));
         string? error = await response.Content.ReadAsStringAsync();
 
         // Then
