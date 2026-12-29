@@ -1,5 +1,7 @@
 namespace API.DTOs;
 
+using System.ComponentModel.DataAnnotations;
+
 public record WarehouseResponse
 {
     public required Guid ID { get; init; }
@@ -14,5 +16,16 @@ public record WarehouseResponse
 
 public record WarehouseRequest
 {
+    [Required]
+    [RegularExpression(@"^[A-Z]{3}-[A-Z]{3}$")]
+    public required string Code { get; init; }
 
+    [Required]
+    [MinLength(3)]
+    public required string Name { get; init; }
+
+    public required Guid AddressID { get; init; }
+
+    public required Guid ContactID { get; init; }
 }
+

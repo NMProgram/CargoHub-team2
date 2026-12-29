@@ -1,5 +1,6 @@
 namespace API.Controllers;
 
+using API.Errors;
 using API.Services;
 
 using Bogoware.Monads;
@@ -37,19 +38,22 @@ public abstract class APIController<TRequest, TResponse> : ControllerBase
         Result<TResponse> result = Service.Create(request);
         return result.Match<IActionResult>(
             success => CreatedAtAction(nameof(GetByID), new { id = GetID(success) }, success),
-            failure: BadRequest
+            failure: err => err is ConflictError conflict ? Conflict(conflict) : BadRequest(err)
         );
     }
 
     [HttpPut("{id:Guid}")]
     public virtual IActionResult Update(Guid id, TRequest request)
     {
-        Maybe<TResponse> found = Service.GetByID(id);
+        IActionResult HandleError(Error err) => err switch
+        {
+            NotFoundError => Create(request),
+            ConflictError => Conflict(err),
+            _ => BadRequest(err),
+        };
+    
         Result<TResponse> result = Service.UpdateByID(id, request);
-        return result.Match<IActionResult>(
-            success => found.IsSome ? Ok(success) : CreatedAtAction(nameof(GetByID), new { id = GetID(success) }, success),
-            failure: BadRequest
-        );
+        return result.Match(success => Ok(success), failure: HandleError);
     }
 
     [HttpDelete("{id:Guid}")]
