@@ -26,7 +26,7 @@ public abstract class APIEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     {
         var req = new LoginRequest
         {
-            Name = "TestUser",
+            Name = apiKey,
             APIKey = apiKey
         };
 

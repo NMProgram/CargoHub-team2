@@ -11,7 +11,7 @@ public class AuthEndpointTests : APIEndpointTests
     protected override string Resource => "auth";
     private static LoginRequest BaseLoginRequest(string apiKey) => new LoginRequest
     {
-        Name = "TestUser",
+        Name = apiKey,
         APIKey = apiKey
     };
 
@@ -21,7 +21,7 @@ public class AuthEndpointTests : APIEndpointTests
     public async Task Login_Success_ReturnsOKWithToken()
     {
         // Setup
-        LoginRequest req = BaseLoginRequest("Testing");
+        LoginRequest req = BaseLoginRequest("Dashboard User");
         
         // Given
         HttpClient client = _factory.CreateClient();
@@ -37,8 +37,8 @@ public class AuthEndpointTests : APIEndpointTests
     }
 
     [Theory]
-    [InlineData("testing")]
-    [InlineData("Testing!")]
+    [InlineData("dashboarduser")]
+    [InlineData("Dashboard User!")]
     public async Task Login_Failure_ReturnsUnauthorizedWithError(string apiKey)
     {
         // Setup
