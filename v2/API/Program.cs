@@ -31,6 +31,8 @@ public class Program
 
         app.UseAuthentication();
 
+        app.UseAuthorization();
+
         app.Run();
     }
 
@@ -65,6 +67,8 @@ public class Program
             {
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
+                    ValidateAudience = false,
+                    ValidateIssuer = false,
                     ValidateIssuerSigningKey = true,
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key))
                 };
