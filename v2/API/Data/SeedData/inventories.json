@@ -3900,16 +3900,6 @@
         "UpdatedAt": "2024-11-29T01:54:40Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-0000000001c6",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 457,
-        "QuantityExpected": 133,
-        "QuantityOrdered": 44,
-        "QuantityAllocated": 0,
-        "CreatedAt": "2024-10-22T07:35:41Z",
-        "UpdatedAt": "2024-10-25T20:17:07Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-000000000175",
         "LocationID": "00000000-0000-0000-0000-0000000000f3",
         "QuantityOnHand": 400,
@@ -5138,16 +5128,6 @@
         "QuantityAllocated": 129,
         "CreatedAt": "2026-01-21T07:51:37Z",
         "UpdatedAt": "2026-01-25T10:47:31Z"
-    },
-    {
-        "ItemID": "00000000-0000-0000-0000-000000000075",
-        "LocationID": "00000000-0000-0000-0000-000000000144",
-        "QuantityOnHand": 467,
-        "QuantityExpected": 192,
-        "QuantityOrdered": 103,
-        "QuantityAllocated": 90,
-        "CreatedAt": "2026-04-22T11:33:57Z",
-        "UpdatedAt": "2026-04-27T08:23:22Z"
     },
     {
         "ItemID": "00000000-0000-0000-0000-0000000001d2",
@@ -6720,16 +6700,6 @@
         "UpdatedAt": "2024-04-20T11:25:17Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-0000000001df",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 326,
-        "QuantityExpected": 49,
-        "QuantityOrdered": 105,
-        "QuantityAllocated": 159,
-        "CreatedAt": "2025-07-10T22:15:32Z",
-        "UpdatedAt": "2025-07-12T21:47:42Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-0000000000e4",
         "LocationID": "00000000-0000-0000-0000-0000000000b1",
         "QuantityOnHand": 8,
@@ -7338,16 +7308,6 @@
         "QuantityAllocated": 76,
         "CreatedAt": "2025-02-07T06:29:24Z",
         "UpdatedAt": "2025-02-12T22:00:59Z"
-    },
-    {
-        "ItemID": "00000000-0000-0000-0000-0000000000a5",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 9,
-        "QuantityExpected": 39,
-        "QuantityOrdered": 75,
-        "QuantityAllocated": 4,
-        "CreatedAt": "2025-08-18T12:24:47Z",
-        "UpdatedAt": "2025-08-23T20:09:15Z"
     },
     {
         "ItemID": "00000000-0000-0000-0000-00000000017b",
@@ -10660,16 +10620,6 @@
         "UpdatedAt": "2024-06-11T18:34:01Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-0000000000a8",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 89,
-        "QuantityExpected": 76,
-        "QuantityOrdered": 23,
-        "QuantityAllocated": 48,
-        "CreatedAt": "2024-12-18T01:43:11Z",
-        "UpdatedAt": "2024-12-22T15:19:10Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-000000000256",
         "LocationID": "00000000-0000-0000-0000-0000000000de",
         "QuantityOnHand": 12,
@@ -10718,16 +10668,6 @@
         "QuantityAllocated": 18,
         "CreatedAt": "2024-05-26T02:11:22Z",
         "UpdatedAt": "2024-05-29T14:41:26Z"
-    },
-    {
-        "ItemID": "00000000-0000-0000-0000-000000000066",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 428,
-        "QuantityExpected": 70,
-        "QuantityOrdered": 122,
-        "QuantityAllocated": 197,
-        "CreatedAt": "2025-04-10T19:17:19Z",
-        "UpdatedAt": "2025-04-11T13:20:57Z"
     },
     {
         "ItemID": "00000000-0000-0000-0000-00000000001e",
@@ -11098,16 +11038,6 @@
         "QuantityAllocated": 147,
         "CreatedAt": "2026-04-09T19:51:48Z",
         "UpdatedAt": "2026-04-11T02:17:24Z"
-    },
-    {
-        "ItemID": "00000000-0000-0000-0000-0000000000c6",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 186,
-        "QuantityExpected": 46,
-        "QuantityOrdered": 132,
-        "QuantityAllocated": 96,
-        "CreatedAt": "2024-09-27T18:43:20Z",
-        "UpdatedAt": "2024-09-29T05:43:34Z"
     },
     {
         "ItemID": "00000000-0000-0000-0000-0000000000dc",
@@ -12910,16 +12840,6 @@
         "UpdatedAt": "2025-03-18T15:01:51Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-000000000075",
-        "LocationID": "00000000-0000-0000-0000-0000000000ac",
-        "QuantityOnHand": 403,
-        "QuantityExpected": 163,
-        "QuantityOrdered": 150,
-        "QuantityAllocated": 58,
-        "CreatedAt": "2026-02-04T14:28:22Z",
-        "UpdatedAt": "2026-02-05T15:32:11Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-000000000151",
         "LocationID": "00000000-0000-0000-0000-000000000014",
         "QuantityOnHand": 22,
@@ -13540,16 +13460,6 @@
         "UpdatedAt": "2024-10-16T23:03:51Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-000000000160",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 71,
-        "QuantityExpected": 118,
-        "QuantityOrdered": 67,
-        "QuantityAllocated": 29,
-        "CreatedAt": "2024-04-10T13:18:58Z",
-        "UpdatedAt": "2024-04-13T07:30:06Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-0000000000f5",
         "LocationID": "00000000-0000-0000-0000-000000000151",
         "QuantityOnHand": 294,
@@ -13820,16 +13730,6 @@
         "UpdatedAt": "2025-05-21T12:49:27Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-000000000075",
-        "LocationID": "00000000-0000-0000-0000-00000000018c",
-        "QuantityOnHand": 183,
-        "QuantityExpected": 35,
-        "QuantityOrdered": 144,
-        "QuantityAllocated": 131,
-        "CreatedAt": "2024-02-11T19:05:30Z",
-        "UpdatedAt": "2024-02-17T07:31:09Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-0000000001f4",
         "LocationID": "00000000-0000-0000-0000-000000000001",
         "QuantityOnHand": 329,
@@ -13998,16 +13898,6 @@
         "QuantityAllocated": 4,
         "CreatedAt": "2024-06-03T21:56:54Z",
         "UpdatedAt": "2024-06-09T11:59:13Z"
-    },
-    {
-        "ItemID": "00000000-0000-0000-0000-000000000075",
-        "LocationID": "00000000-0000-0000-0000-0000000000df",
-        "QuantityOnHand": 137,
-        "QuantityExpected": 143,
-        "QuantityOrdered": 93,
-        "QuantityAllocated": 7,
-        "CreatedAt": "2025-01-10T01:41:30Z",
-        "UpdatedAt": "2025-01-16T13:58:40Z"
     },
     {
         "ItemID": "00000000-0000-0000-0000-000000000149",
@@ -17330,16 +17220,6 @@
         "UpdatedAt": "2026-06-22T05:57:13Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-0000000001ef",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 212,
-        "QuantityExpected": 32,
-        "QuantityOrdered": 73,
-        "QuantityAllocated": 42,
-        "CreatedAt": "2026-01-12T08:44:30Z",
-        "UpdatedAt": "2026-01-17T07:51:25Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-000000000188",
         "LocationID": "00000000-0000-0000-0000-000000000164",
         "QuantityOnHand": 64,
@@ -19400,16 +19280,6 @@
         "UpdatedAt": "2025-12-07T09:17:54Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-000000000075",
-        "LocationID": "00000000-0000-0000-0000-0000000000f1",
-        "QuantityOnHand": 37,
-        "QuantityExpected": 49,
-        "QuantityOrdered": 107,
-        "QuantityAllocated": 19,
-        "CreatedAt": "2025-01-25T15:43:18Z",
-        "UpdatedAt": "2025-01-28T22:02:42Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-00000000000f",
         "LocationID": "00000000-0000-0000-0000-0000000000d7",
         "QuantityOnHand": 15,
@@ -20390,16 +20260,6 @@
         "UpdatedAt": "2024-05-06T12:23:10Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-000000000226",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 136,
-        "QuantityExpected": 163,
-        "QuantityOrdered": 88,
-        "QuantityAllocated": 94,
-        "CreatedAt": "2024-12-10T15:41:53Z",
-        "UpdatedAt": "2024-12-16T12:36:24Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-0000000000f9",
         "LocationID": "00000000-0000-0000-0000-0000000000b0",
         "QuantityOnHand": 88,
@@ -21030,16 +20890,6 @@
         "UpdatedAt": "2025-09-02T20:25:16Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-00000000019a",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 234,
-        "QuantityExpected": 85,
-        "QuantityOrdered": 88,
-        "QuantityAllocated": 227,
-        "CreatedAt": "2024-06-13T02:53:10Z",
-        "UpdatedAt": "2024-06-15T05:00:39Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-00000000024d",
         "LocationID": "00000000-0000-0000-0000-0000000000e3",
         "QuantityOnHand": 204,
@@ -21568,16 +21418,6 @@
         "QuantityAllocated": 114,
         "CreatedAt": "2024-09-23T22:18:18Z",
         "UpdatedAt": "2024-09-26T21:39:12Z"
-    },
-    {
-        "ItemID": "00000000-0000-0000-0000-000000000187",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 44,
-        "QuantityExpected": 110,
-        "QuantityOrdered": 131,
-        "QuantityAllocated": 21,
-        "CreatedAt": "2025-06-04T10:07:48Z",
-        "UpdatedAt": "2025-06-06T05:50:28Z"
     },
     {
         "ItemID": "00000000-0000-0000-0000-000000000099",
@@ -22818,16 +22658,6 @@
         "QuantityAllocated": 12,
         "CreatedAt": "2024-11-14T01:19:24Z",
         "UpdatedAt": "2024-11-15T13:59:55Z"
-    },
-    {
-        "ItemID": "00000000-0000-0000-0000-000000000174",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 419,
-        "QuantityExpected": 62,
-        "QuantityOrdered": 70,
-        "QuantityAllocated": 402,
-        "CreatedAt": "2024-12-18T18:12:57Z",
-        "UpdatedAt": "2024-12-24T06:33:24Z"
     },
     {
         "ItemID": "00000000-0000-0000-0000-00000000001a",
@@ -28110,16 +27940,6 @@
         "UpdatedAt": "2025-03-19T16:08:49Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-000000000075",
-        "LocationID": "00000000-0000-0000-0000-0000000000ef",
-        "QuantityOnHand": 459,
-        "QuantityExpected": 183,
-        "QuantityOrdered": 141,
-        "QuantityAllocated": 231,
-        "CreatedAt": "2024-04-01T00:06:33Z",
-        "UpdatedAt": "2024-04-01T04:15:12Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-000000000089",
         "LocationID": "00000000-0000-0000-0000-0000000000f8",
         "QuantityOnHand": 272,
@@ -33080,16 +32900,6 @@
         "UpdatedAt": "2024-08-22T23:15:26Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-000000000075",
-        "LocationID": "00000000-0000-0000-0000-000000000009",
-        "QuantityOnHand": 43,
-        "QuantityExpected": 94,
-        "QuantityOrdered": 15,
-        "QuantityAllocated": 29,
-        "CreatedAt": "2025-03-20T16:29:04Z",
-        "UpdatedAt": "2025-03-24T09:43:56Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-000000000252",
         "LocationID": "00000000-0000-0000-0000-00000000007e",
         "QuantityOnHand": 207,
@@ -34740,16 +34550,6 @@
         "UpdatedAt": "2024-12-10T15:13:03Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-000000000075",
-        "LocationID": "00000000-0000-0000-0000-000000000062",
-        "QuantityOnHand": 350,
-        "QuantityExpected": 14,
-        "QuantityOrdered": 58,
-        "QuantityAllocated": 249,
-        "CreatedAt": "2025-02-01T02:42:46Z",
-        "UpdatedAt": "2025-02-07T03:16:43Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-000000000050",
         "LocationID": "00000000-0000-0000-0000-0000000000ef",
         "QuantityOnHand": 396,
@@ -36158,16 +35958,6 @@
         "QuantityAllocated": 32,
         "CreatedAt": "2024-03-30T14:39:22Z",
         "UpdatedAt": "2024-04-05T13:57:48Z"
-    },
-    {
-        "ItemID": "00000000-0000-0000-0000-000000000075",
-        "LocationID": "00000000-0000-0000-0000-000000000061",
-        "QuantityOnHand": 351,
-        "QuantityExpected": 196,
-        "QuantityOrdered": 12,
-        "QuantityAllocated": 164,
-        "CreatedAt": "2024-01-07T19:24:43Z",
-        "UpdatedAt": "2024-01-08T10:57:21Z"
     },
     {
         "ItemID": "00000000-0000-0000-0000-0000000001ee",
@@ -38870,16 +38660,6 @@
         "UpdatedAt": "2025-05-13T07:15:10Z"
     },
     {
-        "ItemID": "00000000-0000-0000-0000-0000000001a3",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 366,
-        "QuantityExpected": 121,
-        "QuantityOrdered": 55,
-        "QuantityAllocated": 85,
-        "CreatedAt": "2024-09-11T20:46:56Z",
-        "UpdatedAt": "2024-09-15T02:48:54Z"
-    },
-    {
         "ItemID": "00000000-0000-0000-0000-0000000000ea",
         "LocationID": "00000000-0000-0000-0000-0000000000fb",
         "QuantityOnHand": 97,
@@ -39858,16 +39638,6 @@
         "QuantityAllocated": 21,
         "CreatedAt": "2024-01-12T07:49:58Z",
         "UpdatedAt": "2024-01-19T03:36:35Z"
-    },
-    {
-        "ItemID": "00000000-0000-0000-0000-000000000020",
-        "LocationID": "00000000-0000-0000-0000-000000000075",
-        "QuantityOnHand": 211,
-        "QuantityExpected": 133,
-        "QuantityOrdered": 29,
-        "QuantityAllocated": 173,
-        "CreatedAt": "2025-05-03T00:12:59Z",
-        "UpdatedAt": "2025-05-03T06:38:05Z"
     },
     {
         "ItemID": "00000000-0000-0000-0000-00000000023e",
