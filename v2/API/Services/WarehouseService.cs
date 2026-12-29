@@ -1,7 +1,5 @@
 namespace API.Services;
 
-using System.Diagnostics;
-
 using API.DTOs;
 using API.Errors;
 using API.Factories;

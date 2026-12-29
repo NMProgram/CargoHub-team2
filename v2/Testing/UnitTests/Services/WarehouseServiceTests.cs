@@ -214,7 +214,7 @@ public class WarehouseServiceTests
         _warehouses.Setup(r => r.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations))
             .Returns(default(Warehouse))
             .Verifiable();
-        
+
         // Given
         WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
 
@@ -241,7 +241,7 @@ public class WarehouseServiceTests
         _addresses.Setup(r => r.FindFirst(a => a.ID == req.AddressID))
             .Returns(default(Address))
             .Verifiable();
-        
+
         // Given
         WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
 
@@ -264,11 +264,11 @@ public class WarehouseServiceTests
 
         _warehouses.Setup(r => r.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations))
             .Returns(WarehouseFactory.ExampleWarehouse1);
-        
+
         _warehouses.Setup(r => r.FindFirst(w => w.AddressID == req.AddressID))
             .Returns(WarehouseFactory.ExampleWarehouse2)
             .Verifiable();
-        
+
         // Given
         WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
 
@@ -291,14 +291,14 @@ public class WarehouseServiceTests
 
         _warehouses.Setup(r => r.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations))
             .Returns(WarehouseFactory.ExampleWarehouse1);
-        
+
         _addresses.Setup(r => r.FindFirst(a => a.ID == req.AddressID))
             .Returns(AddressFactory.ExampleAddress1);
-        
+
         _contacts.Setup(r => r.FindFirst(c => c.ID == req.ContactID))
             .Returns(default(Contact))
             .Verifiable();
-        
+
         // Given
         WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
 
@@ -321,11 +321,11 @@ public class WarehouseServiceTests
 
         _warehouses.Setup(r => r.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations))
             .Returns(WarehouseFactory.ExampleWarehouse1);
-        
+
         _warehouses.Setup(r => r.FindFirst(w => w.Name.ToLower() == req.Name.ToLower()))
             .Returns(WarehouseFactory.ExampleWarehouse2)
             .Verifiable();
-        
+
         // Given
         WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
 
@@ -350,10 +350,10 @@ public class WarehouseServiceTests
 
         _warehouses.Setup(r => r.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations))
             .Returns(WarehouseFactory.ExampleWarehouse1);
-        
+
         _addresses.Setup(r => r.FindFirst(a => a.ID == req.AddressID))
             .Returns(address);
-        
+
         _contacts.Setup(r => r.FindFirst(c => c.ID == req.ContactID))
             .Returns(contact);
 

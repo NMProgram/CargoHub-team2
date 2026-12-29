@@ -222,7 +222,7 @@ public class WarehouseControllersTests
 
         _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>()))
             .Returns(Result.Failure<WarehouseResponse>(err));
-        
+
         _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
             .Returns(Result.Success(exp));
 
@@ -247,7 +247,7 @@ public class WarehouseControllersTests
 
         _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>()))
             .Returns(Result.Failure<WarehouseResponse>(updateErr));
-        
+
         _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
             .Returns(Result.Failure<WarehouseResponse>(createErr));
 
@@ -272,7 +272,7 @@ public class WarehouseControllersTests
 
         _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<WarehouseRequest>()))
             .Returns(Result.Failure<WarehouseResponse>(updateErr));
-        
+
         _mock.Setup(s => s.Create(It.IsAny<WarehouseRequest>()))
             .Returns(Result.Failure<WarehouseResponse>(createErr));
 
