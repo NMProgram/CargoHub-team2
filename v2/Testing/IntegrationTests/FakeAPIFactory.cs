@@ -50,10 +50,40 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
     {
         DateTimeOffset offset = new DateTime(2025, 8, 20, 0, 0, 0, kind: DateTimeKind.Utc);
 
-        User user = new User
+        User fm = new User
         {
             Name = "TestUser",
-            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Testing")
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Facility Manager")
+        };
+        
+        User op = new User
+        {
+            Name = "TestUser",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Order Picker")
+        };
+
+        User sgu = new User
+        {
+            Name = "TestUser",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Smartglass Reader")
+        };
+
+        User receiveUser = new User
+        {
+            Name = "TestUser",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Receiving Station User")
+        };
+
+        User shipUser = new User
+        {
+            Name = "TestUser",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Shipping Station User")
+        };
+
+        User dashboard = new User
+        {
+            Name = "TestUser",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Dashboard User")
         };
 
         Warehouse warehouse = new Warehouse
@@ -236,7 +266,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = offset,
         };
 
-        ctx.Users.AddRange(user);
+        ctx.Users.AddRange(fm, op, sgu, receiveUser, shipUser, dashboard);
         ctx.Clients.AddRange(client);
         ctx.Warehouses.AddRange(warehouse, warehouseNoLocations);
         ctx.Locations.AddRange(location);
