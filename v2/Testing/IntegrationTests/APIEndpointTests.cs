@@ -31,7 +31,7 @@ public abstract class APIEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         };
 
         var client = _factory.CreateClient();
-        var msg = await client.PostAsJsonAsync(BaseURL + "/login", req);
+        var msg = await client.PostAsJsonAsync(BaseURL + "/auth/login", req);
         return await msg.Content.ReadFromJsonAsync<TokenResponse>()
             ?? throw new ArgumentException("Invalid Login details provided.", nameof(apiKey));
     }
