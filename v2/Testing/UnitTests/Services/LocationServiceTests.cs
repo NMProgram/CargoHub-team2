@@ -156,4 +156,115 @@ public class LocationServiceTests
         Assert.IsType<ConflictError>(response.Error);
         _locations.Verify(l => l.SaveChanges(), Times.Never());
     }
+
+    [Fact]
+    public void UpdateByID_ValidLocation_ReturnsSuccessWithUpdatedLocation()
+    {
+        // Setup
+        DateTimeOffset timeExecuted = DateTimeOffset.UtcNow;
+
+        Guid id = Guid.NewGuid();
+        LocationRequest req = BaseRequest(It.IsAny<Guid>());
+        Location exp = LocationFactory.ExampleLocation1;
+
+        _locations.Setup(r => r.FindFirst(l => l.ID == id))
+            .Returns(exp);
+
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == req.WarehouseID))
+            .Returns(WarehouseFactory.ExampleWarehouse1);
+
+        // Given
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
+
+        // When
+        Result<LocationResponse> response = service.UpdateByID(id, req);
+
+        // Then
+        Assert.True(response.IsSuccess);
+        Assert.NotNull(response.Value);
+        Assert.Equal(req.Name, response.Value.Name);
+        Assert.Equal(req.Code, response.Value.Code);
+        Assert.True(exp.UpdatedAt > timeExecuted);
+        _locations.Verify(l => l.SaveChanges(), Times.Once());
+    }
+
+    [Fact]
+    public void UpdateByID_LocationNotFound_ReturnsNotFoundError()
+    {
+        // Setup
+        Guid id = Guid.NewGuid();
+        LocationRequest req = BaseRequest(It.IsAny<Guid>());
+
+        _locations.Setup(r => r.FindFirst(l => l.ID == id))
+            .Returns(default(Location))
+            .Verifiable();
+
+        // Given
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
+
+        // When
+        Result<LocationResponse> response = service.UpdateByID(id, req);
+
+        // Then
+        Assert.True(response.IsFailure);
+        Assert.IsType<NotFoundError>(response.Error);
+        _locations.Verify();
+        _locations.Verify(l => l.SaveChanges(), Times.Never());
+    }
+
+    [Fact]
+    public void UpdateByID_WarehouseNotFound_ReturnsNotFoundError()
+    {
+        // Setup
+        Guid id = Guid.NewGuid();
+        Warehouse warehouse = WarehouseFactory.ExampleWarehouse1;
+        LocationRequest req = BaseRequest(warehouse.ID);
+
+        _locations.Setup(r => r.FindFirst(l => l.ID == id))
+            .Returns(LocationFactory.ExampleLocation1);
+
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == req.WarehouseID))
+            .Returns(default(Warehouse))
+            .Verifiable();
+
+        // Given
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
+
+        // When
+        Result<LocationResponse> response = service.UpdateByID(id, req);
+
+        // Then
+        Assert.True(response.IsFailure);
+        Assert.IsType<NotFoundError>(response.Error);
+        _warehouses.Verify();
+        _locations.Verify(l => l.SaveChanges(), Times.Never());
+    }
+
+    [Fact]
+    public void UpdateByID_DuplicateCode_ReturnsConflictError()
+    {
+        // Setup
+        Guid id = Guid.NewGuid();
+        Warehouse warehouse = WarehouseFactory.ExampleWarehouse1;
+        LocationRequest req = BaseRequest(warehouse.ID);
+
+        _locations.Setup(r => r.FindFirst(l => l.ID == id))
+            .Returns(LocationFactory.ExampleLocation1);
+
+        _locations.Setup(r => r.FindFirst(l => l.Code == req.Code))
+            .Returns(LocationFactory.ExampleLocation1)
+            .Verifiable();
+
+        // Given
+        LocationService service = new LocationService(_locations.Object, _warehouses.Object);
+
+        // When
+        Result<LocationResponse> response = service.UpdateByID(id, req);
+
+        // Then
+        Assert.True(response.IsFailure);
+        Assert.IsType<ConflictError>(response.Error);
+        _locations.Verify();
+        _locations.Verify(l => l.SaveChanges(), Times.Never());
+    }
 }

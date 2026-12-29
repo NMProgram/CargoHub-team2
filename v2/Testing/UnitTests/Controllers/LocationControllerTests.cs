@@ -126,7 +126,7 @@ public class LocationControllersTests
     }
 
     [Fact]
-    public void Create_NotFoundError_ReturnsBadRequest()
+    public void Create_NotFoundError_ReturnsNotFound()
     {
         // Setup
         Error err = new NotFoundError("Error");
@@ -142,8 +142,79 @@ public class LocationControllersTests
         IActionResult response = controller.Create(It.IsAny<LocationRequest>());
 
         // Then
-        var result = Assert.IsType<BadRequestObjectResult>(response);
+        var result = Assert.IsType<NotFoundObjectResult>(response);
         Assert.Equal(err, result.Value);
+        _mock.Verify();
+    }
+
+    [Fact]
+    public void UpdateByID_NotFoundError_ReturnsNotFound()
+    {
+        // Setup
+        Error putErr = new NotFoundError("Error");
+        Error postErr = new NotFoundError("Error");
+
+        _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<LocationRequest>()))
+            .Returns(Result.Failure<LocationResponse>(putErr))
+            .Verifiable();
+
+        _mock.Setup(s => s.Create(It.IsAny<LocationRequest>()))
+            .Returns(Result.Failure<LocationResponse>(postErr))
+            .Verifiable();
+
+        // Given
+        LocationsController controller = new LocationsController(_mock.Object);
+
+        // When
+        IActionResult response = controller.Update(It.IsAny<Guid>(), It.IsAny<LocationRequest>());
+
+        // Then
+        var result = Assert.IsType<NotFoundObjectResult>(response);
+        Assert.Equal(postErr, result.Value);
+        _mock.Verify();
+    }
+
+    [Fact]
+    public void UpdateByID_ConflictError_ReturnsConflict()
+    {
+        // Setup
+        Error putErr = new ConflictError("Error");
+
+        _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<LocationRequest>()))
+            .Returns(Result.Failure<LocationResponse>(putErr))
+            .Verifiable();
+
+        // Given
+        LocationsController controller = new LocationsController(_mock.Object);
+
+        // When
+        IActionResult response = controller.Update(It.IsAny<Guid>(), It.IsAny<LocationRequest>());
+
+        // Then
+        var result = Assert.IsType<ConflictObjectResult>(response);
+        Assert.Equal(putErr, result.Value);
+        _mock.Verify();
+    }
+
+    [Fact]
+    public void UpdateByID_LogicError_ReturnsBadRequest()
+    {
+        // Setup
+        Error putErr = new LogicError("Error");
+
+        _mock.Setup(s => s.UpdateByID(It.IsAny<Guid>(), It.IsAny<LocationRequest>()))
+            .Returns(Result.Failure<LocationResponse>(putErr))
+            .Verifiable();
+
+        // Given
+        LocationsController controller = new LocationsController(_mock.Object);
+
+        // When
+        IActionResult response = controller.Update(It.IsAny<Guid>(), It.IsAny<LocationRequest>());
+
+        // Then
+        var result = Assert.IsType<BadRequestObjectResult>(response);
+        Assert.Equal(putErr, result.Value);
         _mock.Verify();
     }
 }

@@ -21,32 +21,23 @@ public class LocationService : ILocationService
 
     public Result<LocationResponse> Create(LocationRequest request)
     {
-        Location? withCode = _locations.FindFirst(l => l.Code == request.Code);
-        if (withCode is not null)
+        return Validate(request, (warehouse) =>
         {
-            return Result.Failure<LocationResponse>(new ConflictError($"Location with ID `{withCode.ID}` already uses code `{request.Code}`."));
-        }
+            Location location = new Location
+            {
+                Warehouse = warehouse,
+                Code = request.Code,
+                Name = request.Name,
+                CreatedAt = DateTimeOffset.UtcNow,
+                UpdatedAt = DateTimeOffset.UtcNow
+            };
 
-        Warehouse? found = _warehouses.FindFirst(w => w.ID == request.WarehouseID);
-        if (found is null)
-        {
-            return Result.Failure<LocationResponse>(new NotFoundError($"No warehouse with ID `{request.WarehouseID}` was found."));
-        }
+            _locations.Add(location);
 
-        Location location = new Location
-        {
-            Warehouse = found,
-            Code = request.Code,
-            Name = request.Name,
-            CreatedAt = DateTimeOffset.UtcNow,
-            UpdatedAt = DateTimeOffset.UtcNow
-        };
+            _locations.SaveChanges();
 
-        _locations.Add(location);
-
-        _locations.SaveChanges();
-
-        return LocationFactory.ToResponse(location);
+            return location;
+        });
     }
 
     public bool DeleteByID(Guid id)
@@ -68,6 +59,39 @@ public class LocationService : ILocationService
 
     public Result<LocationResponse> UpdateByID(Guid id, LocationRequest request)
     {
-        throw new NotImplementedException();
+        Location? found = _locations.FindFirst(l => l.ID == id);
+        if (found is null)
+        {
+            return Result.Failure<LocationResponse>(new NotFoundError($"No Location with ID `{id}` was found."));
+        }
+
+        return Validate(request, (warehouse) =>
+        {
+            found.Name = request.Name;
+            found.Code = request.Code;
+            found.Warehouse = warehouse;
+            found.UpdatedAt = DateTimeOffset.UtcNow;
+
+            _locations.SaveChanges();
+
+            return found;
+        });
+    }
+
+    private Result<LocationResponse> Validate(LocationRequest request, Func<Warehouse, Location> onSuccess)
+    {
+        Location? withCode = _locations.FindFirst(l => l.Code == request.Code);
+        if (withCode is not null)
+        {
+            return Result.Failure<LocationResponse>(new ConflictError($"Location `{withCode.Name}` already uses code `{request.Code}`."));
+        }
+
+        Warehouse? warehouse = _warehouses.FindFirst(w => w.ID == request.WarehouseID);
+        if (warehouse is null)
+        {
+            return Result.Failure<LocationResponse>(new NotFoundError($"No warehouse with ID `{request.WarehouseID}` was found."));
+        }
+
+        return Result.Success(LocationFactory.ToResponse(onSuccess(warehouse)));
     }
 }

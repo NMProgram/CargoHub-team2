@@ -35,10 +35,17 @@ public abstract class APIController<TRequest, TResponse> : ControllerBase
     [HttpPost]
     public virtual IActionResult Create(TRequest request)
     {
+        IActionResult HandleError(Error err) => err switch
+        {
+            NotFoundError => NotFound(err),
+            ConflictError => Conflict(err),
+            _ => BadRequest(err),
+        };
+
         Result<TResponse> result = Service.Create(request);
-        return result.Match<IActionResult>(
+        return result.Match(
             success => CreatedAtAction(nameof(GetByID), new { id = GetID(success) }, success),
-            failure: err => err is ConflictError conflict ? Conflict(conflict) : BadRequest(err)
+            failure: HandleError
         );
     }
 
