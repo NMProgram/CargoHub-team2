@@ -49,6 +49,13 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
     private static void SeedDatabase(CargoHubDbContext ctx)
     {
         DateTimeOffset offset = new DateTime(2025, 8, 20, 0, 0, 0, kind: DateTimeKind.Utc);
+
+        User user = new User
+        {
+            Name = "TestUser",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Testing")
+        };
+
         Warehouse warehouse = new Warehouse
         {
             ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
@@ -229,6 +236,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = offset,
         };
 
+        ctx.Users.AddRange(user);
         ctx.Clients.AddRange(client);
         ctx.Warehouses.AddRange(warehouse, warehouseNoLocations);
         ctx.Locations.AddRange(location);
