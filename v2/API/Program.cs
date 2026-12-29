@@ -1,5 +1,6 @@
 namespace API;
 
+using API.Exceptions;
 using API.Repositories;
 using API.Services;
 
@@ -20,6 +21,8 @@ public class Program
         }
 
         app.MapControllers();
+
+        app.UseExceptionHandler();
 
         app.Run();
     }
@@ -54,5 +57,7 @@ public class Program
     .AddScoped<IItemPreservationService, ItemPreservationService>()
     .AddScoped<IClientService, ClientService>()
     .AddScoped<IItemAssortmentService, ItemAssortmentService>()
+    .AddExceptionHandler<ExceptionHandler>()
+    .AddProblemDetails()
     .AddControllers();
 }
