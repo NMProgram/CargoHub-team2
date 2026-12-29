@@ -6,21 +6,16 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
-public class AuthEndpointTests : IClassFixture<FakeAPIFactory<Program>>
+public class AuthEndpointTests : APIEndpointTests
 {
-    private const string AuthURL = "http://localhost:5041/api/auth";
-    private readonly FakeAPIFactory<Program> _factory;
-
+    protected override string Resource => "auth";
     private static LoginRequest BaseLoginRequest(string apiKey) => new LoginRequest
     {
         Name = "TestUser",
         APIKey = apiKey
     };
 
-    public AuthEndpointTests(FakeAPIFactory<Program> factory)
-    {
-        _factory = factory;
-    }
+    public AuthEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
     public async Task Login_Success_ReturnsOKWithToken()
@@ -32,7 +27,7 @@ public class AuthEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(AuthURL + "/login", req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURI("login"), req);
         TokenResponse? value = await response.Content.ReadFromJsonAsync<TokenResponse>();
 
         // Then
@@ -53,7 +48,7 @@ public class AuthEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(AuthURL + "/login", req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURI("/login"), req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
