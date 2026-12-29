@@ -19,7 +19,7 @@ public class ItemEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync(BaseURL);
+        HttpResponseMessage response = await client.GetAsync(ResourceURL);
         ICollection<ItemResponse>? items = await response.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
 
         // Then

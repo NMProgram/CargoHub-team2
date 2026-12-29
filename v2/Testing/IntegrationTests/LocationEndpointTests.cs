@@ -19,7 +19,7 @@ public class LocationEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync(BaseURL);
+        HttpResponseMessage response = await client.GetAsync(ResourceURL);
         ICollection<LocationResponse>? location = await response.Content.ReadFromJsonAsync<ICollection<LocationResponse>>();
 
         // Then
@@ -76,7 +76,7 @@ public class LocationEndpointTests : APIEndpointTests
         };
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
         Uri? location = response.Headers.Location;
         HttpResponseMessage found = await client.GetAsync(location?.AbsolutePath);
         LocationResponse? result = await found.Content.ReadFromJsonAsync<LocationResponse>();
@@ -104,7 +104,7 @@ public class LocationEndpointTests : APIEndpointTests
         };
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -127,7 +127,7 @@ public class LocationEndpointTests : APIEndpointTests
         };
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -150,7 +150,7 @@ public class LocationEndpointTests : APIEndpointTests
         };
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
