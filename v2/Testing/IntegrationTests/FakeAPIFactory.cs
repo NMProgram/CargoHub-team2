@@ -52,37 +52,37 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
 
         User fm = new User
         {
-            Name = "TestUser",
+            Name = "Facility Manager",
             APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Facility Manager")
         };
         
         User op = new User
         {
-            Name = "TestUser",
+            Name = "Order Picker",
             APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Order Picker")
         };
 
-        User sgu = new User
+        User sgr = new User
         {
-            Name = "TestUser",
+            Name = "Smartglass Reader",
             APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Smartglass Reader")
         };
 
         User receiveUser = new User
         {
-            Name = "TestUser",
+            Name = "Receiving Station User",
             APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Receiving Station User")
         };
 
         User shipUser = new User
         {
-            Name = "TestUser",
+            Name = "Shipping Station User",
             APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Shipping Station User")
         };
 
         User dashboard = new User
         {
-            Name = "TestUser",
+            Name = "Dashboard User",
             APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Dashboard User")
         };
 
@@ -266,7 +266,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = offset,
         };
 
-        ctx.Users.AddRange(fm, op, sgu, receiveUser, shipUser, dashboard);
+        ctx.Users.AddRange(fm, op, sgr, receiveUser, shipUser, dashboard);
         ctx.Clients.AddRange(client);
         ctx.Warehouses.AddRange(warehouse, warehouseNoLocations);
         ctx.Locations.AddRange(location);
