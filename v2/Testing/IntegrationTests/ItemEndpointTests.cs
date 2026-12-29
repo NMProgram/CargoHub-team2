@@ -6,15 +6,11 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
-public class ItemEndpointTests : IClassFixture<FakeAPIFactory<Program>>
+public class ItemEndpointTests : APIEndpointTests
 {
-    private const string ItemsURL = "http://localhost:5041/api/items";
-    private readonly FakeAPIFactory<Program> _factory;
+    protected override string Resource => "items";
 
-    public ItemEndpointTests(FakeAPIFactory<Program> factory)
-    {
-        _factory = factory;
-    }
+    public ItemEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
     public async Task GetAll_ReturnsOKWithItems()
@@ -23,7 +19,7 @@ public class ItemEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{ItemsURL}");
+        HttpResponseMessage response = await client.GetAsync(BaseURL);
         ICollection<ItemResponse>? items = await response.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
 
         // Then
@@ -40,7 +36,7 @@ public class ItemEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{ItemsURL}/{id}");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
         ItemResponse? item = await response.Content.ReadFromJsonAsync<ItemResponse>();
 
         // Then
@@ -57,7 +53,7 @@ public class ItemEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{ItemsURL}/{id}");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
