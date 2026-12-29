@@ -9,7 +9,7 @@ using API.DTOs;
 public class SupplierEndpointTests : APIEndpointTests
 {
     protected override string Resource => "suppliers";
-    
+
     public SupplierEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
