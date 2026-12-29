@@ -19,7 +19,7 @@ public class SupplierEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // when 
-        HttpResponseMessage response = await client.GetAsync(BaseURL);
+        HttpResponseMessage response = await client.GetAsync(ResourceURL);
 
         ICollection<SupplierResponse>? supplier = await response.Content.ReadFromJsonAsync<ICollection<SupplierResponse>>();
 

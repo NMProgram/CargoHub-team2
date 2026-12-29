@@ -19,7 +19,7 @@ public class WarehouseEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{BaseURL}");
+        HttpResponseMessage response = await client.GetAsync($"{ResourceURL}");
         ICollection<WarehouseResponse>? warehouse = await response.Content.ReadFromJsonAsync<ICollection<WarehouseResponse>>();
 
         // Then
@@ -70,7 +70,7 @@ public class WarehouseEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{BaseURL}/{id}/locations");
+        HttpResponseMessage response = await client.GetAsync($"{ResourceURL}/{id}/locations");
         ICollection<LocationResponse>? locations = await response.Content.ReadFromJsonAsync<ICollection<LocationResponse>>();
 
         // Then
@@ -87,7 +87,7 @@ public class WarehouseEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{BaseURL}/{id}/locations");
+        HttpResponseMessage response = await client.GetAsync($"{ResourceURL}/{id}/locations");
         string? error = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -103,7 +103,7 @@ public class WarehouseEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{BaseURL}/{id}/locations");
+        HttpResponseMessage response = await client.GetAsync($"{ResourceURL}/{id}/locations");
 
         // Then
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
@@ -127,7 +127,7 @@ public class WarehouseEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
         WarehouseResponse? added = await response.Content.ReadFromJsonAsync<WarehouseResponse>();
 
         // Then
@@ -157,7 +157,7 @@ public class WarehouseEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
         string? error = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -185,7 +185,7 @@ public class WarehouseEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
         string? error = await response.Content.ReadAsStringAsync();
 
         // Then
