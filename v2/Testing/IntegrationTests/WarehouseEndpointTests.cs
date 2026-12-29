@@ -6,15 +6,11 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
-public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
+public class WarehouseEndpointTests : APIEndpointTests
 {
-    private const string WarehousesURL = "http://localhost:5041/api/warehouses";
-    private readonly FakeAPIFactory<Program> _factory;
+    protected override string Resource => "warehouses";
 
-    public WarehouseEndpointTests(FakeAPIFactory<Program> factory)
-    {
-        _factory = factory;
-    }
+    public WarehouseEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
     public async Task GetAll_ReturnsOKWithWarehouses()
@@ -23,7 +19,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{WarehousesURL}");
+        HttpResponseMessage response = await client.GetAsync($"{BaseURL}");
         ICollection<WarehouseResponse>? warehouse = await response.Content.ReadFromJsonAsync<ICollection<WarehouseResponse>>();
 
         // Then
@@ -41,7 +37,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{WarehousesURL}/{id}");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
         WarehouseResponse? warehouse = await response.Content.ReadFromJsonAsync<WarehouseResponse>();
 
         // Then
@@ -59,7 +55,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{WarehousesURL}/{id}");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
@@ -74,7 +70,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{WarehousesURL}/{id}/locations");
+        HttpResponseMessage response = await client.GetAsync($"{BaseURL}/{id}/locations");
         ICollection<LocationResponse>? locations = await response.Content.ReadFromJsonAsync<ICollection<LocationResponse>>();
 
         // Then
@@ -91,7 +87,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{WarehousesURL}/{id}/locations");
+        HttpResponseMessage response = await client.GetAsync($"{BaseURL}/{id}/locations");
         string? error = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -107,7 +103,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{WarehousesURL}/{id}/locations");
+        HttpResponseMessage response = await client.GetAsync($"{BaseURL}/{id}/locations");
 
         // Then
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
@@ -131,7 +127,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(WarehousesURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
         WarehouseResponse? added = await response.Content.ReadFromJsonAsync<WarehouseResponse>();
 
         // Then
@@ -161,7 +157,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(WarehousesURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
         string? error = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -189,7 +185,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(WarehousesURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
         string? error = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -215,7 +211,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.PutAsJsonAsync($"{WarehousesURL}/{id}", req);
+        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(id), req);
         WarehouseResponse? updated = await response.Content.ReadFromJsonAsync<WarehouseResponse>();
 
         // Then
@@ -242,10 +238,10 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage oldResponse = await client.GetAsync($"{WarehousesURL}/{id}");
+        HttpResponseMessage oldResponse = await client.GetAsync(BaseURI(id));
         WarehouseResponse? oldWarehouse = await oldResponse.Content.ReadFromJsonAsync<WarehouseResponse>();
 
-        HttpResponseMessage response = await client.PutAsJsonAsync($"{WarehousesURL}/{id}", req);
+        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(id), req);
         WarehouseResponse? updated = await response.Content.ReadFromJsonAsync<WarehouseResponse>();
 
         // Then
@@ -273,7 +269,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.PutAsJsonAsync($"{WarehousesURL}/{id}", req);
+        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(id), req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -299,7 +295,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.PutAsJsonAsync($"{WarehousesURL}/{id}", req);
+        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(id), req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -318,8 +314,8 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.DeleteAsync($"{WarehousesURL}/{id}");
-        HttpResponseMessage removed = await client.GetAsync($"{WarehousesURL}/{id}");
+        HttpResponseMessage response = await client.DeleteAsync(BaseURI(id));
+        HttpResponseMessage removed = await client.GetAsync(BaseURI(id));
         string? err = await removed.Content.ReadAsStringAsync();
 
         // Then
@@ -339,7 +335,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.DeleteAsync($"{WarehousesURL}/{id}");
+        HttpResponseMessage response = await client.DeleteAsync(BaseURI(id));
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
