@@ -211,7 +211,7 @@ public class WarehouseServiceTests
         Guid id = It.IsAny<Guid>();
         WarehouseRequest req = BaseRequest();
 
-        _warehouses.Setup(r => r.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations))
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == id))
             .Returns(default(Warehouse))
             .Verifiable();
 
@@ -235,7 +235,7 @@ public class WarehouseServiceTests
         Guid id = It.IsAny<Guid>();
         WarehouseRequest req = BaseRequest();
 
-        _warehouses.Setup(r => r.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations))
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == id))
             .Returns(WarehouseFactory.ExampleWarehouse1);
 
         _addresses.Setup(r => r.FindFirst(a => a.ID == req.AddressID))
@@ -262,7 +262,7 @@ public class WarehouseServiceTests
         Guid id = It.IsAny<Guid>();
         WarehouseRequest req = BaseRequest();
 
-        _warehouses.Setup(r => r.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations))
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == id))
             .Returns(WarehouseFactory.ExampleWarehouse1);
 
         _warehouses.Setup(r => r.FindFirst(w => w.AddressID == req.AddressID))
@@ -289,7 +289,7 @@ public class WarehouseServiceTests
         Guid id = It.IsAny<Guid>();
         WarehouseRequest req = BaseRequest();
 
-        _warehouses.Setup(r => r.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations))
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == id))
             .Returns(WarehouseFactory.ExampleWarehouse1);
 
         _addresses.Setup(r => r.FindFirst(a => a.ID == req.AddressID))
@@ -319,7 +319,7 @@ public class WarehouseServiceTests
         Guid id = It.IsAny<Guid>();
         WarehouseRequest req = BaseRequest();
 
-        _warehouses.Setup(r => r.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations))
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == id))
             .Returns(WarehouseFactory.ExampleWarehouse1);
 
         _warehouses.Setup(r => r.FindFirst(w => w.Name.ToLower() == req.Name.ToLower()))
@@ -348,7 +348,7 @@ public class WarehouseServiceTests
         Contact contact = ContactFactory.ExampleContact1;
         WarehouseRequest req = BaseRequest() with { AddressID = address.ID, ContactID = contact.ID };
 
-        _warehouses.Setup(r => r.FindFirst(w => w.ID == id, w => w.Address, w => w.Contact, w => w.Locations))
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == id))
             .Returns(WarehouseFactory.ExampleWarehouse1);
 
         _addresses.Setup(r => r.FindFirst(a => a.ID == req.AddressID))
@@ -373,5 +373,52 @@ public class WarehouseServiceTests
         Assert.Equal(req.Code, result.Value.Code);
         Assert.Equal(req.AddressID, result.Value.Address.ID);
         Assert.Equal(req.ContactID, result.Value.Contact.ID);
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void Delete_Found_DeletesWarehouseAndReturnsTrue(int totalDeleted)
+    {
+        // Setup
+        Guid id = Guid.NewGuid();
+        Warehouse exp = WarehouseFactory.ExampleWarehouse1;
+
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == id))
+            .Returns(exp);
+
+        _warehouses.Setup(r => r.SaveChanges())
+            .Returns(totalDeleted)
+            .Verifiable();
+
+        // Given
+        WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
+
+        // When
+        bool deleted = service.DeleteByID(id);
+
+        // Then
+        Assert.True(deleted);
+        _warehouses.Verify();
+        _warehouses.Verify(r => r.Delete(exp), Times.Once());
+    }
+
+    [Fact]
+    public void Delete_NotFound_ReturnsFalse()
+    {
+        // Setup
+        _warehouses.Setup(r => r.FindFirst(w => w.ID == It.IsAny<Guid>()))
+            .Returns(default(Warehouse));
+
+        // Given
+        WarehouseService service = new WarehouseService(_warehouses.Object, _addresses.Object, _contacts.Object);
+
+        // When
+        bool deleted = service.DeleteByID(It.IsAny<Guid>());
+
+        // Then
+        Assert.False(deleted);
+        _warehouses.Verify(r => r.Delete(It.IsAny<Warehouse>()), Times.Never());
+        _warehouses.Verify(r => r.SaveChanges(), Times.Never());
     }
 }

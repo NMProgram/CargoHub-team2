@@ -70,6 +70,7 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     public async Task GetLocations_FoundWarehouseWithLocations_ReturnsLocations(Guid id)
     {
         // Given
+        await _factory.ResetDatabase();
         HttpClient client = _factory.CreateClient();
 
         // When
@@ -303,6 +304,46 @@ public class WarehouseEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
         // Then
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.NotEmpty(err);
+    }
+
+    [Theory]
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task Delete_WhenFound_RemovesWarehouseAndReturnsNoContent(Guid id)
+    {
+        // Setup
+        await _factory.ResetDatabase();
+
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.DeleteAsync($"{WarehousesURL}/{id}");
+        HttpResponseMessage removed = await client.GetAsync($"{WarehousesURL}/{id}");
+        string? err = await removed.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, removed.StatusCode);
+        Assert.NotEmpty(err);
+    }
+
+    [Fact]
+    public async Task Delete_NotFound_ReturnsNotFound()
+    {
+        // Setup
+        await _factory.ResetDatabase();
+        Guid id = Guid.Parse("00000000-0000-0000-0000-000000000000");
+
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.DeleteAsync($"{WarehousesURL}/{id}");
+        string? err = await response.Content.ReadAsStringAsync();
+
+        // Then
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         Assert.NotEmpty(err);
     }
 }

@@ -60,7 +60,7 @@ public abstract class APIController<TRequest, TResponse> : ControllerBase
     public virtual IActionResult DeleteByID(Guid id)
     {
         bool deleted = Service.DeleteByID(id);
-        return deleted ? NoContent() : NotFound(GetNotFoundError(id));
+        return deleted ? NoContent() : NotFound(new NotFoundError(GetNotFoundError(id)));
     }
 
     protected abstract Guid GetID(TResponse response);
