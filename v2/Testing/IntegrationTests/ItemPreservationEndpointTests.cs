@@ -18,7 +18,7 @@ public class ItemPreservationEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync(BaseURL);
+        HttpResponseMessage response = await client.GetAsync(ResourceURL);
         ICollection<ItemPreservationResponse>? contents = await response.Content.ReadFromJsonAsync<ICollection<ItemPreservationResponse>>();
 
         // Then
