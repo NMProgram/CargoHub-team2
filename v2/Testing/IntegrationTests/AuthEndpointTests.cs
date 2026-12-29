@@ -48,7 +48,7 @@ public class AuthEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURI("/login"), req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURI("login"), req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
