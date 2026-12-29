@@ -9,12 +9,12 @@ public class SuppliersController : APIController<SupplierRequest, SupplierRespon
     {
     }
 
-    protected override int GetID(SupplierResponse response)
+    protected override Guid GetID(SupplierResponse response)
     {
         return response.ID;
     }
 
-    protected override string GetNotFoundError(int id)
+    protected override string GetNotFoundError(Guid id)
     {
         return $"No supplier with ID {id} was found.";
     }

@@ -72,7 +72,7 @@ public class LocationControllersTests
         LocationsController controller = new LocationsController(_mock.Object);
 
         // When
-        IActionResult response = controller.GetByID(999);
+        IActionResult response = controller.GetByID(Guid.NewGuid());
 
         // Then
         Assert.IsType<NotFoundObjectResult>(response);

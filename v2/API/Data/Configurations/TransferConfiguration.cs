@@ -9,8 +9,6 @@ public class TransferConfiguration : IEntityTypeConfiguration<Transfer>
 {
     public void Configure(EntityTypeBuilder<Transfer> entity)
     {
-        entity.Property(c => c.ID).UseSerialColumn();
-
         entity.HasMany(t => t.Items).WithMany(item => item.Transfers).UsingEntity<TransferItem>();
         entity.HasOne(t => t.FromLocation);
         entity.HasOne(t => t.ToLocation);

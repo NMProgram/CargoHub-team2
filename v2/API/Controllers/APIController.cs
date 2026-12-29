@@ -24,8 +24,8 @@ public abstract class APIController<TRequest, TResponse> : ControllerBase
         return results.Count == 0 ? NoContent() : Ok(results);
     }
 
-    [HttpGet("{id:int}")]
-    public virtual IActionResult GetByID(int id)
+    [HttpGet("{id:Guid}")]
+    public virtual IActionResult GetByID(Guid id)
     {
         Maybe<TResponse> found = Service.GetByID(id);
         return found.IsSome ? Ok(found.Value) : NotFound(GetNotFoundError(id));
@@ -41,8 +41,8 @@ public abstract class APIController<TRequest, TResponse> : ControllerBase
         );
     }
 
-    [HttpPut("{id:int}")]
-    public virtual IActionResult Update(int id, TRequest request)
+    [HttpPut("{id:Guid}")]
+    public virtual IActionResult Update(Guid id, TRequest request)
     {
         Maybe<TResponse> found = Service.GetByID(id);
         Result<TResponse> result = Service.UpdateByID(id, request);
@@ -52,21 +52,21 @@ public abstract class APIController<TRequest, TResponse> : ControllerBase
         );
     }
 
-    [HttpDelete("{id:int}")]
-    public virtual IActionResult DeleteByID(int id)
+    [HttpDelete("{id:Guid}")]
+    public virtual IActionResult DeleteByID(Guid id)
     {
         bool deleted = Service.DeleteByID(id);
         return deleted ? NoContent() : NotFound(GetNotFoundError(id));
     }
 
-    protected abstract int GetID(TResponse response);
+    protected abstract Guid GetID(TResponse response);
 
-    protected abstract string GetNotFoundError(int id);
+    protected abstract string GetNotFoundError(Guid id);
 
     protected IActionResult ToResponse<T>(ICollection<T> collection)
         => collection.Count == 0 ? NoContent() : Ok(collection);
 
-    protected IActionResult ToResponse<T>(int id, Maybe<T> maybe) => maybe.Match<IActionResult>(
+    protected IActionResult ToResponse<T>(Guid id, Maybe<T> maybe) => maybe.Match<IActionResult>(
         some => Ok(some),
         () => NotFound(GetNotFoundError(id))
     );

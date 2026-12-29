@@ -13,8 +13,11 @@ public class Program
     {
         WebApplication app = BuildApp(args);
 
-        await Seeder.Migrate(app);
-        //await Seeder.SeedDatabase(app);
+        if (Convert.ToBoolean(Environment.GetEnvironmentVariable("SEED")))
+        {
+            await Seeder.Migrate(app);
+            await Seeder.SeedDatabase(app);
+        }
 
         app.MapControllers();
 

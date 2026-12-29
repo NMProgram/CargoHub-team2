@@ -35,8 +35,8 @@ public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     }
 
     [Theory]
-    [InlineData(1)]
-    public async Task GetByID_Exists(int id)
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetByID_Exists(Guid id)
     {
         // given
         HttpClient client = _factory.CreateClient();
@@ -54,9 +54,9 @@ public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     }
 
     [Theory]
-    [InlineData(999)]
+    [InlineData("00000000-0000-0000-0000-000000000000")]
 
-    public async Task GetByID_NotExist(int id)
+    public async Task GetByID_NotExist(Guid id)
     {
         // given
         HttpClient client = _factory.CreateClient();

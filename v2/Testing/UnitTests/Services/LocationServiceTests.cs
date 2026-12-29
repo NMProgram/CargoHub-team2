@@ -51,7 +51,7 @@ public class LocationServiceTests
     public void GetByID_Location_ReturnsLocationWithID()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         Location expected = new Location { ID = id, Code = "ABC-123", Name = "Zone A, Aisle 9" };
         _mock.Setup(r => r.FindFirst(location => location.ID == id)).Returns(expected);
         LocationService service = new LocationService(_mock.Object);
@@ -68,7 +68,7 @@ public class LocationServiceTests
     public void GetByID_NoLocation_ReturnsNull()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         _mock.Setup(r => r.FindFirst(location => location.ID == id)).Returns((Location?)null);
         LocationService service = new LocationService(_mock.Object);
 

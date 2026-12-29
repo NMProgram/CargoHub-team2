@@ -52,8 +52,8 @@ public class SupplierServiceTests
     public void GetByID_Exists()
     {
         // given
-        int id = 2;
         Supplier supplier = SupplierFactory.ExampleSupplier2;
+        Guid id = supplier.ID;
         _mock.Setup(s => s.FindFirst(s => s.ID == id)).Returns(supplier);
         SupplierService service = new SupplierService(_mock.Object);
 
@@ -71,8 +71,8 @@ public class SupplierServiceTests
     public void GetByID_DoesntExist()
     {
         // given
-        int id = 1;
-        _mock.Setup(s => s.FindFirst(s => s.ID == It.IsAny<int>())).Returns((Supplier?)null);
+        Guid id = Guid.NewGuid();
+        _mock.Setup(s => s.FindFirst(s => s.ID == id)).Returns((Supplier?)null);
         SupplierService service = new SupplierService(_mock.Object);
 
         // when

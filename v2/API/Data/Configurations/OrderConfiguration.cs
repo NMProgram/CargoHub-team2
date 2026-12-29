@@ -9,8 +9,6 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 {
     public void Configure(EntityTypeBuilder<Order> entity)
     {
-        entity.Property(o => o.ID).UseSerialColumn();
-
         entity.HasOne(o => o.ShipToClient);
         entity.HasOne(o => o.BillToClient);
         entity.HasOne(o => o.Client).WithMany(c => c.Orders);

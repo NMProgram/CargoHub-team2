@@ -33,8 +33,8 @@ public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Progra
     }
 
     [Theory]
-    [InlineData(1)]
-    public async Task GetByID_Found_ReturnsOkWithPreservation(int id)
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetByID_Found_ReturnsOkWithPreservation(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -50,8 +50,8 @@ public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Progra
     }
 
     [Theory]
-    [InlineData(-1)]
-    public async Task GetByID_NotFound_ReturnsNotFoundWithError(int id)
+    [InlineData("00000000-0000-0000-0000-000000000000")]
+    public async Task GetByID_NotFound_ReturnsNotFoundWithError(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -66,8 +66,8 @@ public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Progra
     }
 
     [Theory]
-    [InlineData(1)]
-    public async Task GetItemsWithPreservation_PreservationWithItems_ReturnsOk(int id)
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetItemsWithPreservation_PreservationWithItems_ReturnsOk(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -83,8 +83,8 @@ public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Progra
     }
 
     [Theory]
-    [InlineData(2)]
-    public async Task GetItemsWithPreservation_PreservationWithNoItems_ReturnsNoContent(int id)
+    [InlineData("00000000-0000-0000-0000-000000000002")]
+    public async Task GetItemsWithPreservation_PreservationWithNoItems_ReturnsNoContent(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -97,8 +97,8 @@ public class ItemPreservationEndpointTests : IClassFixture<FakeAPIFactory<Progra
     }
 
     [Theory]
-    [InlineData(-1)]
-    public async Task GetItemsWithPreservation_PreservationNotFound_ReturnsNotFoundWithError(int id)
+    [InlineData("00000000-0000-0000-0000-000000000000")]
+    public async Task GetItemsWithPreservation_PreservationNotFound_ReturnsNotFoundWithError(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();

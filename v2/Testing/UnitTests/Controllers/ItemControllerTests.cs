@@ -50,7 +50,7 @@ public class ItemControllerTests
     public void GetByID_Found_ReturnsOKWithItem()
     {
         // Given
-        int id = It.IsAny<int>();
+        Guid id = It.IsAny<Guid>();
         ItemResponse exp = ItemFactory.ToResponse(ItemFactory.KhaKaiSoep);
         _mock.Setup(i => i.GetByID(id)).Returns(exp);
         ItemsController ctr = new ItemsController(_mock.Object);
@@ -68,11 +68,11 @@ public class ItemControllerTests
     public void GetByID_NotFound_ReturnsNotFound()
     {
         // Given
-        _mock.Setup(i => i.GetByID(It.IsAny<int>())).Returns((ItemResponse?)null);
+        _mock.Setup(i => i.GetByID(It.IsAny<Guid>())).Returns((ItemResponse?)null);
         ItemsController ctr = new ItemsController(_mock.Object);
 
         // When
-        IActionResult response = ctr.GetByID(It.IsAny<int>());
+        IActionResult response = ctr.GetByID(It.IsAny<Guid>());
 
         // Then
         Assert.IsType<NotFoundObjectResult>(response);

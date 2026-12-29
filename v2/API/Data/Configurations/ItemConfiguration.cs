@@ -9,8 +9,6 @@ public class ItemConfiguration : IEntityTypeConfiguration<Item>
 {
     public void Configure(EntityTypeBuilder<Item> entity)
     {
-        entity.Property(item => item.ID).UseSerialColumn();
-
         entity.HasOne(item => item.Assortment).WithMany(assort => assort.Items);
         entity.HasOne(item => item.Packaging).WithMany(package => package.Items);
         entity.HasOne(item => item.Preservation).WithMany(preserve => preserve.Items);

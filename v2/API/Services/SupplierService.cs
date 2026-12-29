@@ -21,7 +21,7 @@ public class SupplierService : ISupplierService
         throw new NotImplementedException();
     }
 
-    public bool DeleteByID(int id)
+    public bool DeleteByID(Guid id)
     {
         throw new NotImplementedException();
     }
@@ -33,14 +33,14 @@ public class SupplierService : ISupplierService
         return convertedResult;
     }
 
-    public Maybe<SupplierResponse> GetByID(int id)
+    public Maybe<SupplierResponse> GetByID(Guid id)
     {
         Supplier? result = _repo.FindFirst(s => s.ID == id);
         if (result is null) return null;
         return SupplierFactory.ToResponse(result);
     }
 
-    public Result<SupplierResponse> UpdateByID(int id, SupplierRequest request)
+    public Result<SupplierResponse> UpdateByID(Guid id, SupplierRequest request)
     {
         throw new NotImplementedException();
     }

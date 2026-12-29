@@ -48,13 +48,12 @@ public class SupplierControllerTests
     public void GetSupplierById_ReturnOK()
     {
         // given
-        int id = It.IsAny<int>();
         SupplierResponse supplier = SupplierFactory.ToResponse(SupplierFactory.ExampleSupplier1);
-        _mock.Setup(s => s.GetByID(id)).Returns(supplier);
+        _mock.Setup(s => s.GetByID(supplier.ID)).Returns(supplier);
         SuppliersController ctr = new SuppliersController(_mock.Object);
 
         // when
-        IActionResult response = ctr.GetByID(id);
+        IActionResult response = ctr.GetByID(supplier.ID);
 
         // then
         OkObjectResult? httpResponse = Assert.IsType<OkObjectResult>(response);
@@ -66,11 +65,11 @@ public class SupplierControllerTests
     public void GetSupplierById_DoesntExist_ReturnNotFound()
     {
         // given
-        _mock.Setup(s => s.GetByID(It.IsAny<int>())).Returns((SupplierResponse?)null);
+        _mock.Setup(s => s.GetByID(It.IsAny<Guid>())).Returns((SupplierResponse?)null);
         SuppliersController ctr = new SuppliersController(_mock.Object);
 
         // when
-        IActionResult response = ctr.GetByID(It.IsAny<int>());
+        IActionResult response = ctr.GetByID(It.IsAny<Guid>());
 
         // then
         Assert.IsType<NotFoundObjectResult?>(response);

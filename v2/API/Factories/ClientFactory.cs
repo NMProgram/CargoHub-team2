@@ -15,9 +15,9 @@ public static class ClientFactory
 
     public static Client ExampleClient1 => new Client
     {
-        ID = 1,
-        AddressID = 1,
-        ContactID = 1,
+        ID = Guid.NewGuid(),
+        AddressID = Guid.NewGuid(),
+        ContactID = Guid.NewGuid(),
         Name = "Jumbo Henkstraat",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow
@@ -25,9 +25,9 @@ public static class ClientFactory
 
     public static Client ExampleClient2 => new Client
     {
-        ID = 2,
-        AddressID = 2,
-        ContactID = 2,
+        ID = Guid.NewGuid(),
+        AddressID = Guid.NewGuid(),
+        ContactID = Guid.NewGuid(),
         Name = "Jumbo Jannekestraat",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow

@@ -9,12 +9,12 @@ public class ClientsController : APIController<ClientRequest, ClientResponse>
     {
     }
 
-    protected override int GetID(ClientResponse response)
+    protected override Guid GetID(ClientResponse response)
     {
         return response.ID;
     }
 
-    protected override string GetNotFoundError(int id)
+    protected override string GetNotFoundError(Guid id)
     {
         return $"No client with ID {id} was found.";
     }
