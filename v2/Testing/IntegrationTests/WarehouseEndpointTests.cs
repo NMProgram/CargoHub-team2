@@ -15,11 +15,14 @@ public class WarehouseEndpointTests : APIEndpointTests
     [Fact]
     public async Task GetAll_ReturnsOKWithWarehouses()
     {
-        // Given
+        // Setup
         HttpClient client = _factory.CreateClient();
 
+        // Given
+        HttpRequestMessage request = await CreateGETRequestAs("Dashboard User", ResourceURL);
+
         // When
-        HttpResponseMessage response = await client.GetAsync($"{ResourceURL}");
+        HttpResponseMessage response = await client.SendAsync(request);
         ICollection<WarehouseResponse>? warehouse = await response.Content.ReadFromJsonAsync<ICollection<WarehouseResponse>>();
 
         // Then
