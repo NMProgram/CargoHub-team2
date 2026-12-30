@@ -83,7 +83,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
         Role fmRole = new Role
         {
             ID = Guid.Parse("00000000-0000-0000-0000-000000000006"),
-            Name = "Facility Mananger"
+            Name = "Facility Manager"
         };
 
         User fm = new User
