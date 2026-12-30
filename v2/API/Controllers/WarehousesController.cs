@@ -20,6 +20,12 @@ public class WarehousesController : APIController<WarehouseRequest, WarehouseRes
         return base.Create(request);
     }
 
+    [Authorize(Roles = "Facility Manager")]
+    public override IActionResult Update(Guid id, WarehouseRequest request)
+    {
+        return base.Update(id, request);
+    }
+
     [HttpGet("{id:Guid}/locations")]
     public IActionResult GetLocations(Guid id)
     {
