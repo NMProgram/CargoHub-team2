@@ -13,13 +13,23 @@ public class ClientEndpointTests : APIEndpointTests
     public ClientEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
-    public async Task GetAll_ReturnsOKWithClients()
+    public async Task GetAll_InvalidAuth_ReturnsUnauthorized()
     {
         // Given
-        HttpClient factoryClient = _factory.CreateClient();
-
+        HttpClient client = _factory.CreateClient();
+        
         // When
-        HttpResponseMessage response = await factoryClient.GetAsync(ResourceURL);
+        HttpResponseMessage response = await client.GetAsync(ResourceURL);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetAll_ReturnsOKWithClients()
+    {
+        // When
+        HttpResponseMessage response = await GetAs("Dashboard User", ResourceURL);
         ICollection<ClientResponse>? client = await response.Content.ReadFromJsonAsync<ICollection<ClientResponse>>();
 
         // Then
@@ -28,16 +38,25 @@ public class ClientEndpointTests : APIEndpointTests
         Assert.NotEmpty(client);
     }
 
+    [Fact]
+    public async Task GetByID_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+        
+        // When
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
 
     [Theory]
     [InlineData("00000000-0000-0000-0000-000000000001")]
     public async Task GetByID_Found_ReturnsOKWithClient(Guid id)
     {
-        // Given
-        HttpClient factoryClient = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await factoryClient.GetAsync(BaseURI(id));
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
         ClientResponse? client = await response.Content.ReadFromJsonAsync<ClientResponse>();
 
         // Then
@@ -51,11 +70,8 @@ public class ClientEndpointTests : APIEndpointTests
     [InlineData("00000000-0000-0000-0000-000000000000")]
     public async Task GetByID_NotFound_ReturnsNotFound(Guid id)
     {
-        // Given
-        HttpClient factoryClient = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await factoryClient.GetAsync(BaseURI(id));
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
