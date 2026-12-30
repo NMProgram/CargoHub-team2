@@ -375,6 +375,17 @@ public class WarehouseEndpointTests : APIEndpointTests
         Assert.NotEmpty(err);
     }
 
+    [Theory]
+    [MemberData(nameof(ForbiddenRoles))]
+    public async Task Delete_NoPermission_ReturnsForbidden(string user)
+    {
+        // When
+        HttpResponseMessage response = await DeleteAs(user, BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+
     [Fact]
     public async Task Delete_InvalidAuth_ReturnsUnauthorized()
     {
