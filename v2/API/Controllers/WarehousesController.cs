@@ -26,6 +26,12 @@ public class WarehousesController : APIController<WarehouseRequest, WarehouseRes
         return base.Update(id, request);
     }
 
+    [Authorize(Roles = "Facility Manager")]
+    public override IActionResult DeleteByID(Guid id)
+    {
+        return base.DeleteByID(id);
+    }
+
     [HttpGet("{id:Guid}/locations")]
     public IActionResult GetLocations(Guid id)
     {
