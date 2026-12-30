@@ -17,7 +17,7 @@ public class ItemAssortmentEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(ResourceURL);
 
@@ -43,7 +43,7 @@ public class ItemAssortmentEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
 
@@ -56,7 +56,7 @@ public class ItemAssortmentEndpointTests : APIEndpointTests
     public async Task GetByID_Found_ReturnsOkWithAssortment(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
@@ -73,7 +73,7 @@ public class ItemAssortmentEndpointTests : APIEndpointTests
     public async Task GetByID_NotFound_ReturnsNotFoundWithError(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
@@ -89,7 +89,7 @@ public class ItemAssortmentEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid), "items"));
 
@@ -102,7 +102,7 @@ public class ItemAssortmentEndpointTests : APIEndpointTests
     public async Task GetItemsWithAssortment_FoundAssortment_ReturnsOkWithItems(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id, "items"));

@@ -17,7 +17,7 @@ public class SupplierEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(ResourceURL);
 
@@ -44,7 +44,7 @@ public class SupplierEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
 

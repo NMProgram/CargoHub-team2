@@ -17,7 +17,7 @@ public class ItemEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(ResourceURL);
 
@@ -43,7 +43,7 @@ public class ItemEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
 
@@ -70,7 +70,7 @@ public class ItemEndpointTests : APIEndpointTests
     public async Task GetByID_NotFound_ReturnsNotFound(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));

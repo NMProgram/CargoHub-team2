@@ -55,7 +55,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             Name = "Facility Manager",
             APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Facility Manager")
         };
-        
+
         User op = new User
         {
             Name = "Order Picker",

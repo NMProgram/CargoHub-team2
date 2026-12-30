@@ -22,7 +22,7 @@ public class AuthEndpointTests : APIEndpointTests
     {
         // Setup
         LoginRequest req = BaseLoginRequest("Dashboard User");
-        
+
         // Given
         HttpClient client = _factory.CreateClient();
 
@@ -43,7 +43,7 @@ public class AuthEndpointTests : APIEndpointTests
     {
         // Setup
         LoginRequest req = BaseLoginRequest(apiKey);
-        
+
         // Given
         HttpClient client = _factory.CreateClient();
 

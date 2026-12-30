@@ -16,19 +16,19 @@ public class ItemPreservationEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(ResourceURL);
 
         // Then
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
-    
+
     [Fact]
     public async Task GetAll_ReturnsOkWithPreservations()
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage response = await GetAs("Dashboard User", ResourceURL);
@@ -45,7 +45,7 @@ public class ItemPreservationEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
 
@@ -85,7 +85,7 @@ public class ItemPreservationEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid), "items"));
 
@@ -98,7 +98,7 @@ public class ItemPreservationEndpointTests : APIEndpointTests
     public async Task GetItemsWithPreservation_PreservationWithItems_ReturnsOk(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id, "items"));
@@ -115,7 +115,7 @@ public class ItemPreservationEndpointTests : APIEndpointTests
     public async Task GetItemsWithPreservation_PreservationWithNoItems_ReturnsNoContent(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id, "items"));
@@ -129,7 +129,7 @@ public class ItemPreservationEndpointTests : APIEndpointTests
     public async Task GetItemsWithPreservation_PreservationNotFound_ReturnsNotFoundWithError(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id, "items"));
