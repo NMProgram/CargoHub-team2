@@ -46,7 +46,7 @@ public class WarehouseEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(BaseURI(id));
 
@@ -85,7 +85,7 @@ public class WarehouseEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid), "locations"));
 
@@ -146,7 +146,7 @@ public class WarehouseEndpointTests : APIEndpointTests
             AddressID = Guid.Parse("00000000-0000-0000-0000-000000000000"),
             ContactID = Guid.Parse("00000000-0000-0000-0000-000000000000")
         };
-        
+
         // When
         HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
 
@@ -238,7 +238,7 @@ public class WarehouseEndpointTests : APIEndpointTests
             AddressID = default,
             ContactID = default
         };
-        
+
         // When
         HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(default(Guid)), req);
 
@@ -349,7 +349,7 @@ public class WarehouseEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.DeleteAsync(BaseURI(default(Guid)));
 

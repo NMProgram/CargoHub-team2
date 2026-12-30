@@ -17,7 +17,7 @@ public class ItemPackagingEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(ResourceURL);
 
@@ -43,7 +43,7 @@ public class ItemPackagingEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
 
@@ -56,7 +56,7 @@ public class ItemPackagingEndpointTests : APIEndpointTests
     public async Task GetByID_Found_ReturnsOKWithPackaging(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id));
@@ -73,7 +73,7 @@ public class ItemPackagingEndpointTests : APIEndpointTests
     public async Task GetByID_NotFound_ReturnsOKWithPackaging(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id));
@@ -87,7 +87,7 @@ public class ItemPackagingEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid), "items"));
 
@@ -118,7 +118,7 @@ public class ItemPackagingEndpointTests : APIEndpointTests
     public async Task GetItemsWithPackaging_PackagingNotFound_ReturnsNotFoundWithError(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id, "items"));
@@ -134,7 +134,7 @@ public class ItemPackagingEndpointTests : APIEndpointTests
     public async Task GetItemsWithPackaging_PackagingWithNoItems_ReturnsNoContent(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id, "items"));
