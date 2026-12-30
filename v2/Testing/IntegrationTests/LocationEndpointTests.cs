@@ -13,13 +13,23 @@ public class LocationEndpointTests : APIEndpointTests
     public LocationEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
-    public async Task GetAll_ReturnsOKWithLocations()
+    public async Task GetAll_InvalidAuth_ReturnsUnauthorized()
     {
         // Given
         HttpClient client = _factory.CreateClient();
-
+        
         // When
         HttpResponseMessage response = await client.GetAsync(ResourceURL);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetAll_ReturnsOKWithLocations()
+    {
+        // When
+        HttpResponseMessage response = await GetAs("Dashboard User", ResourceURL);
         ICollection<LocationResponse>? location = await response.Content.ReadFromJsonAsync<ICollection<LocationResponse>>();
 
         // Then
@@ -28,16 +38,25 @@ public class LocationEndpointTests : APIEndpointTests
         Assert.NotEmpty(location);
     }
 
+    [Fact]
+    public async Task GetByID_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+        
+        // When
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
 
     [Theory]
     [InlineData("00000000-0000-0000-0000-000000000001")]
     public async Task GetByID_Found_ReturnsOKWithLocation(Guid id)
     {
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
         LocationResponse? location = await response.Content.ReadFromJsonAsync<LocationResponse>();
 
         // Then
@@ -46,19 +65,28 @@ public class LocationEndpointTests : APIEndpointTests
         Assert.Equal(id, location.ID);
     }
 
-
     [Theory]
     [InlineData("00000000-0000-0000-0000-000000000000")]
     public async Task GetByID_NotFound_ReturnsNotFound(Guid id)
     {
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Create_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+        
+        // When
+        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, default(LocationRequest));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Theory]
@@ -76,9 +104,9 @@ public class LocationEndpointTests : APIEndpointTests
         };
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
+        HttpResponseMessage response = await PostAs("Facility Manager", ResourceURL, req);
         Uri? location = response.Headers.Location;
-        HttpResponseMessage found = await client.GetAsync(location?.AbsolutePath);
+        HttpResponseMessage found = await GetAs("Dashboard User", location?.AbsolutePath!);
         LocationResponse? result = await found.Content.ReadFromJsonAsync<LocationResponse>();
 
         // Then
@@ -95,7 +123,6 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         await _factory.ResetDatabase();
-        HttpClient client = _factory.CreateClient();
         LocationRequest req = new LocationRequest
         {
             WarehouseID = warehouseID,
@@ -104,7 +131,7 @@ public class LocationEndpointTests : APIEndpointTests
         };
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
+        HttpResponseMessage response = await PostAs("Facility Manager", ResourceURL, req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -118,7 +145,6 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         await _factory.ResetDatabase();
-        HttpClient client = _factory.CreateClient();
         LocationRequest req = new LocationRequest
         {
             WarehouseID = warehouseID,
@@ -127,7 +153,7 @@ public class LocationEndpointTests : APIEndpointTests
         };
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
+        HttpResponseMessage response = await PostAs("Facility Manager", ResourceURL, req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -141,7 +167,6 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         await _factory.ResetDatabase();
-        HttpClient client = _factory.CreateClient();
         LocationRequest req = new LocationRequest
         {
             WarehouseID = warehouseID,
@@ -150,12 +175,25 @@ public class LocationEndpointTests : APIEndpointTests
         };
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
+        HttpResponseMessage response = await PostAs("Facility Manager", ResourceURL, req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.NotEmpty(err);
+    }
+
+    [Fact]
+    public async Task Update_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+        
+        // When
+        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(default(Guid)), default(LocationRequest));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Theory]
@@ -173,8 +211,8 @@ public class LocationEndpointTests : APIEndpointTests
         };
 
         // When
-        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(id), req);
-        HttpResponseMessage found = await client.GetAsync(response.Headers.Location);
+        HttpResponseMessage response = await PutAs("Facility Manager", BaseURI(id), req);
+        HttpResponseMessage found = await GetAs("Dashboard User", response.Headers.Location!.AbsolutePath);
 
         // Then
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
@@ -201,11 +239,11 @@ public class LocationEndpointTests : APIEndpointTests
         };
 
         // When
-        HttpResponseMessage original = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage original = await GetAs("Dashboard User", BaseURI(id));
 
-        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(id), req);
+        HttpResponseMessage response = await PutAs("Facility Manager", BaseURI(id), req);
 
-        HttpResponseMessage updated = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage updated = await GetAs("Dashboard User", BaseURI(id));
 
         LocationResponse? oldLocation = await original.Content.ReadFromJsonAsync<LocationResponse>();
 
@@ -224,7 +262,6 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         await _factory.ResetDatabase();
-        HttpClient client = _factory.CreateClient();
         LocationRequest req = new LocationRequest
         {
             WarehouseID = warehouseID,
@@ -233,7 +270,7 @@ public class LocationEndpointTests : APIEndpointTests
         };
 
         // When
-        HttpResponseMessage fail = await client.PutAsJsonAsync(BaseURI(id), req);
+        HttpResponseMessage fail = await PutAs("Facility Manager", BaseURI(id), req);
         string? err = await fail.Content.ReadAsStringAsync();
 
         // Then
@@ -247,7 +284,6 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         await _factory.ResetDatabase();
-        HttpClient client = _factory.CreateClient();
         LocationRequest req = new LocationRequest
         {
             WarehouseID = warehouseID,
@@ -256,12 +292,25 @@ public class LocationEndpointTests : APIEndpointTests
         };
 
         // When
-        HttpResponseMessage fail = await client.PutAsJsonAsync(BaseURI(id), req);
+        HttpResponseMessage fail = await PutAs("Facility Manager", BaseURI(id), req);
         string? err = await fail.Content.ReadAsStringAsync();
 
         // Then
         Assert.Equal(HttpStatusCode.Conflict, fail.StatusCode);
         Assert.NotNull(err);
+    }
+
+    [Fact]
+    public async Task Delete_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.DeleteAsync(BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Theory]
@@ -273,9 +322,9 @@ public class LocationEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage exists = await client.GetAsync(BaseURI(id));
-        HttpResponseMessage delete = await client.DeleteAsync(BaseURI(id));
-        HttpResponseMessage noLongerExists = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage exists = await GetAs("Dashboard User", BaseURI(id));
+        HttpResponseMessage delete = await DeleteAs("Facility Manager", BaseURI(id));
+        HttpResponseMessage noLongerExists = await GetAs("Dashboard User", BaseURI(id));
         string? err = await noLongerExists.Content.ReadAsStringAsync();
 
         // Then
@@ -294,8 +343,8 @@ public class LocationEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage doesNotExist = await client.GetAsync(BaseURI(id));
-        HttpResponseMessage fail = await client.DeleteAsync(BaseURI(id));
+        HttpResponseMessage doesNotExist = await GetAs("Dashboard User", BaseURI(id));
+        HttpResponseMessage fail = await DeleteAs("Facility Manager", BaseURI(id));
         string? err = await fail.Content.ReadAsStringAsync();
 
         // Then

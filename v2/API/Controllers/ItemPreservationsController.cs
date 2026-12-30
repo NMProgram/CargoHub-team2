@@ -3,6 +3,7 @@ namespace API.Controllers;
 using API.DTOs;
 using API.Services;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [Route("api/preservations")]
