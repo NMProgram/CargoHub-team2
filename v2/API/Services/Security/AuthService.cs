@@ -35,7 +35,7 @@ public class AuthService : IAuthService
             return new TokenResponse { Token = _tokenService.CreateToken(user) };
         }
 
-        Maybe<User> user = _repo.FindFirst(u => u.Name == request.Name);
+        Maybe<User> user = _repo.FindFirst(u => u.Name == request.Name, u => u.Roles);
 
         return user.Match(Verify, Failure);
     }

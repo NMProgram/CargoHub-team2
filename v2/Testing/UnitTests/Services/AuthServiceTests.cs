@@ -25,7 +25,7 @@ public class AuthServiceTests
 
         User user = new User { APIKey = req.APIKey };
 
-        _repo.Setup(r => r.FindFirst(u => u.Name == req.Name))
+        _repo.Setup(r => r.FindFirst(u => u.Name == req.Name, u => u.Roles))
             .Returns(user)
             .Verifiable();
 
