@@ -1,6 +1,5 @@
 namespace IntegrationTests;
 
-using System.Diagnostics;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -23,7 +22,7 @@ public abstract class APIEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
     protected abstract string Resource { get; }
 
-    protected async Task<TokenResponse> CreateToken(HttpClient client, string apiKey)
+    protected static async Task<TokenResponse> CreateToken(HttpClient client, string apiKey)
     {
         var req = new LoginRequest
         {
@@ -57,17 +56,17 @@ public abstract class APIEndpointTests : IClassFixture<FakeAPIFactory<Program>>
             {
                 Content = new StringContent(JsonSerializer.Serialize(body)),
             });
-    
+
     protected async Task<HttpResponseMessage> PutAs<T>(string apiKey, string url, T body)
         => await CreateRequestAs(apiKey, () =>
             new HttpRequestMessage(HttpMethod.Put, url)
             {
                 Content = new StringContent(JsonSerializer.Serialize(body))
             });
-    
+
     protected async Task<HttpResponseMessage> GetAs(string apiKey, string url)
         => await CreateRequestAs(apiKey, () => new HttpRequestMessage(HttpMethod.Get, url));
-    
+
     protected async Task<HttpResponseMessage> DeleteAs(string apiKey, string url)
         => await CreateRequestAs(apiKey, () => new HttpRequestMessage(HttpMethod.Delete, url));
 }

@@ -17,7 +17,7 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(ResourceURL);
 
@@ -43,7 +43,7 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
 
@@ -81,7 +81,7 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, default(LocationRequest));
 
@@ -95,7 +95,7 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         await _factory.ResetDatabase();
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
         LocationRequest req = new LocationRequest
         {
             WarehouseID = warehouseID,
@@ -188,7 +188,7 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         HttpClient client = _factory.CreateClient();
-        
+
         // When
         HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(default(Guid)), default(LocationRequest));
 
@@ -202,7 +202,7 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         await _factory.ResetDatabase();
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
         LocationRequest req = new LocationRequest
         {
             WarehouseID = warehouseID,
@@ -230,7 +230,7 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         await _factory.ResetDatabase();
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
         LocationRequest req = new LocationRequest
         {
             WarehouseID = warehouseID,
@@ -319,7 +319,7 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         await _factory.ResetDatabase();
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage exists = await GetAs("Dashboard User", BaseURI(id));
@@ -340,7 +340,7 @@ public class LocationEndpointTests : APIEndpointTests
     {
         // Given
         await _factory.ResetDatabase();
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
         HttpResponseMessage doesNotExist = await GetAs("Dashboard User", BaseURI(id));
