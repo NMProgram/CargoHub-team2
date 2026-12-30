@@ -13,19 +13,42 @@ public class ItemPackagingEndpointTests : APIEndpointTests
     protected override string Resource => "packagings";
 
     [Fact]
-    public async Task GetAll_ReturnsOKWithPackagings()
+    public async Task GetAll_InvalidAuth_ReturnsUnauthorized()
     {
         // Given
         HttpClient client = _factory.CreateClient();
-
+        
         // When
-        HttpResponseMessage message = await client.GetAsync(ResourceURL);
+        HttpResponseMessage response = await client.GetAsync(ResourceURL);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetAll_ReturnsOKWithPackagings()
+    {
+        // When
+        HttpResponseMessage message = await GetAs("Dashboard User", ResourceURL);
         ICollection<ItemPackagingResponse>? result = await message.Content.ReadFromJsonAsync<ICollection<ItemPackagingResponse>>();
 
         // Then
         Assert.Equal(HttpStatusCode.OK, message.StatusCode);
         Assert.NotNull(result);
         Assert.NotEmpty(result);
+    }
+
+    [Fact]
+    public async Task GetByID_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+        
+        // When
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Theory]
@@ -36,7 +59,7 @@ public class ItemPackagingEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage message = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id));
         ItemPackagingResponse? result = await message.Content.ReadFromJsonAsync<ItemPackagingResponse>();
 
         // Then
@@ -53,10 +76,23 @@ public class ItemPackagingEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage message = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id));
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, message.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetItemsWithPackaging_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+        
+        // When
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid), "items"));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Theory]
@@ -67,7 +103,7 @@ public class ItemPackagingEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage message = await client.GetAsync(BaseURI(id, "items"));
+        HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id, "items"));
         ICollection<ItemResponse>? items = await message.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
 
         // Then
@@ -85,7 +121,7 @@ public class ItemPackagingEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage message = await client.GetAsync(BaseURI(id, "items"));
+        HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id, "items"));
         string? error = await message.Content.ReadAsStringAsync();
 
         // Then
@@ -101,7 +137,7 @@ public class ItemPackagingEndpointTests : APIEndpointTests
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage message = await client.GetAsync(BaseURI(id, "items"));
+        HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id, "items"));
 
         // Then
         Assert.Equal(HttpStatusCode.NoContent, message.StatusCode);
