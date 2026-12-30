@@ -1,5 +1,6 @@
 namespace IntegrationTests;
 
+using System.Diagnostics;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -38,9 +39,15 @@ public abstract class APIEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     protected async Task<HttpResponseMessage> CreateRequestAs(string apiKey, Func<HttpRequestMessage> requester)
     {
         using var client = _factory.CreateClient();
+
         TokenResponse response = await CreateToken(client, apiKey);
+
         using var req = requester();
+
+        req.Content?.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+
         req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", response.Token);
+
         return await client.SendAsync(req);
     }
 
@@ -48,7 +55,7 @@ public abstract class APIEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         => await CreateRequestAs(apiKey, () =>
             new HttpRequestMessage(HttpMethod.Post, url)
             {
-                Content = new StringContent(JsonSerializer.Serialize(body))
+                Content = new StringContent(JsonSerializer.Serialize(body)),
             });
     
     protected async Task<HttpResponseMessage> PutAs<T>(string apiKey, string url, T body)
