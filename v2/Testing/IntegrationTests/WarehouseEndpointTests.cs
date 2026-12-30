@@ -11,6 +11,14 @@ public class WarehouseEndpointTests : APIEndpointTests
 {
     protected override string Resource => "warehouses";
 
+    public static TheoryData<string> ForbiddenRoles => new() {
+        {"Dashboard User"},
+        {"Order Picker"},
+        {"Smartglass Reader"},
+        {"Shipping Station User"},
+        {"Receiving Station User"}
+    };
+
     public WarehouseEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
@@ -136,11 +144,7 @@ public class WarehouseEndpointTests : APIEndpointTests
     }
 
     [Theory]
-    [InlineData("Dashboard User")]
-    [InlineData("Order Picker")]
-    [InlineData("Smartglass Reader")]
-    [InlineData("Shipping Station User")]
-    [InlineData("Receiving Station User")]
+    [MemberData(nameof(ForbiddenRoles))]
     public async Task Create_NoPermission_ReturnsForbidden(string user)
     {
         // When
@@ -240,6 +244,17 @@ public class WarehouseEndpointTests : APIEndpointTests
         // Then
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.NotNull(error);
+    }
+
+    [Theory]
+    [MemberData(nameof(ForbiddenRoles))]
+    public async Task Update_NoPermission_ReturnsForbidden(string user)
+    {
+        // When
+        HttpResponseMessage response = await PutAs(user, BaseURI(default(Guid)), default(WarehouseRequest));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
 
     [Fact]
