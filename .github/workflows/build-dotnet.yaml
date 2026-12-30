@@ -19,7 +19,7 @@ jobs:
 
     strategy:
       matrix:
-        systems: [ ubuntu-latest, windows-latest, macos-latest ]
+        systems: [ ubuntu-latest, windows-latest ]
 
     runs-on: ${{ matrix.systems }}
     
