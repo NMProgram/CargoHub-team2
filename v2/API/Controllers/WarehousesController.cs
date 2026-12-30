@@ -5,12 +5,19 @@ using API.Services;
 
 using Bogoware.Monads;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 public class WarehousesController : APIController<WarehouseRequest, WarehouseResponse>
 {
     public WarehousesController(IWarehouseService service) : base(service)
     {
+    }
+
+    [Authorize(Roles = "Facility Manager")]
+    public override IActionResult Create(WarehouseRequest request)
+    {
+        return base.Create(request);
     }
 
     [HttpGet("{id:Guid}/locations")]

@@ -2,6 +2,7 @@ namespace IntegrationTests;
 
 using System.Net;
 using System.Net.Http.Json;
+using System.Runtime.InteropServices;
 
 using API;
 using API.DTOs;
@@ -132,6 +133,21 @@ public class WarehouseEndpointTests : APIEndpointTests
 
         // Then
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("Dashboard User")]
+    [InlineData("Order Picker")]
+    [InlineData("Smartglass Reader")]
+    [InlineData("Shipping Station User")]
+    [InlineData("Receiving Station User")]
+    public async Task Create_NoPermission_ReturnsForbidden(string user)
+    {
+        // When
+        HttpResponseMessage response = await PostAs(user, ResourceURL, default(WarehouseRequest));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
 
     [Fact]
