@@ -69,5 +69,5 @@ public abstract class APIEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         => await CreateRequestAs(apiKey, () => new HttpRequestMessage(HttpMethod.Get, url));
     
     protected async Task<HttpResponseMessage> DeleteAs(string apiKey, string url)
-        => await CreateRequestAs(apiKey, () => new HttpRequestMessage(HttpMethod.Get, url));
+        => await CreateRequestAs(apiKey, () => new HttpRequestMessage(HttpMethod.Delete, url));
 }
