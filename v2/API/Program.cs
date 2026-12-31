@@ -97,7 +97,8 @@ public class Program
     .AddControllers();
 
     static void SetupSwagger(WebApplicationBuilder builder) => builder.Services
-    .AddOpenApiDocument(options => {
+    .AddOpenApiDocument(options =>
+    {
         options.DocumentName = "v2";
         options.PostProcess = document =>
         {
@@ -109,5 +110,5 @@ public class Program
             };
         };
     });
-        
+
 }
