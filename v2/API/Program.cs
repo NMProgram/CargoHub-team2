@@ -29,9 +29,11 @@ public class Program
 
         app.UseExceptionHandler();
 
-        app.UseAuthentication();
-
-        app.UseAuthorization();
+        if (app.Environment.IsDevelopment())
+        {
+            app.UseOpenApi();
+            app.UseSwaggerUi();
+        }
 
         app.Run();
     }
@@ -45,6 +47,7 @@ public class Program
         SetupServices(builder);
 
         SetupAuth(builder);
+        SetupSwagger(builder);
 
         return builder.Build();
     }
@@ -92,4 +95,19 @@ public class Program
     .AddExceptionHandler<ExceptionHandler>()
     .AddProblemDetails()
     .AddControllers();
+
+    static void SetupSwagger(WebApplicationBuilder builder) => builder.Services
+    .AddOpenApiDocument(options => {
+        options.DocumentName = "v2";
+        options.PostProcess = document =>
+        {
+            document.Info = new NSwag.OpenApiInfo
+            {
+                Version = "v2",
+                Title = "CargoHub WMS",
+                Description = "CargoHub WMS Web API, for managing warehouse inventory and clients."
+            };
+        };
+    });
+        
 }
