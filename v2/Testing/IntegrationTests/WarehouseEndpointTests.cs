@@ -10,6 +10,14 @@ public class WarehouseEndpointTests : APIEndpointTests
 {
     protected override string Resource => "warehouses";
 
+    public static TheoryData<string> ForbiddenRoles => new() {
+        {"Dashboard User"},
+        {"Order Picker"},
+        {"Smartglass Reader"},
+        {"Shipping Station User"},
+        {"Receiving Station User"}
+    };
+
     public WarehouseEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
@@ -134,6 +142,17 @@ public class WarehouseEndpointTests : APIEndpointTests
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
     }
 
+    [Theory]
+    [MemberData(nameof(ForbiddenRoles))]
+    public async Task Create_NoPermission_ReturnsForbidden(string user)
+    {
+        // When
+        HttpResponseMessage response = await PostAs(user, ResourceURL, default(WarehouseRequest));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+
     [Fact]
     public async Task Create_InvalidAuth_ReturnsUnauthorized()
     {
@@ -224,6 +243,17 @@ public class WarehouseEndpointTests : APIEndpointTests
         // Then
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.NotNull(error);
+    }
+
+    [Theory]
+    [MemberData(nameof(ForbiddenRoles))]
+    public async Task Update_NoPermission_ReturnsForbidden(string user)
+    {
+        // When
+        HttpResponseMessage response = await PutAs(user, BaseURI(default(Guid)), default(WarehouseRequest));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
 
     [Fact]
@@ -342,6 +372,17 @@ public class WarehouseEndpointTests : APIEndpointTests
         // Then
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.NotEmpty(err);
+    }
+
+    [Theory]
+    [MemberData(nameof(ForbiddenRoles))]
+    public async Task Delete_NoPermission_ReturnsForbidden(string user)
+    {
+        // When
+        HttpResponseMessage response = await DeleteAs(user, BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
 
     [Fact]

@@ -10,6 +10,14 @@ public class LocationEndpointTests : APIEndpointTests
 {
     protected override string Resource => "locations";
 
+    public static TheoryData<string> ForbiddenRoles => new() {
+        {"Dashboard User"},
+        {"Order Picker"},
+        {"Smartglass Reader"},
+        {"Shipping Station User"},
+        {"Receiving Station User"}
+    };
+
     public LocationEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
@@ -74,6 +82,17 @@ public class LocationEndpointTests : APIEndpointTests
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Theory]
+    [MemberData(nameof(ForbiddenRoles))]
+    public async Task Create_NoPermission_ReturnsForbidden(string user)
+    {
+        // When
+        HttpResponseMessage response = await PostAs(user, ResourceURL, default(LocationRequest));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
 
     [Fact]
@@ -181,6 +200,17 @@ public class LocationEndpointTests : APIEndpointTests
         // Then
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.NotEmpty(err);
+    }
+
+    [Theory]
+    [MemberData(nameof(ForbiddenRoles))]
+    public async Task Update_NoPermission_ReturnsForbidden(string user)
+    {
+        // When
+        HttpResponseMessage response = await PutAs(user, BaseURI(default(Guid)), default(LocationRequest));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
 
     [Fact]
@@ -298,6 +328,17 @@ public class LocationEndpointTests : APIEndpointTests
         // Then
         Assert.Equal(HttpStatusCode.Conflict, fail.StatusCode);
         Assert.NotNull(err);
+    }
+
+    [Theory]
+    [MemberData(nameof(ForbiddenRoles))]
+    public async Task Delete_NoPermission_ReturnsForbidden(string user)
+    {
+        // When
+        HttpResponseMessage response = await DeleteAs(user, BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
 
     [Fact]
