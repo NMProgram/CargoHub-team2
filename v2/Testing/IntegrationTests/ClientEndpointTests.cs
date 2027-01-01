@@ -5,7 +5,6 @@ using System.Net.Http.Json;
 
 using API;
 using API.DTOs;
-using API.Errors;
 
 public class ClientEndpointTests : APIEndpointTests
 {

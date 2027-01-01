@@ -88,7 +88,7 @@ public class ClientControllersTests
         ClientResponse exp = ClientFactory.ToResponse(ClientFactory.ExampleClient1);
         _mock.Setup(s => s.Create(It.IsAny<ClientRequest>()))
             .Returns(Result.Success(exp));
-        
+
         // Given
         ClientsController ctr = new ClientsController(_mock.Object);
 
@@ -107,7 +107,7 @@ public class ClientControllersTests
         Error exp = new ConflictError("Error");
         _mock.Setup(s => s.Create(It.IsAny<ClientRequest>()))
             .Returns(Result.Failure<ClientResponse>(exp));
-        
+
         // Given
         ClientsController ctr = new ClientsController(_mock.Object);
 
@@ -126,7 +126,7 @@ public class ClientControllersTests
         Error exp = new NotFoundError("Error");
         _mock.Setup(s => s.Create(It.IsAny<ClientRequest>()))
             .Returns(Result.Failure<ClientResponse>(exp));
-        
+
         // Given
         ClientsController ctr = new ClientsController(_mock.Object);
 
@@ -145,7 +145,7 @@ public class ClientControllersTests
         Error exp = new LogicError("Error");
         _mock.Setup(s => s.Create(It.IsAny<ClientRequest>()))
             .Returns(Result.Failure<ClientResponse>(exp));
-        
+
         // Given
         ClientsController ctr = new ClientsController(_mock.Object);
 
