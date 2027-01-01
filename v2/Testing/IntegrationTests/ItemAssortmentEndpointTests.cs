@@ -6,24 +6,30 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
-public class ItemAssortmentEndpointTests : IClassFixture<FakeAPIFactory<Program>>
+public class ItemAssortmentEndpointTests : APIEndpointTests
 {
-    private const string AssortmentURL = "http://localhost:5041/api/assortments";
-    private readonly FakeAPIFactory<Program> _factory;
+    protected override string Resource => "assortments";
 
-    public ItemAssortmentEndpointTests(FakeAPIFactory<Program> factory)
-    {
-        _factory = factory;
-    }
+    public ItemAssortmentEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
-    public async Task GetAll_ReturnsAssortments()
+    public async Task GetAll_InvalidAuth_ReturnsUnauthorized()
     {
         // Given
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync(AssortmentURL);
+        HttpResponseMessage response = await client.GetAsync(ResourceURL);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetAll_ReturnsAssortments()
+    {
+        // When
+        HttpResponseMessage response = await GetAs("Dashboard User", ResourceURL);
         ICollection<ItemAssortmentResponse>? results = await response.Content.ReadFromJsonAsync<ICollection<ItemAssortmentResponse>>();
 
         // Then
@@ -32,15 +38,28 @@ public class ItemAssortmentEndpointTests : IClassFixture<FakeAPIFactory<Program>
         Assert.NotEmpty(results);
     }
 
-    [Theory]
-    [InlineData("00000000-0000-0000-0000-000000000001")]
-    public async Task GetByID_Found_ReturnsOkWithAssortment(Guid id)
+    [Fact]
+    public async Task GetByID_InvalidAuth_ReturnsUnauthorized()
     {
         // Given
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{AssortmentURL}/{id}");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetByID_Found_ReturnsOkWithAssortment(Guid id)
+    {
+        // Given
+        _ = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
         ItemAssortmentResponse? result = await response.Content.ReadFromJsonAsync<ItemAssortmentResponse>();
 
         // Then
@@ -54,10 +73,10 @@ public class ItemAssortmentEndpointTests : IClassFixture<FakeAPIFactory<Program>
     public async Task GetByID_NotFound_ReturnsNotFoundWithError(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{AssortmentURL}/{id}");
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
         string error = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -65,15 +84,28 @@ public class ItemAssortmentEndpointTests : IClassFixture<FakeAPIFactory<Program>
         Assert.NotEmpty(error);
     }
 
-    [Theory]
-    [InlineData("00000000-0000-0000-0000-000000000001")]
-    public async Task GetItemsWithAssortment_FoundAssortment_ReturnsOkWithItems(Guid id)
+    [Fact]
+    public async Task GetItemsWithAssortment_InvalidAuth_ReturnsUnauthorized()
     {
         // Given
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{AssortmentURL}/{id}/items");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid), "items"));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetItemsWithAssortment_FoundAssortment_ReturnsOkWithItems(Guid id)
+    {
+        // Given
+        _ = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id, "items"));
         ICollection<ItemResponse>? result = await response.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
 
         // Then
@@ -86,11 +118,8 @@ public class ItemAssortmentEndpointTests : IClassFixture<FakeAPIFactory<Program>
     [InlineData("00000000-0000-0000-0000-000000000000")]
     public async Task GetItemsWithAssortment_AssortmentNotFound_ReturnsNotFoundWithError(Guid id)
     {
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.GetAsync($"{AssortmentURL}/{id}/items");
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id, "items"));
         string? error = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -102,11 +131,8 @@ public class ItemAssortmentEndpointTests : IClassFixture<FakeAPIFactory<Program>
     [InlineData("00000000-0000-0000-0000-000000000002")]
     public async Task GetItemsWithAssortment_NoItems_ReturnsNoContent(Guid id)
     {
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.GetAsync($"{AssortmentURL}/{id}/items");
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id, "items"));
 
         // Then
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);

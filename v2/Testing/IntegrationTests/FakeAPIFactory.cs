@@ -21,6 +21,8 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
     public async Task InitializeAsync()
     {
         await _postgres.StartAsync();
+        Environment.SetEnvironmentVariable("JWT_KEY", "KEY_MUST_REALLY_BE_32_CHARS_LONG");
+        Environment.SetEnvironmentVariable("JWT_EXPIRE_MINS", "2");
         await ResetDatabase();
     }
 
@@ -47,6 +49,85 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
     private static void SeedDatabase(CargoHubDbContext ctx)
     {
         DateTimeOffset offset = new DateTime(2025, 8, 20, 0, 0, 0, kind: DateTimeKind.Utc);
+
+        Role dashboardRole = new Role
+        {
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
+            Name = "Dashboard User"
+        };
+
+        Role shipRole = new Role
+        {
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000002"),
+            Name = "Shipping Station User"
+        };
+
+        Role receiveRole = new Role
+        {
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000003"),
+            Name = "Receiving Station User"
+        };
+
+        Role sgrRole = new Role
+        {
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000004"),
+            Name = "Smartglass Reader"
+        };
+
+        Role opRole = new Role
+        {
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000005"),
+            Name = "Order Picker"
+        };
+
+        Role fmRole = new Role
+        {
+            ID = Guid.Parse("00000000-0000-0000-0000-000000000006"),
+            Name = "Facility Manager"
+        };
+
+        User fm = new User
+        {
+            Name = "Facility Manager",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Facility Manager"),
+            Roles = [fmRole]
+        };
+
+        User op = new User
+        {
+            Name = "Order Picker",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Order Picker"),
+            Roles = [opRole]
+        };
+
+        User sgr = new User
+        {
+            Name = "Smartglass Reader",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Smartglass Reader"),
+            Roles = [sgrRole]
+        };
+
+        User receiveUser = new User
+        {
+            Name = "Receiving Station User",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Receiving Station User"),
+            Roles = [receiveRole]
+        };
+
+        User shipUser = new User
+        {
+            Name = "Shipping Station User",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Shipping Station User"),
+            Roles = [shipRole]
+        };
+
+        User dashboard = new User
+        {
+            Name = "Dashboard User",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Dashboard User"),
+            Roles = [dashboardRole]
+        };
+
         Warehouse warehouse = new Warehouse
         {
             ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
@@ -227,6 +308,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = offset,
         };
 
+        ctx.Users.AddRange(fm, op, sgr, receiveUser, shipUser, dashboard);
         ctx.Clients.AddRange(client);
         ctx.Warehouses.AddRange(warehouse, warehouseNoLocations);
         ctx.Locations.AddRange(location);

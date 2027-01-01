@@ -6,25 +6,30 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
-public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
+public class SupplierEndpointTests : APIEndpointTests
 {
-    private const string SuppliersURL = "http://localhost:5041/api/suppliers";
+    protected override string Resource => "suppliers";
 
-    private readonly FakeAPIFactory<Program> _factory;
+    public SupplierEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
-    public SupplierEndpointTests(FakeAPIFactory<Program> factory)
+    [Fact]
+    public async Task GetAll_InvalidAuth_ReturnsUnauthorized()
     {
-        _factory = factory;
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.GetAsync(ResourceURL);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Fact]
     public async Task GetAllSuppliers_ReturnOK()
     {
-        // given
-        HttpClient client = _factory.CreateClient();
-
         // when 
-        HttpResponseMessage response = await client.GetAsync($"{SuppliersURL}");
+        HttpResponseMessage response = await GetAs("Dashboard User", ResourceURL);
 
         ICollection<SupplierResponse>? supplier = await response.Content.ReadFromJsonAsync<ICollection<SupplierResponse>>();
 
@@ -34,15 +39,25 @@ public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         Assert.NotEmpty(supplier);
     }
 
+    [Fact]
+    public async Task GetByID_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
     [Theory]
     [InlineData("00000000-0000-0000-0000-000000000001")]
     public async Task GetByID_Exists(Guid id)
     {
-        // given
-        HttpClient client = _factory.CreateClient();
-
         // when
-        HttpResponseMessage response = await client.GetAsync($"{SuppliersURL}/{id}");
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
         SupplierResponse? supplier = await response.Content.ReadFromJsonAsync<SupplierResponse>();
 
         // then
@@ -57,11 +72,8 @@ public class SupplierEndpointTests : IClassFixture<FakeAPIFactory<Program>>
 
     public async Task GetByID_NotExist(Guid id)
     {
-        // given
-        HttpClient client = _factory.CreateClient();
-
         // when
-        HttpResponseMessage response = await client.GetAsync($"{SuppliersURL}/{id}");
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
 
         // then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);

@@ -6,24 +6,30 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
-public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
+public class OrderEndpointTests : APIEndpointTests
 {
-    private const string OrdersURL = "http://localhost:5041/api/orders";
-    private readonly FakeAPIFactory<Program> _factory;
+    protected override string Resource => "orders";
 
-    public OrderEndpointTests(FakeAPIFactory<Program> factory)
-    {
-        _factory = factory;
-    }
+    public OrderEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
-    public async Task GetAll_ReturnsOKWithOrders()
+    public async Task GetAll_InvalidAuth_ReturnsUnauthorized()
     {
         // Given
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{OrdersURL}");
+        HttpResponseMessage response = await client.GetAsync(ResourceURL);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetAll_ReturnsOKWithOrders()
+    {
+        // When
+        HttpResponseMessage response = await GetAs("Dashboard User", ResourceURL);
         ICollection<OrderResponse>? order = await response.Content.ReadFromJsonAsync<ICollection<OrderResponse>>();
 
         // Then
@@ -32,16 +38,25 @@ public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         Assert.NotEmpty(order);
     }
 
-
-    [Theory]
-    [InlineData("00000000-0000-0000-0000-000000000001")]
-    public async Task GetByID_Found_ReturnsOKWithOrder(Guid id)
+    [Fact]
+    public async Task GetByID_InvalidAuth_ReturnsUnauthorized()
     {
         // Given
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{OrdersURL}/{id}");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetByID_Found_ReturnsOKWithOrder(Guid id)
+    {
+        // When
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
         OrderResponse? order = await response.Content.ReadFromJsonAsync<OrderResponse>();
 
         // Then
@@ -55,11 +70,8 @@ public class OrderEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     [InlineData("00000000-0000-0000-0000-000000000000")]
     public async Task GetByID_NotFound_ReturnsNotFound(Guid id)
     {
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.GetAsync($"{OrdersURL}/{id}");
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);

@@ -6,24 +6,30 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
-public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
+public class ItemPackagingEndpointTests : APIEndpointTests
 {
-    private const string PackagingURL = "http://localhost:5041/api/packagings";
-    private readonly FakeAPIFactory<Program> _factory;
+    public ItemPackagingEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
-    public ItemPackagingEndpointTests(FakeAPIFactory<Program> factory)
-    {
-        _factory = factory;
-    }
+    protected override string Resource => "packagings";
 
     [Fact]
-    public async Task GetAll_ReturnsOKWithPackagings()
+    public async Task GetAll_InvalidAuth_ReturnsUnauthorized()
     {
         // Given
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage message = await client.GetAsync(PackagingURL);
+        HttpResponseMessage response = await client.GetAsync(ResourceURL);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetAll_ReturnsOKWithPackagings()
+    {
+        // When
+        HttpResponseMessage message = await GetAs("Dashboard User", ResourceURL);
         ICollection<ItemPackagingResponse>? result = await message.Content.ReadFromJsonAsync<ICollection<ItemPackagingResponse>>();
 
         // Then
@@ -32,15 +38,28 @@ public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         Assert.NotEmpty(result);
     }
 
-    [Theory]
-    [InlineData("00000000-0000-0000-0000-000000000001")]
-    public async Task GetByID_Found_ReturnsOKWithPackaging(Guid id)
+    [Fact]
+    public async Task GetByID_InvalidAuth_ReturnsUnauthorized()
     {
         // Given
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage message = await client.GetAsync($"{PackagingURL}/{id}");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetByID_Found_ReturnsOKWithPackaging(Guid id)
+    {
+        // Given
+        _ = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id));
         ItemPackagingResponse? result = await message.Content.ReadFromJsonAsync<ItemPackagingResponse>();
 
         // Then
@@ -54,13 +73,26 @@ public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     public async Task GetByID_NotFound_ReturnsOKWithPackaging(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
-        HttpResponseMessage message = await client.GetAsync($"{PackagingURL}/{id}");
+        HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id));
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, message.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetItemsWithPackaging_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid), "items"));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Theory]
@@ -71,7 +103,7 @@ public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage message = await client.GetAsync($"{PackagingURL}/{id}/items");
+        HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id, "items"));
         ICollection<ItemResponse>? items = await message.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
 
         // Then
@@ -86,10 +118,10 @@ public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     public async Task GetItemsWithPackaging_PackagingNotFound_ReturnsNotFoundWithError(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
-        HttpResponseMessage message = await client.GetAsync($"{PackagingURL}/{id}/items");
+        HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id, "items"));
         string? error = await message.Content.ReadAsStringAsync();
 
         // Then
@@ -102,10 +134,10 @@ public class ItemPackagingEndpointTests : IClassFixture<FakeAPIFactory<Program>>
     public async Task GetItemsWithPackaging_PackagingWithNoItems_ReturnsNoContent(Guid id)
     {
         // Given
-        HttpClient client = _factory.CreateClient();
+        _ = _factory.CreateClient();
 
         // When
-        HttpResponseMessage message = await client.GetAsync($"{PackagingURL}/{id}/items");
+        HttpResponseMessage message = await GetAs("Dashboard User", BaseURI(id, "items"));
 
         // Then
         Assert.Equal(HttpStatusCode.NoContent, message.StatusCode);
