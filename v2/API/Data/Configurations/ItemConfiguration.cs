@@ -9,8 +9,6 @@ public class ItemConfiguration : IEntityTypeConfiguration<Item>
 {
     public void Configure(EntityTypeBuilder<Item> entity)
     {
-        entity.Property(item => item.ID).UseSerialColumn();
-
         entity.Navigation(item => item.Assortment).AutoInclude();
         entity.Navigation(item => item.Packaging).AutoInclude();
         entity.Navigation(item => item.Preservation).AutoInclude();

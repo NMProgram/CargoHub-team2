@@ -9,8 +9,6 @@ public class ItemPreservationConfiguration : IEntityTypeConfiguration<ItemPreser
 {
     public void Configure(EntityTypeBuilder<ItemPreservation> entity)
     {
-        entity.Property(preserve => preserve.ID).UseSerialColumn();
-
         entity.HasMany(preserve => preserve.Items).WithOne(item => item.Preservation);
     }
 }

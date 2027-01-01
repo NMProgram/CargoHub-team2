@@ -10,7 +10,8 @@ services:
       - "${API_PORT}:8080"
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASP_ENVIRONMENT}
-      ConnectionStrings__DefaultConnection: "Host=db;Port=${DB_PORT};Database=${DB_NAME};Username=${DB_USERNAME};Password=${DB_PASSWORD}"
+      SEED: ${SEED}
+      ConnectionStrings__DefaultConnection: "Host=db;Port=${DB_PORT};Database=${DB_NAME};Username=${DB_USERNAME};Password=${DB_PASSWORD};IncludeErrorDetail=true;"
     depends_on:
       db:
         condition: service_healthy

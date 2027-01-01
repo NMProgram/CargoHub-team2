@@ -21,7 +21,7 @@ public class ClientService : IClientService
         throw new NotImplementedException();
     }
 
-    public bool DeleteByID(int id)
+    public bool DeleteByID(Guid id)
     {
         throw new NotImplementedException();
     }
@@ -32,13 +32,13 @@ public class ClientService : IClientService
         return [.. _repo.FindAll().Select(ClientFactory.ToResponse)];
     }
 
-    public Maybe<ClientResponse> GetByID(int id)
+    public Maybe<ClientResponse> GetByID(Guid id)
     {
         Client? result = _repo.FindFirst(client => client.ID == id);
         return result is not null ? ClientFactory.ToResponse(result) : null;
     }
 
-    public Result<ClientResponse> UpdateByID(int id, ClientRequest request)
+    public Result<ClientResponse> UpdateByID(Guid id, ClientRequest request)
     {
         throw new NotImplementedException();
     }

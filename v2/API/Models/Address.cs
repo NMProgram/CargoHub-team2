@@ -2,7 +2,7 @@ namespace API.Models;
 
 public class Address
 {
-    public int ID { get; init; }
+    public Guid ID { get; init; }
     public required string StreetAddress { get; set; }
     public required string City { get; set; }
     public required string ZipCode { get; set; }

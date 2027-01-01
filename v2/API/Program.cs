@@ -1,5 +1,6 @@
 namespace API;
 
+using API.Exceptions;
 using API.Repositories;
 using API.Services;
 
@@ -13,10 +14,15 @@ public class Program
     {
         WebApplication app = BuildApp(args);
 
-        await Seeder.Migrate(app);
-        //await Seeder.SeedDatabase(app);
+        if (Convert.ToBoolean(Environment.GetEnvironmentVariable("SEED")))
+        {
+            await Seeder.Migrate(app);
+            await Seeder.SeedDatabase(app);
+        }
 
         app.MapControllers();
+
+        app.UseExceptionHandler();
 
         app.Run();
     }
@@ -51,5 +57,7 @@ public class Program
     .AddScoped<IItemPreservationService, ItemPreservationService>()
     .AddScoped<IClientService, ClientService>()
     .AddScoped<IItemAssortmentService, ItemAssortmentService>()
+    .AddExceptionHandler<ExceptionHandler>()
+    .AddProblemDetails()
     .AddControllers();
 }

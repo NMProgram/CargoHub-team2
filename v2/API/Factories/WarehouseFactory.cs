@@ -17,7 +17,7 @@ public static class WarehouseFactory
 
     public static Warehouse ExampleWarehouse1 => new Warehouse
     {
-        ID = 1,
+        ID = Guid.NewGuid(),
         Code = "ABC-DEF",
         Name = "Jumbo Rotterdam",
         Address = AddressFactory.ExampleAddress1,
@@ -28,7 +28,7 @@ public static class WarehouseFactory
 
     public static Warehouse ExampleWarehouse2 => new Warehouse
     {
-        ID = 2,
+        ID = Guid.NewGuid(),
         Code = "XYZ-ABC",
         Name = "Jumbo Den Haag",
         Address = AddressFactory.ExampleAddress1,
@@ -39,7 +39,7 @@ public static class WarehouseFactory
 
     public static WarehouseResponse WithLocations(LocationResponse[] locations) => new WarehouseResponse
     {
-        ID = 2,
+        ID = Guid.NewGuid(),
         Code = "XYZ-ABC",
         Name = "Jumbo Den Haag",
         Locations = locations,

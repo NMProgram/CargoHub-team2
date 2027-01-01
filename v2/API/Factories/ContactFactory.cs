@@ -15,7 +15,7 @@ public static class ContactFactory
 
     public static Contact ExampleContact1 => new Contact
     {
-        ID = 1,
+        ID = Guid.NewGuid(),
         Name = "John Doe",
         PhoneNumber = "06 951725532",
         EmailAddress = "johndoe@gmail.com",

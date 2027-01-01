@@ -17,7 +17,7 @@ public static class AddressFactory
 
     public static Address ExampleAddress1 => new Address
     {
-        ID = 1,
+        ID = Guid.NewGuid(),
         StreetAddress = "Wijnhaven 10",
         City = "Rotterdam",
         ZipCode = "1100AB",

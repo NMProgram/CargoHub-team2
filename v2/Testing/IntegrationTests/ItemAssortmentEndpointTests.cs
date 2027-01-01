@@ -33,8 +33,8 @@ public class ItemAssortmentEndpointTests : IClassFixture<FakeAPIFactory<Program>
     }
 
     [Theory]
-    [InlineData(1)]
-    public async Task GetByID_Found_ReturnsOkWithAssortment(int id)
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetByID_Found_ReturnsOkWithAssortment(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -50,8 +50,8 @@ public class ItemAssortmentEndpointTests : IClassFixture<FakeAPIFactory<Program>
     }
 
     [Theory]
-    [InlineData(-1)]
-    public async Task GetByID_NotFound_ReturnsNotFoundWithError(int id)
+    [InlineData("00000000-0000-0000-0000-000000000000")]
+    public async Task GetByID_NotFound_ReturnsNotFoundWithError(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -66,8 +66,8 @@ public class ItemAssortmentEndpointTests : IClassFixture<FakeAPIFactory<Program>
     }
 
     [Theory]
-    [InlineData(1)]
-    public async Task GetItemsWithAssortment_FoundAssortment_ReturnsOkWithItems(int id)
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetItemsWithAssortment_FoundAssortment_ReturnsOkWithItems(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -83,8 +83,8 @@ public class ItemAssortmentEndpointTests : IClassFixture<FakeAPIFactory<Program>
     }
 
     [Theory]
-    [InlineData(-1)]
-    public async Task GetItemsWithAssortment_AssortmentNotFound_ReturnsNotFoundWithError(int id)
+    [InlineData("00000000-0000-0000-0000-000000000000")]
+    public async Task GetItemsWithAssortment_AssortmentNotFound_ReturnsNotFoundWithError(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
@@ -99,8 +99,8 @@ public class ItemAssortmentEndpointTests : IClassFixture<FakeAPIFactory<Program>
     }
 
     [Theory]
-    [InlineData(2)]
-    public async Task GetItemsWithAssortment_NoItems_ReturnsNoContent(int id)
+    [InlineData("00000000-0000-0000-0000-000000000002")]
+    public async Task GetItemsWithAssortment_NoItems_ReturnsNoContent(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();

@@ -13,8 +13,8 @@ public class WarehousesController : APIController<WarehouseRequest, WarehouseRes
     {
     }
 
-    [HttpGet("{id:int}/locations")]
-    public IActionResult GetLocations(int id)
+    [HttpGet("{id:Guid}/locations")]
+    public IActionResult GetLocations(Guid id)
     {
         Maybe<WarehouseResponse> result = Service.GetByID(id);
         return result.Match<IActionResult>(
@@ -23,12 +23,12 @@ public class WarehousesController : APIController<WarehouseRequest, WarehouseRes
         );
     }
 
-    protected override int GetID(WarehouseResponse response)
+    protected override Guid GetID(WarehouseResponse response)
     {
         return response.ID;
     }
 
-    protected override string GetNotFoundError(int id)
+    protected override string GetNotFoundError(Guid id)
     {
         return $"No warehouse with ID {id} was found.";
     }
