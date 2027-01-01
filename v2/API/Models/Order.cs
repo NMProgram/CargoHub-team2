@@ -22,4 +22,5 @@ public class Order
 
     public ICollection<Shipment> Shipments { get; init; } = [];
     public ICollection<Item> Items { get; init; } = [];
+    public ICollection<OrderItem> OrderItems { get; init; } = [];
 }

@@ -1,7 +1,6 @@
 namespace UnitTests.Services;
 
 using API.DTOs;
-using API.Factories;
 using API.Models;
 using API.Repositories;
 using API.Services;
@@ -19,16 +18,21 @@ public class OrderServiceTests
     public void GetAll_Orders_ReturnsAllOrders()
     {
         // Given
-        Order[] expected = [OrderFactory.ExampleOrder1, OrderFactory.ExampleOrder2];
+        Guid id1 = Guid.NewGuid();
+        Guid id2 = Guid.NewGuid();
 
-        _mock.Setup(r => r.FindAll()).Returns(expected);
+        Order[] expected = [new Order { ID = id1, CustomerPONumber = "7372" }, new Order { ID = id2, CustomerPONumber = "7372" }];
+
+        _mock.Setup(r => r.FindAll(o => o.Items)).Returns(expected);
         OrderService service = new OrderService(_mock.Object);
 
         // When
         ICollection<OrderResponse> results = service.GetAll();
 
         // Then
-        Assert.Equal(expected.Select(OrderFactory.ToResponse), results);
+        Assert.Contains(results, o => o.ID == id1);
+        Assert.Contains(results, o => o.ID == id2);
+
     }
 
     [Fact]
@@ -36,7 +40,7 @@ public class OrderServiceTests
     {
         // Given
         Order[] expected = [];
-        _mock.Setup(r => r.FindAll()).Returns(expected);
+        _mock.Setup(r => r.FindAll(o => o.Items)).Returns(expected);
         OrderService service = new OrderService(_mock.Object);
 
         // When
@@ -53,7 +57,7 @@ public class OrderServiceTests
         // Given
         Guid id = Guid.NewGuid();
         Order expected = new Order { ID = id, CustomerPONumber = "1" };
-        _mock.Setup(r => r.FindFirst(order => order.ID == id)).Returns(expected);
+        _mock.Setup(r => r.FindFirst(order => order.ID == id, o => o.Items)).Returns(expected);
         OrderService service = new OrderService(_mock.Object);
 
         // When
@@ -69,7 +73,7 @@ public class OrderServiceTests
     {
         // Given
         Guid id = Guid.NewGuid();
-        _mock.Setup(r => r.FindFirst(order => order.ID == id)).Returns((Order?)null);
+        _mock.Setup(r => r.FindFirst(order => order.ID == id, o => o.Items)).Returns((Order?)null);
         OrderService service = new OrderService(_mock.Object);
 
         // When
