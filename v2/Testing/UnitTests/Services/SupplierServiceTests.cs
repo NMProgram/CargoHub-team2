@@ -53,7 +53,7 @@ public class SupplierServiceTests
     {
         // given
         Guid id = Guid.NewGuid();
-        Supplier supplier = new Supplier { ID = id, Name = "Jojo", Reference = "Jojo's Products", Address = AddressFactory.ExampleAddress1, Contact = ContactFactory.ExampleContact1};
+        Supplier supplier = new Supplier { ID = id, Name = "Jojo", Reference = "Jojo's Products", Address = AddressFactory.ExampleAddress1, Contact = ContactFactory.ExampleContact1 };
 
         _mock.Setup(s => s.FindFirst(supplier => supplier.ID == id, s => s.Items)).Returns(supplier);
         SupplierService service = new SupplierService(_mock.Object);
