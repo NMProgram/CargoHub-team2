@@ -2,8 +2,11 @@ namespace UnitTests.Controllers;
 
 using API.Controllers;
 using API.DTOs;
+using API.Errors;
 using API.Factories;
 using API.Services;
+
+using Bogoware.Monads;
 
 using Microsoft.AspNetCore.Mvc;
 
@@ -76,5 +79,81 @@ public class ClientControllersTests
 
         // Then
         Assert.IsType<NotFoundObjectResult>(response);
+    }
+
+    [Fact]
+    public void Create_ValidClient_ReturnsCreated()
+    {
+        // Setup
+        ClientResponse exp = ClientFactory.ToResponse(ClientFactory.ExampleClient1);
+        _mock.Setup(s => s.Create(It.IsAny<ClientRequest>()))
+            .Returns(Result.Success(exp));
+        
+        // Given
+        ClientsController ctr = new ClientsController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Create(It.IsAny<ClientRequest>());
+
+        // Then
+        CreatedAtActionResult response = Assert.IsType<CreatedAtActionResult>(result);
+        Assert.Equal(exp, response.Value);
+    }
+
+    [Fact]
+    public void Create_Conflict_ReturnsConflict()
+    {
+        // Setup
+        Error exp = new ConflictError("Error");
+        _mock.Setup(s => s.Create(It.IsAny<ClientRequest>()))
+            .Returns(Result.Failure<ClientResponse>(exp));
+        
+        // Given
+        ClientsController ctr = new ClientsController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Create(It.IsAny<ClientRequest>());
+
+        // Then
+        var response = Assert.IsType<ConflictObjectResult>(result);
+        Assert.Equal(exp, response.Value);
+    }
+
+    [Fact]
+    public void Create_NotFound_ReturnsNotFound()
+    {
+        // Setup
+        Error exp = new NotFoundError("Error");
+        _mock.Setup(s => s.Create(It.IsAny<ClientRequest>()))
+            .Returns(Result.Failure<ClientResponse>(exp));
+        
+        // Given
+        ClientsController ctr = new ClientsController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Create(It.IsAny<ClientRequest>());
+
+        // Then
+        var response = Assert.IsType<NotFoundObjectResult>(result);
+        Assert.Equal(exp, response.Value);
+    }
+
+    [Fact]
+    public void Create_LogicalError_ReturnsBadRequest()
+    {
+        // Setup
+        Error exp = new LogicError("Error");
+        _mock.Setup(s => s.Create(It.IsAny<ClientRequest>()))
+            .Returns(Result.Failure<ClientResponse>(exp));
+        
+        // Given
+        ClientsController ctr = new ClientsController(_mock.Object);
+
+        // When
+        IActionResult result = ctr.Create(It.IsAny<ClientRequest>());
+
+        // Then
+        var response = Assert.IsType<BadRequestObjectResult>(result);
+        Assert.Equal(exp, response.Value);
     }
 }
