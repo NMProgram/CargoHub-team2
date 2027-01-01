@@ -81,4 +81,15 @@ public static class SupplierFactory
         Items = []
     };
 
+    public static SupplierResponse WithItems(ItemResponse[] items) => new SupplierResponse
+    {
+        ID = Guid.NewGuid(),
+        Name = "Mo",
+        Reference = "Mo's Chocolade",
+        Address = AddressFactory.ToResponse(AddressFactory.ExampleAddress1),
+        Contact = ContactFactory.ToResponse(ContactFactory.ExampleContact1),
+        Items = items
+    };
+
 }
+
