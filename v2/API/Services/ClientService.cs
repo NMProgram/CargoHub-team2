@@ -9,11 +9,15 @@ using Bogoware.Monads;
 
 public class ClientService : IClientService
 {
+    private readonly IRepository<Client> _clients;
+    private readonly IRepository<Address> _addresses;
+    private readonly IRepository<Contact> _contacts;
 
-    private readonly IRepository<Client> _repo;
-    public ClientService(IRepository<Client> repo)
+    public ClientService(IRepository<Client> clients, IRepository<Address> addresses, IRepository<Contact> contacts)
     {
-        _repo = repo;
+        _clients = clients;
+        _addresses = addresses;
+        _contacts = contacts;
     }
 
     public Result<ClientResponse> Create(ClientRequest request)
@@ -29,12 +33,12 @@ public class ClientService : IClientService
     public ICollection<ClientResponse> GetAll()
     {
 
-        return [.. _repo.FindAll().Select(ClientFactory.ToResponse)];
+        return [.. _clients.FindAll().Select(ClientFactory.ToResponse)];
     }
 
     public Maybe<ClientResponse> GetByID(Guid id)
     {
-        Client? result = _repo.FindFirst(client => client.ID == id);
+        Client? result = _clients.FindFirst(client => client.ID == id);
         return result is not null ? ClientFactory.ToResponse(result) : null;
     }
 

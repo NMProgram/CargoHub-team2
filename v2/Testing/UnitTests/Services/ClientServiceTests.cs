@@ -13,7 +13,9 @@ using Moq;
 
 public class ClientServiceTests
 {
-    private readonly Mock<IRepository<Client>> _mock = new Mock<IRepository<Client>>();
+    private readonly Mock<IRepository<Client>> _clients = new Mock<IRepository<Client>>();
+    private readonly Mock<IRepository<Address>> _addresses = new Mock<IRepository<Address>>();
+    private readonly Mock<IRepository<Contact>> _contacts = new Mock<IRepository<Contact>>();
 
     [Fact]
     public void GetAll_Clients_ReturnsAllClients()
@@ -21,8 +23,8 @@ public class ClientServiceTests
         // Given
         Client[] expected = [ClientFactory.ExampleClient1, ClientFactory.ExampleClient2];
 
-        _mock.Setup(r => r.FindAll()).Returns(expected);
-        ClientService service = new ClientService(_mock.Object);
+        _clients.Setup(r => r.FindAll()).Returns(expected);
+        ClientService service = new ClientService(_clients.Object, _addresses.Object, _contacts.Object);
 
         // When
         ICollection<ClientResponse> results = service.GetAll();
@@ -36,8 +38,8 @@ public class ClientServiceTests
     {
         // Given
         Client[] expected = [];
-        _mock.Setup(r => r.FindAll()).Returns(expected);
-        ClientService service = new ClientService(_mock.Object);
+        _clients.Setup(r => r.FindAll()).Returns(expected);
+        ClientService service = new ClientService(_clients.Object, _addresses.Object, _contacts.Object);
 
         // When
         ICollection<ClientResponse> response = service.GetAll();
@@ -53,8 +55,8 @@ public class ClientServiceTests
         // Given
         Guid id = Guid.NewGuid();
         Client expected = new Client { ID = id, Name = "Jumbo Jacobstraat" };
-        _mock.Setup(r => r.FindFirst(client => client.ID == id)).Returns(expected);
-        ClientService service = new ClientService(_mock.Object);
+        _clients.Setup(r => r.FindFirst(client => client.ID == id)).Returns(expected);
+        ClientService service = new ClientService(_clients.Object, _addresses.Object, _contacts.Object);
 
         // When
         Maybe<ClientResponse> response = service.GetByID(id);
@@ -69,8 +71,8 @@ public class ClientServiceTests
     {
         // Given
         Guid id = Guid.NewGuid();
-        _mock.Setup(r => r.FindFirst(client => client.ID == id)).Returns((Client?)null);
-        ClientService service = new ClientService(_mock.Object);
+        _clients.Setup(r => r.FindFirst(client => client.ID == id)).Returns((Client?)null);
+        ClientService service = new ClientService(_clients.Object, _addresses.Object, _contacts.Object);
 
         // When
         Maybe<ClientResponse> response = service.GetByID(id);
