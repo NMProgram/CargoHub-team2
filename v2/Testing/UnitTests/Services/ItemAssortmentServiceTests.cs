@@ -47,7 +47,7 @@ public class ItemAssortmentServiceTests
     public void GetByID_Found_ReturnsAssortmentWithID()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         _mock.Setup(ass => ass.FindFirst(ass => ass.ID == id)).Returns(new ItemAssortment { ID = id });
         ItemAssortmentService service = new ItemAssortmentService(_mock.Object);
 
@@ -63,7 +63,7 @@ public class ItemAssortmentServiceTests
     public void GetByID_NotFound_ReturnsNull()
     {
         // Given
-        int id = -1;
+        Guid id = Guid.NewGuid();
         _mock.Setup(ass => ass.FindFirst(ass => ass.ID == id)).Returns((ItemAssortment?)null);
         ItemAssortmentService service = new ItemAssortmentService(_mock.Object);
 

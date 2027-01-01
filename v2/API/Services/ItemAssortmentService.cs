@@ -21,7 +21,7 @@ public class ItemAssortmentService : IItemAssortmentService
         throw new NotImplementedException();
     }
 
-    public bool DeleteByID(int id)
+    public bool DeleteByID(Guid id)
     {
         throw new NotImplementedException();
     }
@@ -31,13 +31,13 @@ public class ItemAssortmentService : IItemAssortmentService
         return [.. _repo.FindAll().Select(ItemAssortmentFactory.ToResponse)];
     }
 
-    public Maybe<ItemAssortmentResponse> GetByID(int id)
+    public Maybe<ItemAssortmentResponse> GetByID(Guid id)
     {
         ItemAssortment? assortment = _repo.FindFirst(ass => ass.ID == id);
         return assortment is null ? null : ItemAssortmentFactory.ToResponse(assortment);
     }
 
-    public Result<ItemAssortmentResponse> UpdateByID(int id, ItemAssortmentRequest request)
+    public Result<ItemAssortmentResponse> UpdateByID(Guid id, ItemAssortmentRequest request)
     {
         throw new NotImplementedException();
     }

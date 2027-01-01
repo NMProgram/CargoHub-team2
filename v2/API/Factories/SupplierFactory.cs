@@ -8,25 +8,25 @@ public static class SupplierFactory
     public static SupplierResponse ToResponse(Supplier splr) => new SupplierResponse
     {
         ID = splr.ID,
-        Address = AddressFactory.ToResponse(AddressFactory.ExampleAddress1),
-        Contact = ContactFactory.ToResponse(ContactFactory.ExampleContact1),
+        Address = AddressFactory.ToResponse(splr.Address),
+        Contact = ContactFactory.ToResponse(splr.Contact),
         Name = splr.Name,
         Reference = splr.Reference,
-        Items = splr.Items
+        Items = splr.Items.Select(ItemFactory.ToResponse).ToArray()
     };
 
     public static Supplier ExampleSupplier1 => new Supplier
     {
-        ID = 1,
-        AddressID = 1,
-        ContactID = 1,
+        ID = Guid.NewGuid(),
+        AddressID = Guid.NewGuid(),
+        ContactID = Guid.NewGuid(),
         Name = "Mo",
         Reference = "Mo's Chocolade",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow,
         Address = new Address
         {
-            ID = 1,
+            ID = Guid.NewGuid(),
             StreetAddress = "Goeiemorgenstraat 133",
             City = "Almere",
             ZipCode = "4454GB",
@@ -38,7 +38,7 @@ public static class SupplierFactory
         },
         Contact = new Contact
         {
-            ID = 1,
+            ID = Guid.NewGuid(),
             Name = "Joep Veenstra",
             PhoneNumber = "0612133449",
             EmailAddress = "veenstrajoep@outlook.com",
@@ -50,16 +50,16 @@ public static class SupplierFactory
 
     public static Supplier ExampleSupplier2 => new Supplier
     {
-        ID = 2,
-        AddressID = 2,
-        ContactID = 2,
+        ID = Guid.NewGuid(),
+        AddressID = Guid.NewGuid(),
+        ContactID = Guid.NewGuid(),
         Name = "Piet",
         Reference = "Piets Popcorn",
         CreatedAt = DateTimeOffset.UnixEpoch,
         UpdatedAt = DateTimeOffset.UtcNow,
         Address = new Address
         {
-            ID = 2,
+            ID = Guid.NewGuid(),
             StreetAddress = "Goeiemiddagstraat 177",
             City = "Groningen",
             ZipCode = "8888AP",
@@ -71,7 +71,7 @@ public static class SupplierFactory
         },
         Contact = new Contact
         {
-            ID = 2,
+            ID = Guid.NewGuid(),
             Name = "Pieter Jansen",
             PhoneNumber = "0677777786",
             EmailAddress = "p.jansen@outlook.com",
@@ -81,4 +81,15 @@ public static class SupplierFactory
         Items = []
     };
 
+    public static SupplierResponse WithItems(ItemResponse[] items) => new SupplierResponse
+    {
+        ID = Guid.NewGuid(),
+        Name = "Mo",
+        Reference = "Mo's Chocolade",
+        Address = AddressFactory.ToResponse(AddressFactory.ExampleAddress1),
+        Contact = ContactFactory.ToResponse(ContactFactory.ExampleContact1),
+        Items = items
+    };
+
 }
+

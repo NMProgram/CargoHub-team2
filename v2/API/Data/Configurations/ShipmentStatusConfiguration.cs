@@ -9,8 +9,6 @@ public class ShipmentStatusConfiguration : IEntityTypeConfiguration<ShipmentStat
 {
     public void Configure(EntityTypeBuilder<ShipmentStatus> entity)
     {
-        entity.Property(c => c.ID).UseSerialColumn();
-
         entity.HasMany(ss => ss.Shipments).WithOne(s => s.Status);
     }
 }

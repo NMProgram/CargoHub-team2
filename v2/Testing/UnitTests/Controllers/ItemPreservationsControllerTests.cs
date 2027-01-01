@@ -52,7 +52,7 @@ public class ItemPreservationsControllerTests
     public void GetByID_Found_ReturnsOkWithPreservation()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         ItemPreservationResponse exp = ItemPreservationFactory.ToResponse(new ItemPreservation { ID = id });
         _preservations.Setup(pres => pres.GetByID(id)).Returns(exp);
         ItemPreservationsController ctr = new ItemPreservationsController(_preservations.Object, _items.Object);
@@ -69,7 +69,7 @@ public class ItemPreservationsControllerTests
     public void GetByID_NotFound_ReturnsNotFoundWithError()
     {
         // Given
-        int id = -1;
+        Guid id = Guid.NewGuid();
         _preservations.Setup(pres => pres.GetByID(id)).Returns((ItemPreservationResponse?)null);
         ItemPreservationsController ctr = new ItemPreservationsController(_preservations.Object, _items.Object);
 
@@ -85,7 +85,7 @@ public class ItemPreservationsControllerTests
     {
         // Setup
         ItemPreservationResponse preservation = ItemPreservationFactory.ToResponse(ItemPreservationFactory.Diepvries);
-        int id = preservation.ID;
+        Guid id = preservation.ID;
         _preservations.Setup(p => p.GetByID(id)).Returns(preservation);
 
         ItemResponse[] items = [
@@ -109,7 +109,7 @@ public class ItemPreservationsControllerTests
     public void GetItemsWithPreservation_PreservationNotFound_ReturnsNotFoundWithError()
     {
         // Setup
-        int id = It.IsAny<int>();
+        Guid id = It.IsAny<Guid>();
         _preservations.Setup(p => p.GetByID(id)).Returns((ItemPreservationResponse?)null);
 
         ItemResponse[] items = [
@@ -135,7 +135,7 @@ public class ItemPreservationsControllerTests
     {
         // Setup
         ItemPreservationResponse preservation = ItemPreservationFactory.ToResponse(ItemPreservationFactory.Houdbaar);
-        int id = preservation.ID;
+        Guid id = preservation.ID;
         _preservations.Setup(p => p.GetByID(id)).Returns(preservation);
 
         _items.Setup(i => i.GetByPreservation(id)).Returns([]);

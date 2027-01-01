@@ -9,12 +9,12 @@ public class LocationsController : APIController<LocationRequest, LocationRespon
     {
     }
 
-    protected override int GetID(LocationResponse response)
+    protected override Guid GetID(LocationResponse response)
     {
         return response.ID;
     }
 
-    protected override string GetNotFoundError(int id)
+    protected override string GetNotFoundError(Guid id)
     {
         return $"No location with ID {id} was found.";
     }

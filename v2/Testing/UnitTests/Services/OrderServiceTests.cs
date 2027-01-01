@@ -53,7 +53,7 @@ public class OrderServiceTests
     public void GetByID_Order_ReturnsOrderWithID()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         Order expected = new Order { ID = id, CustomerPONumber = "1" };
         _mock.Setup(r => r.FindFirst(order => order.ID == id, o => o.Items)).Returns(expected);
         OrderService service = new OrderService(_mock.Object);
@@ -70,7 +70,7 @@ public class OrderServiceTests
     public void GetByID_NoOrder_ReturnsNull()
     {
         // Given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         _mock.Setup(r => r.FindFirst(order => order.ID == id, o => o.Items)).Returns((Order?)null);
         OrderService service = new OrderService(_mock.Object);
 

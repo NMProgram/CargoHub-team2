@@ -2,8 +2,8 @@ namespace API.Models;
 
 public class Inventory
 {
-    public int ItemID { get; init; }
-    public int LocationID { get; init; }
+    public Guid ItemID { get; init; }
+    public Guid LocationID { get; init; }
     public int QuantityOnHand { get; init; }
     public int QuantityExpected { get; init; }
     public int QuantityOrdered { get; init; }

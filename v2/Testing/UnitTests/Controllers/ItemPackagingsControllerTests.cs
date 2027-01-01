@@ -55,7 +55,7 @@ public class ItemPackagingsControllerTests
     {
         // Given
         ItemPackagingResponse packaging = ItemPackagingFactory.ToResponse(ItemPackagingFactory.Single);
-        int id = packaging.ID;
+        Guid id = packaging.ID;
         _packagings.Setup(p => p.GetByID(id)).Returns(packaging);
 
         ItemPackagingsController ctr = new ItemPackagingsController(_packagings.Object, _items.Object);
@@ -72,7 +72,7 @@ public class ItemPackagingsControllerTests
     public void GetByID_NoPackaging_ReturnsNotFoundWithError()
     {
         // Given
-        int id = -1;
+        Guid id = Guid.NewGuid();
         _packagings.Setup(p => p.GetByID(id)).Returns((ItemPackagingResponse?)null);
 
         ItemPackagingsController ctr = new ItemPackagingsController(_packagings.Object, _items.Object);
@@ -90,7 +90,7 @@ public class ItemPackagingsControllerTests
     {
         // Setup
         ItemPackagingResponse packaging = ItemPackagingFactory.ToResponse(ItemPackagingFactory.Single);
-        int id = packaging.ID;
+        Guid id = packaging.ID;
         _packagings.Setup(p => p.GetByID(id)).Returns(packaging);
 
         ItemResponse[] items = [
@@ -114,7 +114,7 @@ public class ItemPackagingsControllerTests
     public void GetItemsWithPackaging_PackagingNotFound_ReturnsNotFoundWithError()
     {
         // Setup
-        int id = -1;
+        Guid id = Guid.NewGuid();
         _packagings.Setup(p => p.GetByID(id)).Returns((ItemPackagingResponse?)null);
 
         ItemResponse[] items = [
@@ -140,7 +140,7 @@ public class ItemPackagingsControllerTests
     {
         // Setup
         ItemPackagingResponse packaging = ItemPackagingFactory.ToResponse(ItemPackagingFactory.Single);
-        int id = packaging.ID;
+        Guid id = packaging.ID;
         _packagings.Setup(p => p.GetByID(id)).Returns(packaging);
 
         _items.Setup(i => i.GetByPackaging(id)).Returns([]);

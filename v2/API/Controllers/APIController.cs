@@ -1,5 +1,6 @@
 namespace API.Controllers;
 
+using API.Errors;
 using API.Services;
 
 using Bogoware.Monads;
@@ -24,8 +25,8 @@ public abstract class APIController<TRequest, TResponse> : ControllerBase
         return results.Count == 0 ? NoContent() : Ok(results);
     }
 
-    [HttpGet("{id:int}")]
-    public virtual IActionResult GetByID(int id)
+    [HttpGet("{id:Guid}")]
+    public virtual IActionResult GetByID(Guid id)
     {
         Maybe<TResponse> found = Service.GetByID(id);
         return found.IsSome ? Ok(found.Value) : NotFound(GetNotFoundError(id));
@@ -34,39 +35,49 @@ public abstract class APIController<TRequest, TResponse> : ControllerBase
     [HttpPost]
     public virtual IActionResult Create(TRequest request)
     {
+        IActionResult HandleError(Error err) => err switch
+        {
+            NotFoundError => NotFound(err),
+            ConflictError => Conflict(err),
+            _ => BadRequest(err),
+        };
+
         Result<TResponse> result = Service.Create(request);
-        return result.Match<IActionResult>(
+        return result.Match(
             success => CreatedAtAction(nameof(GetByID), new { id = GetID(success) }, success),
-            failure: BadRequest
+            failure: HandleError
         );
     }
 
-    [HttpPut("{id:int}")]
-    public virtual IActionResult Update(int id, TRequest request)
+    [HttpPut("{id:Guid}")]
+    public virtual IActionResult Update(Guid id, TRequest request)
     {
-        Maybe<TResponse> found = Service.GetByID(id);
+        IActionResult HandleError(Error err) => err switch
+        {
+            NotFoundError => Create(request),
+            ConflictError => Conflict(err),
+            _ => BadRequest(err),
+        };
+
         Result<TResponse> result = Service.UpdateByID(id, request);
-        return result.Match<IActionResult>(
-            success => found.IsSome ? Ok(success) : CreatedAtAction(nameof(GetByID), new { id = GetID(success) }, success),
-            failure: BadRequest
-        );
+        return result.Match(success => Ok(success), failure: HandleError);
     }
 
-    [HttpDelete("{id:int}")]
-    public virtual IActionResult DeleteByID(int id)
+    [HttpDelete("{id:Guid}")]
+    public virtual IActionResult DeleteByID(Guid id)
     {
         bool deleted = Service.DeleteByID(id);
-        return deleted ? NoContent() : NotFound(GetNotFoundError(id));
+        return deleted ? NoContent() : NotFound(new NotFoundError(GetNotFoundError(id)));
     }
 
-    protected abstract int GetID(TResponse response);
+    protected abstract Guid GetID(TResponse response);
 
-    protected abstract string GetNotFoundError(int id);
+    protected abstract string GetNotFoundError(Guid id);
 
     protected IActionResult ToResponse<T>(ICollection<T> collection)
         => collection.Count == 0 ? NoContent() : Ok(collection);
 
-    protected IActionResult ToResponse<T>(int id, Maybe<T> maybe) => maybe.Match<IActionResult>(
+    protected IActionResult ToResponse<T>(Guid id, Maybe<T> maybe) => maybe.Match<IActionResult>(
         some => Ok(some),
         () => NotFound(GetNotFoundError(id))
     );

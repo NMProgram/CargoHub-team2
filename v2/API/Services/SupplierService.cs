@@ -21,27 +21,28 @@ public class SupplierService : ISupplierService
         throw new NotImplementedException();
     }
 
-    public bool DeleteByID(int id)
+    public bool DeleteByID(Guid id)
     {
         throw new NotImplementedException();
     }
 
     public ICollection<SupplierResponse> GetAll()
     {
-        ICollection<Supplier> result = _repo.FindAll();
-        ICollection<SupplierResponse> convertedResult = result.Select(s => SupplierFactory.ToResponse(s)).ToArray();
+        ICollection<Supplier> result = _repo.FindAll(s => s.Items);
+        ICollection<SupplierResponse> convertedResult = result.Select(SupplierFactory.ToResponse).ToArray();
         return convertedResult;
     }
 
-    public Maybe<SupplierResponse> GetByID(int id)
+    public Maybe<SupplierResponse> GetByID(Guid id)
     {
-        Supplier? result = _repo.FindFirst(s => s.ID == id);
+        Supplier? result = _repo.FindFirst(supplier => supplier.ID == id, s => s.Items);
         if (result is null) return null;
         return SupplierFactory.ToResponse(result);
     }
 
-    public Result<SupplierResponse> UpdateByID(int id, SupplierRequest request)
+    public Result<SupplierResponse> UpdateByID(Guid id, SupplierRequest request)
     {
         throw new NotImplementedException();
     }
+
 }

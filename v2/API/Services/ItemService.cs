@@ -21,25 +21,25 @@ public class ItemService : IItemService
         return [.. _repo.FindAll(i => i.Assortment, i => i.Packaging, i => i.Preservation).Select(ItemFactory.ToResponse)];
     }
 
-    public Maybe<ItemResponse> GetByID(int id)
+    public Maybe<ItemResponse> GetByID(Guid id)
     {
         Item? result = _repo.FindFirst(item => item.ID == id, i => i.Assortment, i => i.Packaging, i => i.Preservation);
         return result is not null ? ItemFactory.ToResponse(result) : null;
     }
 
-    public ICollection<ItemResponse> GetByAssortment(int assortmentID)
+    public ICollection<ItemResponse> GetByAssortment(Guid assortmentID)
     {
         ICollection<Item> result = _repo.FindMany(item => item.AssortmentID == assortmentID, i => i.Assortment, i => i.Packaging, i => i.Preservation);
         return [.. result.Select(ItemFactory.ToResponse)];
     }
 
-    public ICollection<ItemResponse> GetByPackaging(int packagingID)
+    public ICollection<ItemResponse> GetByPackaging(Guid packagingID)
     {
         ICollection<Item> result = _repo.FindMany(item => item.PackagingID == packagingID, i => i.Assortment, i => i.Packaging, i => i.Preservation);
         return [.. result.Select(ItemFactory.ToResponse)];
     }
 
-    public ICollection<ItemResponse> GetByPreservation(int preservationID)
+    public ICollection<ItemResponse> GetByPreservation(Guid preservationID)
     {
         ICollection<Item> result = _repo.FindMany(item => item.PreservationID == preservationID,
             i => i.Assortment, i => i.Packaging, i => i.Preservation);
@@ -51,12 +51,12 @@ public class ItemService : IItemService
         throw new NotImplementedException();
     }
 
-    public Result<ItemResponse> UpdateByID(int id, ItemRequest request)
+    public Result<ItemResponse> UpdateByID(Guid id, ItemRequest request)
     {
         throw new NotImplementedException();
     }
 
-    public bool DeleteByID(int id)
+    public bool DeleteByID(Guid id)
     {
         throw new NotImplementedException();
     }
