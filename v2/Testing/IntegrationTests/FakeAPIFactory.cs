@@ -21,6 +21,8 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
     public async Task InitializeAsync()
     {
         await _postgres.StartAsync();
+        Environment.SetEnvironmentVariable("JWT_KEY", "KEY_MUST_REALLY_BE_32_CHARS_LONG");
+        Environment.SetEnvironmentVariable("JWT_EXPIRE_MINS", "2");
         await ResetDatabase();
     }
 
@@ -47,6 +49,43 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
     private static void SeedDatabase(CargoHubDbContext ctx)
     {
         DateTimeOffset offset = new DateTime(2025, 8, 20, 0, 0, 0, kind: DateTimeKind.Utc);
+
+        User fm = new User
+        {
+            Name = "Facility Manager",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Facility Manager")
+        };
+
+        User op = new User
+        {
+            Name = "Order Picker",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Order Picker")
+        };
+
+        User sgr = new User
+        {
+            Name = "Smartglass Reader",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Smartglass Reader")
+        };
+
+        User receiveUser = new User
+        {
+            Name = "Receiving Station User",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Receiving Station User")
+        };
+
+        User shipUser = new User
+        {
+            Name = "Shipping Station User",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Shipping Station User")
+        };
+
+        User dashboard = new User
+        {
+            Name = "Dashboard User",
+            APIKey = BCrypt.Net.BCrypt.EnhancedHashPassword("Dashboard User")
+        };
+
         Warehouse warehouse = new Warehouse
         {
             ID = Guid.Parse("00000000-0000-0000-0000-000000000001"),
@@ -227,6 +266,7 @@ public class FakeAPIFactory<TProgram> : WebApplicationFactory<TProgram>, IAsyncL
             UpdatedAt = offset,
         };
 
+        ctx.Users.AddRange(fm, op, sgr, receiveUser, shipUser, dashboard);
         ctx.Clients.AddRange(client);
         ctx.Warehouses.AddRange(warehouse, warehouseNoLocations);
         ctx.Locations.AddRange(location);

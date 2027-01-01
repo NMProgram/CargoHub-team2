@@ -13,13 +13,23 @@ public class SupplierEndpointTests : APIEndpointTests
     public SupplierEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
-    public async Task GetAllSuppliers_ReturnOK()
+    public async Task GetAll_InvalidAuth_ReturnsUnauthorized()
     {
-        // given
+        // Given
         HttpClient client = _factory.CreateClient();
 
+        // When
+        HttpResponseMessage response = await client.GetAsync(ResourceURL);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetAllSuppliers_ReturnOK()
+    {
         // when 
-        HttpResponseMessage response = await client.GetAsync(BaseURL);
+        HttpResponseMessage response = await GetAs("Dashboard User", ResourceURL);
 
         ICollection<SupplierResponse>? supplier = await response.Content.ReadFromJsonAsync<ICollection<SupplierResponse>>();
 
@@ -29,15 +39,25 @@ public class SupplierEndpointTests : APIEndpointTests
         Assert.NotEmpty(supplier);
     }
 
+    [Fact]
+    public async Task GetByID_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
     [Theory]
     [InlineData("00000000-0000-0000-0000-000000000001")]
     public async Task GetByID_Exists(Guid id)
     {
-        // given
-        HttpClient client = _factory.CreateClient();
-
         // when
-        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
         SupplierResponse? supplier = await response.Content.ReadFromJsonAsync<SupplierResponse>();
 
         // then
@@ -52,11 +72,8 @@ public class SupplierEndpointTests : APIEndpointTests
 
     public async Task GetByID_NotExist(Guid id)
     {
-        // given
-        HttpClient client = _factory.CreateClient();
-
         // when
-        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
 
         // then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);

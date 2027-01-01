@@ -13,13 +13,25 @@ public class WarehouseEndpointTests : APIEndpointTests
     public WarehouseEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
-    public async Task GetAll_ReturnsOKWithWarehouses()
+    public async Task GetAll_NoAuth_ReturnsUnauthorized()
     {
         // Given
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{BaseURL}");
+        HttpResponseMessage response = await client.GetAsync(ResourceURL);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetAll_ReturnsOKWithWarehouses()
+    {
+        // Given
+        HttpResponseMessage response = await GetAs("Dashboard User", ResourceURL);
+
+        // When
         ICollection<WarehouseResponse>? warehouse = await response.Content.ReadFromJsonAsync<ICollection<WarehouseResponse>>();
 
         // Then
@@ -28,16 +40,26 @@ public class WarehouseEndpointTests : APIEndpointTests
         Assert.NotEmpty(warehouse);
     }
 
-
     [Theory]
     [InlineData("00000000-0000-0000-0000-000000000001")]
-    public async Task GetByID_Found_ReturnsOKWithWarehouse(Guid id)
+    public async Task GetByID_InvalidAuth_ReturnsUnauthorized(Guid id)
     {
         // Given
         HttpClient client = _factory.CreateClient();
 
         // When
         HttpResponseMessage response = await client.GetAsync(BaseURI(id));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("00000000-0000-0000-0000-000000000001")]
+    public async Task GetByID_Found_ReturnsOKWithWarehouse(Guid id)
+    {
+        // When
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
         WarehouseResponse? warehouse = await response.Content.ReadFromJsonAsync<WarehouseResponse>();
 
         // Then
@@ -51,14 +73,24 @@ public class WarehouseEndpointTests : APIEndpointTests
     [InlineData("00000000-0000-0000-0000-000000000000")]
     public async Task GetByID_NotFound_ReturnsNotFound(Guid id)
     {
+        // When
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id));
+
+        // Then
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetLocations_InvalidAuth_ReturnsUnauthorized()
+    {
         // Given
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid), "locations"));
 
         // Then
-        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Theory]
@@ -67,10 +99,9 @@ public class WarehouseEndpointTests : APIEndpointTests
     {
         // Given
         await _factory.ResetDatabase();
-        HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{BaseURL}/{id}/locations");
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id, "locations"));
         ICollection<LocationResponse>? locations = await response.Content.ReadFromJsonAsync<ICollection<LocationResponse>>();
 
         // Then
@@ -83,11 +114,8 @@ public class WarehouseEndpointTests : APIEndpointTests
     [InlineData("00000000-0000-0000-0000-000000000000")]
     public async Task GetLocations_WarehouseNotFound_ReturnsNotFoundWithError(Guid id)
     {
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.GetAsync($"{BaseURL}/{id}/locations");
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id, "locations"));
         string? error = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -99,14 +127,31 @@ public class WarehouseEndpointTests : APIEndpointTests
     [InlineData("00000000-0000-0000-0000-000000000002")]
     public async Task GetLocations_NoLocations_ReturnsNoContent(Guid id)
     {
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.GetAsync($"{BaseURL}/{id}/locations");
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id, "locations"));
 
         // Then
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Create_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+        WarehouseRequest req = new WarehouseRequest
+        {
+            Name = "XXXX",
+            Code = "XXX-XXX",
+            AddressID = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+            ContactID = Guid.Parse("00000000-0000-0000-0000-000000000000")
+        };
+
+        // When
+        HttpResponseMessage response = await client.PostAsJsonAsync(ResourceURL, req);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Fact]
@@ -122,12 +167,8 @@ public class WarehouseEndpointTests : APIEndpointTests
             ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001")
         };
 
-
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
+        HttpResponseMessage response = await PostAs("Facility Manager", ResourceURL, req);
         WarehouseResponse? added = await response.Content.ReadFromJsonAsync<WarehouseResponse>();
 
         // Then
@@ -152,12 +193,8 @@ public class WarehouseEndpointTests : APIEndpointTests
             ContactID = contactID
         };
 
-
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
+        HttpResponseMessage response = await PostAs("Facility Manager", ResourceURL, req);
         string? error = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -180,17 +217,33 @@ public class WarehouseEndpointTests : APIEndpointTests
             ContactID = contactID
         };
 
-
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
+        HttpResponseMessage response = await PostAs("Facility Manager", ResourceURL, req);
         string? error = await response.Content.ReadAsStringAsync();
 
         // Then
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.NotNull(error);
+    }
+
+    [Fact]
+    public async Task Update_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+        WarehouseRequest req = new WarehouseRequest
+        {
+            Name = "XXXX",
+            Code = "XXX-XXX",
+            AddressID = default,
+            ContactID = default
+        };
+
+        // When
+        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(default(Guid)), req);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Fact]
@@ -207,11 +260,8 @@ public class WarehouseEndpointTests : APIEndpointTests
             ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001")
         };
 
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(id), req);
+        HttpResponseMessage response = await PutAs("Facility Manager", BaseURI(id), req);
         WarehouseResponse? updated = await response.Content.ReadFromJsonAsync<WarehouseResponse>();
 
         // Then
@@ -234,14 +284,11 @@ public class WarehouseEndpointTests : APIEndpointTests
             ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001")
         };
 
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage oldResponse = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage oldResponse = await GetAs("Dashboard User", BaseURI(id));
         WarehouseResponse? oldWarehouse = await oldResponse.Content.ReadFromJsonAsync<WarehouseResponse>();
 
-        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(id), req);
+        HttpResponseMessage response = await PutAs("Facility Manager", BaseURI(id), req);
         WarehouseResponse? updated = await response.Content.ReadFromJsonAsync<WarehouseResponse>();
 
         // Then
@@ -265,11 +312,8 @@ public class WarehouseEndpointTests : APIEndpointTests
             ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001")
         };
 
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(id), req);
+        HttpResponseMessage response = await PutAs("Facility Manager", BaseURI(id), req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -291,16 +335,26 @@ public class WarehouseEndpointTests : APIEndpointTests
             ContactID = Guid.Parse("00000000-0000-0000-0000-000000000001")
         };
 
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(id), req);
+        HttpResponseMessage response = await PutAs("Facility Manager", BaseURI(id), req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.NotEmpty(err);
+    }
+
+    [Fact]
+    public async Task Delete_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.DeleteAsync(BaseURI(default(Guid)));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Theory]
@@ -310,12 +364,9 @@ public class WarehouseEndpointTests : APIEndpointTests
         // Setup
         await _factory.ResetDatabase();
 
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.DeleteAsync(BaseURI(id));
-        HttpResponseMessage removed = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage response = await DeleteAs("Facility Manager", BaseURI(id));
+        HttpResponseMessage removed = await GetAs("Dashboard User", BaseURI(id));
         string? err = await removed.Content.ReadAsStringAsync();
 
         // Then
@@ -331,11 +382,8 @@ public class WarehouseEndpointTests : APIEndpointTests
         await _factory.ResetDatabase();
         Guid id = Guid.Parse("00000000-0000-0000-0000-000000000000");
 
-        // Given
-        HttpClient client = _factory.CreateClient();
-
         // When
-        HttpResponseMessage response = await client.DeleteAsync(BaseURI(id));
+        HttpResponseMessage response = await DeleteAs("Facility Manager", BaseURI(id));
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then

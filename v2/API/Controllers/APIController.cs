@@ -5,10 +5,12 @@ using API.Services;
 
 using Bogoware.Monads;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public abstract class APIController<TRequest, TResponse> : ControllerBase
 {
     protected readonly IAPIService<TRequest, TResponse> Service;
