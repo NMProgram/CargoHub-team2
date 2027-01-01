@@ -81,15 +81,14 @@ public class SupplierControllerTests
     public void GetAllSupplieritems_ReturnOK()
     {
         // given
-        int id = 1;
         ItemResponse[] items = [ItemFactory.ToResponse(ItemFactory.SummerSprinkles), ItemFactory.ToResponse(ItemFactory.KhaKaiSoep)];
         SupplierResponse supplier = SupplierFactory.WithItems(items);
-        _mock.Setup(s => s.GetByID(id)).Returns(supplier);
+        _mock.Setup(s => s.GetByID(supplier.ID)).Returns(supplier);
 
         SuppliersController ctr = new SuppliersController(_mock.Object);
 
         // when
-        IActionResult result = ctr.GetAllSupplierItems(id);
+        IActionResult result = ctr.GetAllSupplierItems(supplier.ID);
 
         // then
         OkObjectResult httpresponse = Assert.IsType<OkObjectResult>(result);
@@ -101,13 +100,12 @@ public class SupplierControllerTests
     public void GetAllSupplieritems_ReturnNoContent()
     {
         // given
-        int id = 1;
         SupplierResponse supplier = SupplierFactory.WithItems([]);
-        _mock.Setup(s => s.GetByID(id)).Returns(supplier);
+        _mock.Setup(s => s.GetByID(supplier.ID)).Returns(supplier);
         SuppliersController ctr = new SuppliersController(_mock.Object);
 
         // when
-        IActionResult response = ctr.GetAllSupplierItems(id);
+        IActionResult response = ctr.GetAllSupplierItems(supplier.ID);
 
         // then
         Assert.IsType<NoContentResult>(response);
@@ -118,7 +116,7 @@ public class SupplierControllerTests
     public void GetAllSupplieritems_ReturnNotFound()
     {
         // given
-        int id = 1;
+        Guid id = Guid.NewGuid();
         _mock.Setup(s => s.GetByID(id)).Returns((SupplierResponse?)null);
         SuppliersController ctr = new SuppliersController(_mock.Object);
 
