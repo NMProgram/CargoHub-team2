@@ -79,15 +79,25 @@ public class SupplierEndpointTests : APIEndpointTests
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
+    [Fact]
+    public async Task GetSupplierItems_InvalidAuth_ReturnsUnauthorized()
+    {
+        // Given
+        HttpClient client = _factory.CreateClient();
+
+        // When
+        HttpResponseMessage response = await client.GetAsync(BaseURI(default(Guid), "items"));
+
+        // Then
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
     [Theory]
     [InlineData("00000000-0000-0000-0000-000000000001")]
     public async Task GetSupplierItems_Exists(Guid id)
     {
-        // given
-        HttpClient client = _factory.CreateClient();
-
         // when
-        HttpResponseMessage response = await client.GetAsync($"{SuppliersURL}/{id}/items");
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id, "items"));
         ICollection<ItemResponse>? items = await response.Content.ReadFromJsonAsync<ICollection<ItemResponse>>();
 
         //then
@@ -100,11 +110,8 @@ public class SupplierEndpointTests : APIEndpointTests
     [InlineData("00000000-0000-0000-0000-000000000000")]
     public async Task GetSupplierItems_SupplierNotFound(Guid id)
     {
-        // given
-        HttpClient client = _factory.CreateClient();
-
         // when
-        HttpResponseMessage response = await client.GetAsync($"{SuppliersURL}/{id}/items");
+        HttpResponseMessage response = await GetAs("Dashboard User", BaseURI(id, "items"));
 
         // then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
