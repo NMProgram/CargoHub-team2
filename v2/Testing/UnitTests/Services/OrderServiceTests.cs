@@ -22,7 +22,7 @@ public class OrderServiceTests
         Guid id1 = Guid.NewGuid();
         Guid id2 = Guid.NewGuid();
 
-        Order[] expected = [ new Order{ID = id1, CustomerPONumber = "7372"}, new Order{ID = id2, CustomerPONumber = "7372"} ];
+        Order[] expected = [new Order { ID = id1, CustomerPONumber = "7372" }, new Order { ID = id2, CustomerPONumber = "7372" }];
 
         _mock.Setup(r => r.FindAll(o => o.Items)).Returns(expected);
         OrderService service = new OrderService(_mock.Object);
