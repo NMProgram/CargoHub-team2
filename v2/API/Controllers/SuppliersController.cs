@@ -23,8 +23,8 @@ public class SuppliersController : APIController<SupplierRequest, SupplierRespon
         return $"No supplier with ID {id} was found.";
     }
 
-    [HttpGet("{id:int}/items")]
-    public IActionResult GetAllSupplierItems(int id)
+    [HttpGet("{id:Guid}/items")]
+    public IActionResult GetAllSupplierItems(Guid id)
     {
         Maybe<SupplierResponse> supplier = Service.GetByID(id);
         return supplier.Match<IActionResult>(some => ToResponse(some.Items), () => NotFound(GetNotFoundError(id)));
