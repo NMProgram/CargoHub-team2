@@ -1,6 +1,7 @@
 namespace API.Services;
 
 using API.DTOs;
+using API.Errors;
 using API.Factories;
 using API.Models;
 using API.Repositories;
@@ -22,7 +23,38 @@ public class ClientService : IClientService
 
     public Result<ClientResponse> Create(ClientRequest request)
     {
-        throw new NotImplementedException();
+        Client? withAddress = _clients.FindFirst(c => c.AddressID == request.AddressID);
+        if (withAddress is not null)
+        {
+            return Result.Failure<ClientResponse>(new ConflictError($"Address `{request.AddressID}` is already used by another client."));
+        }
+
+        Address? address = _addresses.FindFirst(a => a.ID == request.AddressID);
+        if (address is null)
+        {
+            return Result.Failure<ClientResponse>(new NotFoundError($"No address with ID `{request.AddressID}` was found."));
+        }
+
+        Contact? contact = _contacts.FindFirst(c => c.ID == request.ContactID);
+        if (contact is null)
+        {
+            return Result.Failure<ClientResponse>(new NotFoundError($"No contact with ID `{request.ContactID}` was found."));
+        }
+
+        Client client = new Client
+        {
+            Address = address,
+            Contact = contact,
+            Name = request.Name,
+            CreatedAt = DateTimeOffset.UtcNow,
+            UpdatedAt = DateTimeOffset.UtcNow
+        };
+
+        _clients.Add(client);
+
+        _clients.SaveChanges();
+
+        return Result.Success(ClientFactory.ToResponse(client));
     }
 
     public bool DeleteByID(Guid id)
