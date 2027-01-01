@@ -3,6 +3,8 @@ namespace API.Controllers;
 using API.DTOs;
 using API.Services;
 
+using Bogoware.Monads;
+
 using Microsoft.AspNetCore.Mvc;
 
 [Route("api/packagings")]
@@ -15,6 +17,20 @@ public class ItemPackagingsController : APIController<ItemPackagingRequest, Item
         _items = items;
     }
 
+    /// <summary>
+    /// Retrieves all items with a packaging type by ID.
+    /// </summary>
+    /// <param name="id">The ID of the packaging type to retrieve items from.</param>
+    /// <returns>The items with the packaging type.</returns>
+    /// <response code="200">Returns the items with the packaging type.</response>
+    /// <response code="204">If no item has this packaging type.</response>
+    /// <response code="404">If the packaging type was not found.</response>
+    /// <response code="401">If the Authorize token is missing, invalid or expired.</response>
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesErrorResponseType(typeof(Error))]
     [HttpGet("{id:Guid}/items")]
     public IActionResult GetItemsWithPackaging(Guid id)
     {
