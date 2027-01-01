@@ -6,15 +6,11 @@ using System.Net.Http.Json;
 using API;
 using API.DTOs;
 
-public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
+public class LocationEndpointTests : APIEndpointTests
 {
-    private const string LocationsURL = "http://localhost:5041/api/locations";
-    private readonly FakeAPIFactory<Program> _factory;
+    protected override string Resource => "locations";
 
-    public LocationEndpointTests(FakeAPIFactory<Program> factory)
-    {
-        _factory = factory;
-    }
+    public LocationEndpointTests(FakeAPIFactory<Program> factory) : base(factory) { }
 
     [Fact]
     public async Task GetAll_ReturnsOKWithLocations()
@@ -23,7 +19,7 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{LocationsURL}");
+        HttpResponseMessage response = await client.GetAsync(BaseURL);
         ICollection<LocationResponse>? location = await response.Content.ReadFromJsonAsync<ICollection<LocationResponse>>();
 
         // Then
@@ -41,7 +37,7 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{LocationsURL}/{id}");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
         LocationResponse? location = await response.Content.ReadFromJsonAsync<LocationResponse>();
 
         // Then
@@ -59,7 +55,7 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage response = await client.GetAsync($"{LocationsURL}/{id}");
+        HttpResponseMessage response = await client.GetAsync(BaseURI(id));
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
@@ -80,7 +76,7 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         };
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(LocationsURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
         Uri? location = response.Headers.Location;
         HttpResponseMessage found = await client.GetAsync(location?.AbsolutePath);
         LocationResponse? result = await found.Content.ReadFromJsonAsync<LocationResponse>();
@@ -108,7 +104,7 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         };
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(LocationsURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -131,7 +127,7 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         };
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(LocationsURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -154,7 +150,7 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         };
 
         // When
-        HttpResponseMessage response = await client.PostAsJsonAsync(LocationsURL, req);
+        HttpResponseMessage response = await client.PostAsJsonAsync(BaseURL, req);
         string? err = await response.Content.ReadAsStringAsync();
 
         // Then
@@ -177,7 +173,7 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         };
 
         // When
-        HttpResponseMessage response = await client.PutAsJsonAsync($"{LocationsURL}/{id}", req);
+        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(id), req);
         HttpResponseMessage found = await client.GetAsync(response.Headers.Location);
 
         // Then
@@ -205,11 +201,11 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         };
 
         // When
-        HttpResponseMessage original = await client.GetAsync($"{LocationsURL}/{id}");
+        HttpResponseMessage original = await client.GetAsync(BaseURI(id));
 
-        HttpResponseMessage response = await client.PutAsJsonAsync($"{LocationsURL}/{id}", req);
+        HttpResponseMessage response = await client.PutAsJsonAsync(BaseURI(id), req);
 
-        HttpResponseMessage updated = await client.GetAsync($"{LocationsURL}/{id}");
+        HttpResponseMessage updated = await client.GetAsync(BaseURI(id));
 
         LocationResponse? oldLocation = await original.Content.ReadFromJsonAsync<LocationResponse>();
 
@@ -237,7 +233,7 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         };
 
         // When
-        HttpResponseMessage fail = await client.PutAsJsonAsync($"{LocationsURL}/{id}", req);
+        HttpResponseMessage fail = await client.PutAsJsonAsync(BaseURI(id), req);
         string? err = await fail.Content.ReadAsStringAsync();
 
         // Then
@@ -260,7 +256,7 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         };
 
         // When
-        HttpResponseMessage fail = await client.PutAsJsonAsync($"{LocationsURL}/{id}", req);
+        HttpResponseMessage fail = await client.PutAsJsonAsync(BaseURI(id), req);
         string? err = await fail.Content.ReadAsStringAsync();
 
         // Then
@@ -277,9 +273,9 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage exists = await client.GetAsync($"{LocationsURL}/{id}");
-        HttpResponseMessage delete = await client.DeleteAsync($"{LocationsURL}/{id}");
-        HttpResponseMessage noLongerExists = await client.GetAsync($"{LocationsURL}/{id}");
+        HttpResponseMessage exists = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage delete = await client.DeleteAsync(BaseURI(id));
+        HttpResponseMessage noLongerExists = await client.GetAsync(BaseURI(id));
         string? err = await noLongerExists.Content.ReadAsStringAsync();
 
         // Then
@@ -298,8 +294,8 @@ public class LocationEndpointTests : IClassFixture<FakeAPIFactory<Program>>
         HttpClient client = _factory.CreateClient();
 
         // When
-        HttpResponseMessage doesNotExist = await client.GetAsync($"{LocationsURL}/{id}");
-        HttpResponseMessage fail = await client.DeleteAsync($"{LocationsURL}/{id}");
+        HttpResponseMessage doesNotExist = await client.GetAsync(BaseURI(id));
+        HttpResponseMessage fail = await client.DeleteAsync(BaseURI(id));
         string? err = await fail.Content.ReadAsStringAsync();
 
         // Then
