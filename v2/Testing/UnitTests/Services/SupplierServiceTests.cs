@@ -52,13 +52,14 @@ public class SupplierServiceTests
     public void GetByID_Exists()
     {
         // given
-        Supplier supplier = SupplierFactory.ExampleSupplier2;
-        Guid id = supplier.ID;
-        _mock.Setup(s => s.FindFirst(s => s.ID == id)).Returns(supplier);
+        Guid id = Guid.NewGuid();
+        Supplier supplier = new Supplier { ID = id, Name = "Jojo", Reference = "Jojo's Products", Address = AddressFactory.ExampleAddress1, Contact = ContactFactory.ExampleContact1};
+
+        _mock.Setup(s => s.FindFirst(supplier => supplier.ID == id, s => s.Items)).Returns(supplier);
         SupplierService service = new SupplierService(_mock.Object);
 
         // when
-        Maybe<SupplierResponse> result = service.GetByID(id);
+        Maybe<SupplierResponse> result = service.GetByID(supplier.ID);
 
         // then
         Assert.NotNull(result.Value);
