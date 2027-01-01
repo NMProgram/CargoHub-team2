@@ -19,7 +19,10 @@ public class OrderServiceTests
     public void GetAll_Orders_ReturnsAllOrders()
     {
         // Given
-        Order[] expected = [OrderFactory.ExampleOrder1, OrderFactory.ExampleOrder2];
+        Guid id1 = Guid.NewGuid();
+        Guid id2 = Guid.NewGuid();
+
+        Order[] expected = [ new Order{ID = id1, CustomerPONumber = "7372"}, new Order{ID = id2, CustomerPONumber = "7372"} ];
 
         _mock.Setup(r => r.FindAll(o => o.Items)).Returns(expected);
         OrderService service = new OrderService(_mock.Object);
@@ -28,8 +31,8 @@ public class OrderServiceTests
         ICollection<OrderResponse> results = service.GetAll();
 
         // Then
-        Assert.Contains(results, o => o.ID == OrderFactory.ExampleOrder1.ID);
-        Assert.Contains(results, o => o.ID == OrderFactory.ExampleOrder2.ID);
+        Assert.Contains(results, o => o.ID == id1);
+        Assert.Contains(results, o => o.ID == id2);
 
     }
 
