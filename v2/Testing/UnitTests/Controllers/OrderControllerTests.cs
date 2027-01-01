@@ -100,7 +100,7 @@ public class OrderControllersTests
     public void GetItems_DoesntExist_ReturnsNotFound()
     {
         // given
-        int id = -1;
+        Guid id = Guid.NewGuid();
         _mock.Setup(o => o.GetByID(id)).Returns((OrderResponse?)null);
         OrdersController ctr = new OrdersController(_mock.Object);
 
@@ -147,7 +147,7 @@ public class OrderControllersTests
     public void GetOrderItems_DoesntExist_ReturnsNotFound()
     {
         // given
-        int id = -1;
+        Guid id = Guid.NewGuid();
         _mock.Setup(o => o.GetByID(id)).Returns((OrderResponse?)null);
         OrdersController ctr = new OrdersController(_mock.Object);
 
