@@ -8,11 +8,11 @@ public static class SupplierFactory
     public static SupplierResponse ToResponse(Supplier splr) => new SupplierResponse
     {
         ID = splr.ID,
-        Address = AddressFactory.ToResponse(AddressFactory.ExampleAddress1),
-        Contact = ContactFactory.ToResponse(ContactFactory.ExampleContact1),
+        Address = AddressFactory.ToResponse(splr.Address),
+        Contact = ContactFactory.ToResponse(splr.Contact),
         Name = splr.Name,
         Reference = splr.Reference,
-        Items = splr.Items
+        Items = splr.Items.Select(ItemFactory.ToResponse).ToArray()
     };
 
     public static Supplier ExampleSupplier1 => new Supplier
@@ -81,4 +81,15 @@ public static class SupplierFactory
         Items = []
     };
 
+    public static SupplierResponse WithItems(ItemResponse[] items) => new SupplierResponse
+    {
+        ID = Guid.NewGuid(),
+        Name = "Mo",
+        Reference = "Mo's Chocolade",
+        Address = AddressFactory.ToResponse(AddressFactory.ExampleAddress1),
+        Contact = ContactFactory.ToResponse(ContactFactory.ExampleContact1),
+        Items = items
+    };
+
 }
+
